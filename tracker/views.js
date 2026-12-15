@@ -31,6 +31,17 @@ function render() {
 }
 
 /* ===== Home ===== */
+/* Vault ring: gold rim, tick marks, glowing arc. Same build in Investa and FU Fund. */
+function vaultRing(p, color) {
+  p = Math.max(0, Math.min(1, p || 0));
+  const R = 38, C = 2 * Math.PI * R;
+  let ticks = '';
+  for (let i = 0; i < 40; i++) { const t = i / 40 * 2 * Math.PI, r1 = 46.5, r2 = i % 5 ? 49 : 51; ticks += `<line x1="${(50 + r1 * Math.cos(t)).toFixed(2)}" y1="${(50 + r1 * Math.sin(t)).toFixed(2)}" x2="${(50 + r2 * Math.cos(t)).toFixed(2)}" y2="${(50 + r2 * Math.sin(t)).toFixed(2)}" stroke="var(--muted)" stroke-opacity=".45" stroke-width=".8"/>`; }
+  return `<div class="vring" aria-hidden="true"><svg viewBox="0 0 100 100">${ticks}<circle cx="50" cy="50" r="44" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-opacity=".85"/>
+    <circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--card2)" stroke-width="7"/>
+    <circle cx="50" cy="50" r="${R}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px ${color})"/></svg>
+    <span class="num">${Math.round(p * 100)}%<small>free</small></span></div>`;
+}
 function heroHTML() {
   const s = safeToSpend();
   const neg = s.safe < 0;
@@ -40,11 +51,13 @@ function heroHTML() {
   const stat = (k, v) => `<div class="stat"><div class="k">${k}</div><div class="v num">${fmt(v, null, { whole: true })}</div></div>`;
   return `<section class="hero ${neg ? 'negative' : ''}" data-act="hero-math" role="button" aria-expanded="${ui.showHeroMath}" aria-label="Safe to spend, tap for details">
     <div class="label"><span>Safe to spend</span><span class="info">${ui.showHeroMath ? '×' : 'i'}</span></div>
+    <div class="hrow"><div>
     <div class="big num">${fmt(s.safe)}</div>
     ${neg ? `<div class="per">Bills and savings are more than your cash</div>`
       : `<div class="per num">${fmt(Math.max(0, s.perDay))} a day for ${s.days} day${s.days === 1 ? '' : 's'}</div>
          <div class="per2">${toPayday ? `Next payday ${fmtDate(s.pay.date, { weekday: 'short', month: 'short', day: 'numeric' })}` : `Until this budget period ends ${fmtDate(addDays(s.pay.date, -1))}`}</div>`}
-    <div class="bar" aria-hidden="true"><i style="width:${w(s.bills)}%;background:rgba(255,255,255,.55)"></i><i style="width:${w(s.savings)}%;background:rgba(255,255,255,.32)"></i></div>
+    </div>${vaultRing(s.cash > 0 ? Math.max(0, s.safe) / s.cash : 0, neg ? 'var(--neg)' : 'var(--accent)')}</div>
+    <div class="bar" aria-hidden="true"><i style="width:${w(s.bills)}%;background:var(--gold)"></i><i style="width:${w(s.savings)}%;background:var(--c6)"></i></div>
     <div class="meta">${stat('Cash', s.cash)}${stat('Bills due', s.bills)}${stat('Savings', s.savings)}</div>
     ${ui.showHeroMath ? `<div class="math num">
       <div><span>Cash in checking, cash &amp; cards</span><b>${fmt(s.cash)}</b></div>

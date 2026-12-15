@@ -434,7 +434,7 @@ function settingsHTML() {
       ${item('shortcuts', '⚡', 'Auto-log Apple Pay', S().walletLastSync ? `Last synced ${relDay(ymd(new Date(S().walletLastSync))).toLowerCase()}` : 'Track every tap-to-pay with an iPhone automation')}
       ${item('install', '📲', 'Add to Home Screen', 'Opens instantly and works offline')}</ul></div>
     <div class="sec-h">Appearance &amp; currency</div><div class="card flush set-list"><ul class="list">
-      ${item('theme', '🌓', 'Theme', { auto: 'Match system', light: 'Light', dark: 'Dark' }[DB.theme || 'auto'])}
+      ${item('theme', '🌓', 'Theme', { auto: 'Vault', light: 'Light', dark: 'Vault' }[DB.theme || 'auto'])}
       ${item('currency', '💱', 'Currency', `${sp.currency}${Object.keys(sp.rates).length ? ' · ' + Object.keys(sp.rates).length + ' exchange rate(s)' : ''}`)}</ul></div>
     <div class="sec-h">Data</div><div class="card flush set-list"><ul class="list">
       ${item('import', '📥', 'Import CSV', 'From your bank or another budget app')}
@@ -568,7 +568,7 @@ const SETTINGS = {
     openSheet('Add to Home Screen', html, { onMount: el => { const b = $('[data-inst]', el); if (b) b.onclick = async () => { window.deferredInstall.prompt(); window.deferredInstall = null; closeSheet(); }; } });
   },
   theme() {
-    const html = `<div class="seg">${[['auto', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([k, l]) => `<button data-t="${k}" class="${(DB.theme || 'auto') === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+    const html = `<div class="seg">${[['auto', 'Vault'], ['light', 'Light']].map(([k, l]) => `<button data-t="${k}" class="${(DB.theme === 'light' ? 'light' : 'auto') === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
     openSheet('Theme', html, { onMount: el => el.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; DB.theme = b.dataset.t; applyTheme(); save(); $$('[data-t]', el).forEach(x => x.classList.toggle('on', x === b)); render(); }) });
   },
   currency() {

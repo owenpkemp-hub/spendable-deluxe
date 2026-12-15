@@ -3,8 +3,8 @@
 function applyTheme() {
   const t = DB.theme || 'auto';
   if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
-  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-  $('meta[name=theme-color]').content = dark ? '#0e1311' : '#f3f1ec';
+  const dark = t !== 'light';
+  $('meta[name=theme-color]').content = dark ? '#050B16' : '#f3f5f9';
 }
 
 /* ===== Actions (event delegation) ===== */

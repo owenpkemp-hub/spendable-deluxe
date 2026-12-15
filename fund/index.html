@@ -21,13 +21,6 @@
   --shadow: 0 1px 0 rgba(255,255,255,.03) inset;
   color-scheme: dark;
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f7f2ea; --card: #ffffff; --card2: #f3ece1; --ink: #20160b; --muted: #85735c; --line: #e8dfd1;
-    --gold: #e59a0b; --gold2: #d9620f; --gold-ink: #ffffff; --gold-soft: #fbecd0;
-    --pos: #1f8f55; --neg: #c9412f; --neg-soft: #fbe4e0; --shadow: 0 1px 2px rgba(60,40,10,.06), 0 6px 18px rgba(60,40,10,.06); color-scheme: light;
-  }
-}
 :root[data-theme="light"] {
   --bg: #f7f2ea; --card: #ffffff; --card2: #f3ece1; --ink: #20160b; --muted: #85735c; --line: #e8dfd1;
   --gold: #e59a0b; --gold2: #d9620f; --gold-ink: #ffffff; --gold-soft: #fbecd0;
@@ -45,12 +38,15 @@ header { display: flex; align-items: center; gap: 10px; padding: 10px 0 4px; }
 header h1 { flex: 1; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--card); box-shadow: var(--shadow); display: grid; place-items: center; flex: none; }
 .icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.card { background: var(--card); border-radius: 22px; padding: 18px; margin: 12px 0; box-shadow: var(--shadow); }
+.card { background: var(--card); border-radius: 22px; padding: 18px; margin: 12px 0; box-shadow: var(--shadow); border: 1px solid var(--line); }
 .card h2 { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; }
 .card h2 .link { margin-left: auto; text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--gold); background: none; border: 0; font-weight: 650; padding: 0; }
 .muted { color: var(--muted); } .small { font-size: 13px; } .pos { color: var(--pos); } .neg { color: var(--neg); }
 /* hero */
-.hero { text-align: center; padding: 22px 18px 20px; background: radial-gradient(120% 90% at 50% 0%, var(--gold-soft), var(--card) 70%); }
+.hero { text-align: center; padding: 22px 18px 20px; background: radial-gradient(120% 90% at 50% 0%, var(--gold-soft), var(--card) 70%); border-color: color-mix(in srgb, #C9A45A 55%, transparent); }
+/* Vault layer: shared look with Spendable and Investa */
+body::before { content: ""; position: fixed; left: 50%; top: -200px; width: 680px; height: 540px; transform: translateX(-50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--gold2) 22%, transparent), transparent); pointer-events: none; z-index: 0; }
+#app { position: relative; z-index: 1; }
 .ring-wrap { position: relative; width: 250px; height: 250px; margin: 0 auto; }
 .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
 .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -83,7 +79,6 @@ header h1 { flex: 1; margin: 0; font-size: 26px; font-weight: 800; letter-spacin
 .seg button { flex: 1; border: 0; background: none; border-radius: 9px; padding: 7px; font-weight: 650; font-size: 13.5px; color: var(--muted); }
 .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 :root:not([data-theme="light"]) .seg button.on { background: #3a2c1c; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .seg button.on { background: #fff; } }
 .chart { width: 100%; display: block; touch-action: pan-y; }
 .chart text { fill: var(--muted); font-size: 10px; }
 .readout { font-size: 13px; color: var(--muted); min-height: 40px; }
@@ -229,6 +224,8 @@ function checkMilestones(prevBal) {
 }
 
 /* ===== UI ===== */
+/* Vault ring: gold rim and tick marks, same build in Spendable and Investa */
+function vaultTicks() { let t = ''; for (let i = 0; i < 60; i++) { const a = i / 60 * 2 * Math.PI, r1 = 126, r2 = i % 5 ? 130 : 134; t += `<line x1="${(125 + r1 * Math.cos(a)).toFixed(1)}" y1="${(125 + r1 * Math.sin(a)).toFixed(1)}" x2="${(125 + r2 * Math.cos(a)).toFixed(1)}" y2="${(125 + r2 * Math.sin(a)).toFixed(1)}" stroke="var(--muted)" stroke-opacity=".45" stroke-width="1.4"/>`; } return t; }
 const GEAR = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 let showAll = false, chartPts = [];
 function render() {
@@ -242,6 +239,7 @@ function render() {
   <header><h1>${esc(DB.name)}</h1><button class="icon-btn" data-act="settings" aria-label="Settings">${GEAR}</button></header>
   <section class="card hero">
     <div class="ring-wrap"><svg viewBox="0 0 250 250"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--gold2)"/></linearGradient></defs>
+      ${vaultTicks()}<circle cx="125" cy="125" r="121" fill="none" stroke="#C9A45A" stroke-width="2" stroke-opacity=".85"/>
       <circle cx="125" cy="125" r="${R}" fill="none" stroke="var(--card2)" stroke-width="16"/>
       <circle cx="125" cy="125" r="${R}" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" style="filter:drop-shadow(0 0 8px color-mix(in srgb, var(--gold2) 55%, transparent))"/></svg>
       <div class="ring-center"><div class="bal num">${money(b, { whole: Math.abs(b) >= 10000 })}</div><div class="of num">${g > 0 ? `of ${money(g, { whole: true })} goal` : 'no goal set'}</div>${g > 0 ? `<div class="pct num">${b >= g ? 'Goal reached 🎉' : Math.floor(p * 100) + '%'}</div>` : ''}</div></div>
@@ -381,7 +379,7 @@ function settingsSheet() {
     <div class="hint">Turn this on if the money moves to your fund automatically (e.g. a scheduled transfer at your bank). Leave it off to add each deposit yourself. The amount is still used to predict when you'll hit your goal.</div>
     <div class="sec">App</div>
     <div class="two"><label class="field"><span>Currency</span><select class="input" id="s-cur">${CURRENCIES.map(x => `<option ${x === DB.currency ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
-      <label class="field"><span>Theme</span><select class="input" id="s-theme">${[['auto', 'System'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<option value="${k}" ${DB.theme === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+      <label class="field"><span>Theme</span><select class="input" id="s-theme">${[['auto', 'Vault'], ['light', 'Light']].map(([k, l]) => `<option value="${k}" ${(DB.theme === 'light' ? 'light' : 'auto') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
     <button class="btn" id="s-save">Save</button>
     <div class="sec">Your data</div>
     <div class="hint">Everything is stored only on this device, saved in two places. Back up to keep it safe or move to a new phone.</div>
