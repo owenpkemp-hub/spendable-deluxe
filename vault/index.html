@@ -35,7 +35,7 @@ h1{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:2px 0 0;line-heig
 .card.rim{border-color:color-mix(in srgb,var(--rim) 55%,transparent)}
 .card.acc{border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
 .lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.lab a,.lab button{letter-spacing:0;text-transform:none;font-size:12.5px;font-weight:600;color:var(--mut)}
+.lab a,.lab button{letter-spacing:0;text-transform:none;font-size:13px;font-weight:650;color:var(--acc);padding:10px 2px 10px 16px;margin:-10px 0}
 .big{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1}
 .mid{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .sub{color:var(--mut);font-size:13.5px;margin-top:8px}
@@ -152,6 +152,38 @@ button{touch-action:manipulation}
 .shine{position:relative;overflow:hidden}
 .shine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(241,213,140,.38) 50%,transparent 70%);transform:translateX(-100%);animation:shine 1.3s ease-out 2}
 @keyframes shine{to{transform:translateX(100%)}}
+
+.addrow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:10px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 6%,transparent);color:var(--acc);font-weight:650;font-size:14px}
+.addrow:active{transform:scale(.98)}
+/* welcome */
+body.notabs #app{padding-bottom:calc(var(--sab) + 18px)}
+body.notabs .aura{opacity:0}
+.wl{position:relative;min-height:calc(100vh - var(--sat) - var(--sab) - 36px);min-height:calc(100svh - var(--sat) - var(--sab) - 36px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 8px 0}
+.wl>*{animation:wlUp .9s cubic-bezier(.2,.8,.2,1) both}
+.wl-top{animation-delay:.05s}.wl-hero{animation-delay:.12s}.wl-h{animation-delay:.3s}.wl-pills{animation-delay:.42s}.wl-cta{animation-delay:.55s}.wl-foot{animation-delay:.68s}
+@keyframes wlUp{from{opacity:0;transform:translateY(16px)}}
+.wl-brand{font-size:11.5px;font-weight:700;letter-spacing:.32em;color:var(--rim2);opacity:.85}
+.wl-hero{position:relative;width:min(62vw,236px);aspect-ratio:1;margin:clamp(18px,6vh,56px) 0 clamp(14px,3.5vh,30px)}
+.wl-glow{position:absolute;inset:-28%;border-radius:50%;background:radial-gradient(closest-side,rgba(241,213,140,.20),rgba(241,213,140,.06) 55%,transparent 75%);animation:wlBreathe 6s ease-in-out infinite}
+@keyframes wlBreathe{50%{transform:scale(1.08);opacity:.75}}
+.wl-mark{position:relative;width:100%;height:100%;overflow:visible}
+.wl-mark .ticks line{stroke:#C9A45A;stroke-opacity:.5;stroke-width:1.1}
+.wl-mark .ticks{transform-origin:100px 100px;animation:wlSpin 90s linear infinite}
+@keyframes wlSpin{to{transform:rotate(360deg)}}
+.wl-mark .trk{fill:none;stroke:#fff;stroke-opacity:.06;stroke-width:7}
+.wl-mark .arc{fill:none;stroke-width:7;stroke-linecap:round;animation:wlDraw 1.6s cubic-bezier(.3,.7,.2,1) both}
+@keyframes wlDraw{from{stroke-dasharray:0 100}}
+.wl-mark .wheel{transform-origin:100px 100px;animation:wlTurn 1.8s cubic-bezier(.3,.7,.2,1) .2s both}
+@keyframes wlTurn{from{transform:rotate(-120deg);opacity:0}}
+.wl-h{font-size:clamp(36px,10.8vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.02;margin:0}
+.wl-h span{background:linear-gradient(95deg,#F1D58C,#FFC23D 55%,#C9A45A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wl-pills{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.wl-pills span{display:flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.025);font-size:12.5px;font-weight:600;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.wl-pills span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--k);box-shadow:0 0 10px var(--k)}
+.wl-cta{width:100%;max-width:360px;display:grid;gap:10px;margin-top:auto;padding-top:clamp(26px,5vh,48px)}
+.wl-main{box-shadow:0 10px 34px -10px rgba(241,213,140,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+.wl-try{margin-top:6px;height:36px;color:var(--mut);font-weight:600}
+.wl-foot{display:flex;align-items:center;gap:6px;justify-content:center;margin-top:10px;font-size:11.5px;color:color-mix(in srgb,var(--mut) 80%,transparent)}
 </style></head><body>
 <script>'use strict';
 /* ===== utilities ===== */
@@ -582,12 +614,32 @@ const topBar = t => `<div class="bar-top"><button class="back" data-act="back" a
 const ico = (e, k) => `<div class="ico" style="--k:${k}">${e}</div>`;
 
 /* ---------- welcome / setup ---------- */
+function vaultMark() {
+  let t = '';
+  for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, r1 = i % 6 ? 93 : 89, r2 = 97; t += `<line x1="${(100 + r1 * Math.cos(a)).toFixed(1)}" y1="${(100 + r1 * Math.sin(a)).toFixed(1)}" x2="${(100 + r2 * Math.cos(a)).toFixed(1)}" y2="${(100 + r2 * Math.sin(a)).toFixed(1)}"/>`; }
+  const arc = (r, p, g, d) => `<circle cx="100" cy="100" r="${r}" class="trk"/><circle cx="100" cy="100" r="${r}" class="arc" stroke="url(#${g})" pathLength="100" stroke-dasharray="${p} 100" style="animation-delay:${d}s"/>`;
+  return `<svg class="wl-mark" viewBox="0 0 200 200" aria-hidden="true"><defs>
+  <linearGradient id="wgc" x1="0" x2="1"><stop offset="0" stop-color="#38C8FF"/><stop offset="1" stop-color="#1E8CFF"/></linearGradient>
+  <linearGradient id="wge" x1="0" x2="1"><stop offset="0" stop-color="#3FF2B0"/><stop offset="1" stop-color="#14C98A"/></linearGradient>
+  <linearGradient id="wgg" x1="0" x2="1"><stop offset="0" stop-color="#FFC23D"/><stop offset="1" stop-color="#FF8A1F"/></linearGradient>
+  <linearGradient id="wgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D58C"/><stop offset="1" stop-color="#C9A45A"/></linearGradient></defs>
+  <g class="ticks">${t}</g>
+  <g transform="rotate(-90 100 100)">${arc(78, 72, 'wgc', .25)}${arc(66, 58, 'wge', .4)}${arc(54, 84, 'wgg', .55)}</g>
+  <g class="wheel"><circle cx="100" cy="100" r="30" fill="#0B0E13" stroke="url(#wgr)" stroke-width="2.5"/>
+  ${[0, 60, 120].map(a => `<line x1="100" y1="76" x2="100" y2="124" stroke="url(#wgr)" stroke-width="3" stroke-linecap="round" transform="rotate(${a} 100 100)"/>`).join('')}
+  <circle cx="100" cy="100" r="9" fill="url(#wgr)"/><circle cx="100" cy="100" r="3.2" fill="#0B0E13"/></g></svg>`;
+}
 function welcome() {
-  return `<div class="full">${ring(.72, 92, 8, COL.gold, `<div style="font-size:30px">◎</div>`)}
-  <h2>Your money,<br><span>one vault.</span></h2>
-  <div class="bul"><div><i class="dot" style="background:var(--cy)"></i>Know what's safe to spend today</div><div><i class="dot" style="background:var(--em)"></i>Keep your investing streak alive</div><div><i class="dot" style="background:var(--go)"></i>Watch your freedom fund grow</div></div>
-  <div style="width:100%;max-width:340px;display:grid;gap:10px"><button class="btn gold" data-act="moveinStart">Move in my 3 apps</button><button class="btn ghost" data-act="setupFresh">Start fresh</button><button class="link" style="margin-top:8px" data-act="demoOn">Look around with sample data</button></div>
-  <div class="note" style="margin-top:22px">Saved only on this device. No bank login.</div></div>`;
+  return `<div class="wl">
+  <div class="wl-top"><span class="wl-brand">VAULT HUB</span></div>
+  <div class="wl-hero"><div class="wl-glow"></div>${vaultMark()}</div>
+  <h2 class="wl-h">Your money,<br><span>one vault.</span></h2>
+  <div class="wl-pills"><span style="--k:var(--cy)">Spend</span><span style="--k:var(--em)">Invest</span><span style="--k:var(--go)">Freedom</span></div>
+  <div class="wl-cta"><button class="btn gold wl-main" data-act="moveinStart">Move in my 3 apps<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button class="btn ghost" data-act="setupFresh">Start fresh</button>
+  <button class="link wl-try" data-act="demoOn">Look around first</button></div>
+  <div class="wl-foot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>On this device only. No bank login.</div>
+  </div>`;
 }
 function setupSheet() {
   sheet(`<h3>Start fresh</h3>
@@ -687,7 +739,7 @@ function investView() {
   const wk = []; for (let i = 6; i >= 0; i--) { const d = addDays(t, -i); wk.push({ d, on: I().entries.some(e => e.date === d) }); }
   h += `<div class="week">${wk.map(w => `<div>${fmtDate(w.d, { weekday: 'narrow' })}<span class="${w.on ? 'on' : w.d === t ? 'today' : ''}"></span></div>`).join('')}</div></div>`;
   const accs = invActive();
-  h += `<div class="card list"><div class="lab">Today <button data-act="invAcct" data-id="">Add</button></div>${accs.map(ac => { const due = isDueOn(ac, t), done = doneOn(ac.id, t); return `<div class="row" data-act="invAcct" data-id="${ac.id}"><div class="ico" style="--k:${ac.color}"><i class="dot" style="background:${ac.color};width:12px;height:12px"></i></div><div class="grow"><div class="t">${esc(ac.name)}</div><div class="d">${m(ac.amount)} ${invFreq(ac)}${due ? '' : ' · next ' + relDay(nextDueAfter(ac))}</div></div>${due ? `<button class="check ${done ? 'on' : ''}" style="--k:${ac.color}" data-act="checkin" data-id="${ac.id}" aria-label="Check in">${done ? ICON.check : ''}</button>` : `<button class="checkin" style="--k:${ac.color}" data-act="checkin" data-id="${ac.id}">${done ? 'Done' : 'Extra'}</button>`}</div>`; }).join('')}</div>`;
+  h += `<div class="card list"><div class="lab">Today <button data-act="invAcct" data-id="">Add</button></div>${accs.map(ac => { const due = isDueOn(ac, t), done = doneOn(ac.id, t); return `<div class="row" data-act="invAcct" data-id="${ac.id}"><div class="ico" style="--k:${ac.color}"><i class="dot" style="background:${ac.color};width:12px;height:12px"></i></div><div class="grow"><div class="t">${esc(ac.name)}</div><div class="d">${m(ac.amount)} ${invFreq(ac)}${due ? '' : ' · next ' + relDay(nextDueAfter(ac))}</div></div>${due ? `<button class="check ${done ? 'on' : ''}" style="--k:${ac.color}" data-act="checkin" data-id="${ac.id}" aria-label="Check in">${done ? ICON.check : ''}</button>` : `<button class="checkin" style="--k:${ac.color}" data-act="checkin" data-id="${ac.id}">${done ? 'Done' : 'Extra'}</button>`}</div>`; }).join('')}<button class="addrow" data-act="invAcct" data-id=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add account</button></div>`;
   const tot = invTotal();
   h += `<div class="card list"><div class="lab">All-time invested</div><div class="mid" style="margin-bottom:8px">${m(tot, { whole: true })}</div>${accs.map(ac => `<div class="row"><i class="dot" style="background:${ac.color}"></i><div class="grow t" style="font-weight:500">${esc(ac.name)}</div><div class="a">${m(sum(I().entries.filter(e => e.accountId === ac.id), e => e.amount), { whole: true })}</div></div>`).join('')}<div class="note">What you've put in, not market value.</div></div>`;
   return h;
@@ -981,12 +1033,12 @@ function budgetsSheet() {
 }
 function invSheet(id) {
   const a = id ? I().accounts.find(x => x.id === id) : { name: '', amount: '', freq: 'daily', weekday: new Date().getDay(), dom: new Date().getDate(), everyN: 3, color: INV_COLORS[I().accounts.length % INV_COLORS.length] };
-  sheet(`<h3>${id ? esc(a.name) : 'New investing habit'}</h3>
+  sheet(`<h3>${id ? esc(a.name) : 'New investing account'}</h3>
   <label class="f">Where</label><input class="in" id="iName" value="${esc(a.name)}" placeholder="e.g. Roth IRA">
   <div class="two"><div><label class="f">Amount each time</label><input class="in" id="iAmt" inputmode="decimal" value="${a.amount}"></div><div><label class="f">How often</label><select class="in" id="iFreq" data-in="invFreq">${[['daily', 'Daily'], ['weekdays', 'Weekdays'], ['weekly', 'Weekly'], ['monthly', 'Monthly'], ['every', 'Every few days']].map(([v, l]) => `<option value="${v}" ${a.freq === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
   <div id="iWhen">${invWhen(a.freq, a)}</div>
   <label class="f">Color</label><div class="cats">${INV_COLORS.map(c => `<button data-act="iColor" data-c="${c}" style="width:34px;padding:0;border-color:${c === a.color ? c : 'var(--line)'}"><i class="dot" style="background:${c};width:14px;height:14px"></i></button>`).join('')}</div><input type="hidden" id="iColor" value="${a.color}">
-  <button class="btn" style="--acc:var(--em);--acc2:var(--em2)" data-act="invSave" data-id="${id || ''}">${id ? 'Save' : 'Add habit'}</button>
+  <button class="btn" style="--acc:var(--em);--acc2:var(--em2)" data-act="invSave" data-id="${id || ''}">${id ? 'Save' : 'Add account'}</button>
   ${id ? `<button class="link danger" style="display:block;margin:16px auto 0" data-act="invArchive" data-id="${id}">Archive (keeps history)</button>` : ''}`);
 }
 function invWhen(f, a = {}) {
