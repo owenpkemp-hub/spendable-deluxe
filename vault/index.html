@@ -162,8 +162,9 @@ body.notabs .aura{opacity:0}
 .wl>*{animation:wlUp .9s cubic-bezier(.2,.8,.2,1) both}
 .wl-top{animation-delay:.05s}.wl-hero{animation-delay:.12s}.wl-h{animation-delay:.3s}.wl-pills{animation-delay:.42s}.wl-cta{animation-delay:.55s}.wl-foot{animation-delay:.68s}
 @keyframes wlUp{from{opacity:0;transform:translateY(16px)}}
+.wl-top{margin-bottom:auto;padding-bottom:clamp(16px,3vh,32px)}
 .wl-brand{font-size:11.5px;font-weight:700;letter-spacing:.32em;color:var(--rim2);opacity:.85}
-.wl-hero{position:relative;width:min(62vw,236px);aspect-ratio:1;margin:clamp(18px,6vh,56px) 0 clamp(14px,3.5vh,30px)}
+.wl-hero{position:relative;width:min(62vw,236px);aspect-ratio:1;margin:0 0 clamp(14px,3.5vh,30px)}
 .wl-glow{position:absolute;inset:-28%;border-radius:50%;background:radial-gradient(closest-side,rgba(241,213,140,.20),rgba(241,213,140,.06) 55%,transparent 75%);animation:wlBreathe 6s ease-in-out infinite}
 @keyframes wlBreathe{50%{transform:scale(1.08);opacity:.75}}
 .wl-mark{position:relative;width:100%;height:100%;overflow:visible}
@@ -622,7 +623,7 @@ function vaultMark() {
   <linearGradient id="wgc" x1="0" x2="1"><stop offset="0" stop-color="#38C8FF"/><stop offset="1" stop-color="#1E8CFF"/></linearGradient>
   <linearGradient id="wge" x1="0" x2="1"><stop offset="0" stop-color="#3FF2B0"/><stop offset="1" stop-color="#14C98A"/></linearGradient>
   <linearGradient id="wgg" x1="0" x2="1"><stop offset="0" stop-color="#FFC23D"/><stop offset="1" stop-color="#FF8A1F"/></linearGradient>
-  <linearGradient id="wgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D58C"/><stop offset="1" stop-color="#C9A45A"/></linearGradient></defs>
+  <linearGradient id="wgr" gradientUnits="userSpaceOnUse" x1="70" y1="70" x2="130" y2="130"><stop offset="0" stop-color="#F1D58C"/><stop offset="1" stop-color="#C9A45A"/></linearGradient></defs>
   <g class="ticks">${t}</g>
   <g transform="rotate(-90 100 100)">${arc(78, 72, 'wgc', .25)}${arc(66, 58, 'wge', .4)}${arc(54, 84, 'wgg', .55)}</g>
   <g class="wheel"><circle cx="100" cy="100" r="30" fill="#0B0E13" stroke="url(#wgr)" stroke-width="2.5"/>
