@@ -47,3 +47,22 @@ A second, full budget-tracker app that lives in [`tracker/`](./tracker/). It's a
 - **Spaces:** separate sets of data (personal, household, business), switched in Settings.
 - **Data:** CSV import with column mapping, a preview, duplicate skipping and error reporting. CSV export, full JSON backup and restore. 180+ currencies with manual exchange rates.
 - **Private:** no account, no sign-in, no network calls. Everything stays in this browser on this device. Light, dark and system themes. Keyboard: `N` new, `/` search, `1`–`5` tabs.
+
+---
+
+# FU Fund (`/fund`)
+
+<p align="center"><img src="./fund/cover.png" alt="FU Fund: know how long you could walk away" width="100%"></p>
+
+**Open it / add it to your Home Screen:** https://owenpkemp-hub.github.io/spendable-deluxe/fund/
+
+- **iPhone:** open the link in **Safari**, tap **Share**, then **Add to Home Screen**. Open the app from its icon *before* entering any data: the Home Screen app keeps its own storage, separate from Safari.
+- **Android:** open in **Chrome**, then tap **⋮ › Install app**.
+
+Tracks one thing: your walk-away money, shown as months of freedom.
+
+## Features
+- **Months of freedom:** your balance divided by your monthly costs, with the date it would carry you to.
+- **Goal and plan:** set a goal by months or amount and a monthly contribution; see when you'll reach it.
+- **Milestones and growth chart:** months-of-freedom milestones up to your goal, a growth chart and a history of every deposit and withdrawal.
+- **Works offline** and keeps your data on this device. Use **Settings › Backup & restore** before changing phones or re-adding the icon.
