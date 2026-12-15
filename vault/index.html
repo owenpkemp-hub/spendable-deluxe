@@ -185,6 +185,52 @@ body.notabs .aura{opacity:0}
 .wl-main{box-shadow:0 10px 34px -10px rgba(241,213,140,.45),inset 0 1px 0 rgba(255,255,255,.45)}
 .wl-try{margin-top:6px;height:36px;color:var(--mut);font-weight:600}
 .wl-foot{display:flex;align-items:center;gap:6px;justify-content:center;margin-top:10px;font-size:11.5px;color:color-mix(in srgb,var(--mut) 80%,transparent)}
+
+/* charts */
+.chart{position:relative;width:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;animation:cReveal 1.1s cubic-bezier(.3,.7,.2,1) both}
+@keyframes cReveal{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -2% -10% 0)}}
+.cdot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--card),0 0 14px var(--c);animation:wlUp .5s 1s both}
+.cref-l{stroke:color-mix(in srgb,var(--ink) 35%,transparent);stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.cref{position:absolute;right:0;transform:translateY(-130%);font-size:10.5px;font-weight:650;color:var(--mut);background:var(--card);padding:0 0 0 6px}
+.caxis{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--mut);font-weight:500}
+.caxis.even span{flex:1;text-align:center}
+.cbars{display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line)}
+.cbars>i{flex:1;min-width:0;border-radius:4px 4px 1px 1px;background:color-mix(in srgb,var(--c) 42%,transparent);transform-origin:bottom;animation:cGrow .7s cubic-bezier(.3,.7,.2,1) both}
+.cbars>i.on{background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 0 16px -2px color-mix(in srgb,var(--c) 60%,transparent)}
+.cbars>i.z{height:2px!important;background:var(--line)}
+@keyframes cGrow{from{transform:scaleY(0)}}
+.cref-b{position:absolute;left:0;right:0;height:0;border-top:1px dashed color-mix(in srgb,var(--ink) 38%,transparent);pointer-events:none}
+.cref-b em{position:absolute;right:0;bottom:3px;font-style:normal;font-size:10.5px;font-weight:650;color:var(--mut);background:var(--card);padding-left:6px}
+.chart .hov{position:absolute;pointer-events:none}
+.chart .hair{top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.chart .hdot{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--card)}
+.chart .hov.bar{top:0;bottom:0;border-radius:6px;background:rgba(255,255,255,.05)}
+#ctip{position:fixed;z-index:40;pointer-events:none;padding:7px 11px;border-radius:12px;background:rgba(22,27,34,.96);border:1px solid #2A323D;box-shadow:0 10px 30px -10px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:1px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;white-space:nowrap}
+#ctip.on{opacity:1;transform:none}
+#ctip b{font-size:14px;font-weight:750;color:var(--ink)}#ctip span{font-size:11px;color:var(--mut)}
+.spk{flex:0 0 64px;height:26px;display:block}.spk svg{width:64px;height:26px;display:block;overflow:visible}
+@media (max-width:350px){.spk{display:none}}
+.hbars{display:grid;gap:13px}
+.hb-l{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:6px}
+.hb-l>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-v{font-weight:650;white-space:nowrap}.hb-v em{font-style:normal;font-weight:500;color:var(--mut);font-size:12px;margin-left:4px}
+.hb-t{height:8px;border-radius:4px;background:var(--card2);overflow:hidden}
+.hb-t i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#000),var(--c));transform-origin:left;animation:cGrowX .8s cubic-bezier(.3,.7,.2,1) both}
+@keyframes cGrowX{from{transform:scaleX(0)}}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut);font-weight:550}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .dot{width:8px;height:8px}
+.badge{display:inline-block;vertical-align:2px;margin-left:6px;font-size:9.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--em);background:color-mix(in srgb,var(--em) 14%,transparent);padding:2px 7px;border-radius:99px}
+.sbars{display:flex;align-items:flex-end;gap:12px;border-bottom:1px solid var(--line)}
+.sbars>i{flex:1;min-width:0;display:flex;flex-direction:column-reverse;gap:2px;opacity:.5;transform-origin:bottom;animation:cGrow .7s cubic-bezier(.3,.7,.2,1) both}
+.sbars>i.on{opacity:1;filter:drop-shadow(0 0 10px rgba(63,242,176,.35))}
+.sbars b{display:block;min-height:2px;border-radius:4px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.pills button{height:36px;padding:0 13px;border-radius:18px;background:var(--card2,#161B22);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:13.5px}
+.pills button.on{color:var(--em);border-color:color-mix(in srgb,var(--em) 70%,transparent);background:color-mix(in srgb,var(--em) 14%,transparent)}
+.caxis span.on{color:var(--ink);font-weight:650}
 </style></head><body>
 <script>'use strict';
 /* ===== utilities ===== */
@@ -210,12 +256,15 @@ const addMonths = (s, n, anchorDay) => {
 const diffDays = (a, b) => Math.round((parseD(b) - parseD(a)) / 864e5);
 function nextOcc(s, freq, interval = 1, anchor) {
   interval = Math.max(1, +interval || 1);
+  if (freq === 'semi') { const [a, b] = Array.isArray(anchor) && anchor.length === 2 ? anchor : [15, 31]; const d = parseD(s), y = d.getFullYear(), mo = d.getMonth(), dim = (yy, mm) => new Date(yy, mm + 1, 0).getDate();
+    for (const [mm, dd] of [[mo, a], [mo, b], [mo + 1, a], [mo + 1, b]]) { const x = ymd(new Date(y, mm, Math.min(dd, dim(y, mm)))); if (x > s) return x; } return addDays(s, 15); }
   if (freq === 'day') return addDays(s, interval);
   if (freq === 'week') return addDays(s, 7 * interval);
   if (freq === 'year') return addMonths(s, 12 * interval, anchor);
   return addMonths(s, interval, anchor);
 }
 function freqText(r) {
+  if (r.freq === 'semi') return 'Twice a month';
   const n = +r.interval || 1;
   if (n === 1) return { day: 'Daily', week: 'Weekly', month: 'Monthly', year: 'Yearly' }[r.freq] || 'Monthly';
   if (n === 2 && r.freq === 'week') return 'Every 2 weeks';
@@ -365,8 +414,31 @@ function upcoming(from, to) {
   for (const t of S().transactions) if (t.planned && t.date <= to) out.push({ src: 'plan', id: t.id, date: t.date, name: t.note || catName(t.categoryId), amount: t.amount, kind: t.kind, categoryId: t.categoryId, accountId: t.accountId, toAccountId: t.toAccountId });
   return out.sort((a, b) => a.date.localeCompare(b.date) || b.amount - a.amount);
 }
+function incomeRecs() { return S().recurring.filter(r => r.active && r.kind === 'income'); }
+function mainPayRec() { const rs = incomeRecs(); return rs.find(r => r.main) || rs[0] || null; }
+function monthlyOf(r) { const a = +r.amount || 0, n = +r.interval || 1; return r.freq === 'week' ? a * 52 / 12 / n : r.freq === 'day' ? a * 365 / 12 / n : r.freq === 'semi' ? a * 2 : r.freq === 'year' ? a / 12 / n : a / n; }
+function incAvg(catId, months = 3) { const t = today(); return round2(sum(txIn(addDays(t, -months * 30), t, x => x.kind === 'income' && x.categoryId === catId), txBase) / months); }
+const INC_COL = ['#3FF2B0', '#5C8DFF', '#B66DFF', '#FFC23D', '#38C8FF', '#FF8A8A', '#F1D58C'];
+function incomeSources() {
+  const out = [], used = new Set(), mr = mainPayRec();
+  for (const r of incomeRecs()) { out.push({ type: 'rec', id: r.id, name: r.name, catId: r.categoryId, rec: r, monthly: round2(monthlyOf(r)), main: r === mr }); if (r.categoryId) used.add(r.categoryId); }
+  for (const c of S().categories) if (c.kind === 'income' && !c.hidden && !used.has(c.id)) { const avg = incAvg(c.id); if (c.varies || avg > 0) out.push({ type: 'cat', id: c.id, name: c.name, catId: c.id, cat: c, monthly: avg || +c.est || 0, varies: true }); }
+  out.sort((p, q) => (q.main ? 1 : 0) - (p.main ? 1 : 0)); out.forEach((s, i) => s.color = INC_COL[i % INC_COL.length]);
+  return out;
+}
+function incomeMonths(srcs, n = 6) {
+  const first = today().slice(0, 8) + '01', out = [];
+  for (let i = n - 1; i >= 0; i--) {
+    const s = addMonths(first, -i, 1), e = addDays(addMonths(s, 1, 1), -1), tx = txIn(s, e, x => x.kind === 'income'), parts = srcs.map(src => round2(sum(tx.filter(x => x.categoryId === src.catId), txBase)));
+    const known = new Set(srcs.map(x => x.catId)); parts.push(round2(sum(tx.filter(x => !known.has(x.categoryId)), txBase)));
+    out.push({ d: s, parts, v: round2(sum(parts, x => x)) });
+  }
+  return out;
+}
+function splitWanted(t) { const r = incomeRecs().find(r => r.categoryId && r.categoryId === t.categoryId); if (r) return r.split !== false; const c = cat(t.categoryId); return !(c && c.split === false); }
 function nextPayday() {
   const sp = S(), t = today();
+  if (sp.income.mode === 'recurring') { const mr = mainPayRec(); if (mr && mr.next > t && (!mr.end || mr.next <= mr.end)) return { date: mr.next, source: 'payday', rec: mr }; }
   if (sp.income.mode === 'recurring') { let best = null, rec = null; for (const r of sp.recurring) if (r.active && r.kind === 'income' && r.next > t && (!r.end || r.next <= r.end) && (!best || r.next < best)) { best = r.next; rec = r; } if (best) return { date: best, source: 'payday', rec }; }
   return { date: addDays(periodRange(0)[1], 1), source: 'period' };
 }
@@ -383,12 +455,15 @@ function safeToSpend() {
   const savedThisPeriod = sum(txIn(ps, pe, x => x.kind === 'transfer' && isSav(x.toAccountId) && isLiquid(acct(x.accountId))), txBase);
   const goalLeft = Math.max(0, (+sp.savingsGoal || 0) - savedThisPeriod - savingsRec);
   const savings = savingsRec + goalLeft;
-  const safe = cash - bills - savings;
+  const mr = pay.rec, recOf = id => S().recurring.find(r => r.id === id) || {};
+  const incomeItems = ups.filter(u => u.kind === 'income' && isLiquid(acct(u.accountId)) && !(u.src === 'rec' && ((mr && u.id === mr.id) || recOf(u.id).count === false)));
+  const incoming = sum(incomeItems, u => toBase(u.amount, acctCur(u.accountId)));
+  const safe = cash + incoming - bills - savings;
   const spentToday = sum(txIn(t, t, x => x.kind === 'expense' && isLiquid(acct(x.accountId))), txBase);
   const perDay = safe / days;
   const todayLeft = (safe + spentToday) / days - spentToday;
   const dayStart = (safe + spentToday) / days;
-  return { cash, bills, savings, safe, perDay, days, pay, spentToday, todayLeft, dayStart, pToday: dayStart > 0 ? clamp(todayLeft / dayStart) : 0, pSafe: cash > 0 ? clamp(safe / cash) : 0 };
+  return { cash, bills, savings, incoming, incomeItems, safe, perDay, days, pay, spentToday, todayLeft, dayStart, pToday: dayStart > 0 ? clamp(todayLeft / dayStart) : 0, pSafe: cash > 0 ? clamp(safe / cash) : 0 };
 }
 function spendReady() { const sp = S(); return sp.transactions.length > 0 || sp.recurring.length > 0 || sp.accounts.some(a => +a.opening); }
 function ensureChecking() { let a = primaryChecking(); if (!a) { a = { id: uid(), name: 'Checking', type: 'checking', currency: S().currency, opening: 0, emoji: '🏦' }; S().accounts.push(a); } return a; }
@@ -547,7 +622,8 @@ function buildDemo() {
   const brk = { id: uid(), name: 'Robinhood', type: 'investment', currency: 'USD', opening: 9400, emoji: '📈' }; sp.accounts.push(brk);
   const sal = sp.categories.find(c => c.name === 'Salary').id;
   let pay = addDays(t, 4); while (diffDays(addDays(t, -60), pay) > 0) pay = addDays(pay, -14);
-  sp.recurring.push({ id: uid(), name: 'Paycheck', amount: 1840, kind: 'income', categoryId: sal, accountId: chk.id, freq: 'week', interval: 2, next: pay, active: true });
+  sp.recurring.push({ id: uid(), name: 'Paycheck', amount: 1840, kind: 'income', categoryId: sal, accountId: chk.id, freq: 'week', interval: 2, next: pay, active: true, main: true });
+  { const gid = uid(); sp.categories.push({ id: gid, name: 'Side gig', emoji: '💵', kind: 'income', group: 'Income', budget: 0, src: true }); sp.recurring.push({ id: uid(), name: 'Side gig', amount: 150, kind: 'income', categoryId: gid, accountId: chk.id, freq: 'week', interval: 1, next: addDays(t, 2), active: true, split: false }); }
   sp.recurring.push({ id: uid(), name: 'Rent', amount: 1150, kind: 'expense', categoryId: C('Rent'), accountId: chk.id, freq: 'month', interval: 1, next: addMonths(addDays(t, 4), -2), anchor: parseD(addDays(t, 4)).getDate(), active: true });
   sp.recurring.push({ id: uid(), name: 'Netflix', amount: 15.49, kind: 'expense', categoryId: C('Subscriptions'), accountId: card.id, freq: 'month', interval: 1, next: addMonths(addDays(t, -1), -2), active: true });
   sp.recurring.push({ id: uid(), name: 'Card payment', amount: 400, kind: 'transfer', accountId: chk.id, toAccountId: card.id, freq: 'month', interval: 1, next: addMonths(addDays(t, 9), -2), active: true });
@@ -570,6 +646,43 @@ function buildDemo() {
   V.invest.entries.push({ id: uid(), accountId: 'i1', date: t, amount: 25, note: '' }, { id: uid(), accountId: 'i2', date: t, amount: 50, note: '' });
   const s0 = safeToSpend(); chk.opening = round2(chk.opening + 1176 - s0.safe);
   const demo = V; V = keep; return demo;
+}
+
+/* ---------- chart series ---------- */
+function sampleDates(days, pts) { const t = today(), step = Math.max(1, Math.round(days / pts)), out = []; for (let i = days; i > 0; i -= step) out.push(addDays(t, -i)); out.push(t); return out; }
+function dailySpend(days) {
+  const t = today(), from = addDays(t, -(days - 1)), map = {};
+  for (const x of txIn(from, t, x => x.kind === 'expense')) map[x.date] = (map[x.date] || 0) + txBase(x);
+  const out = []; for (let i = 0; i < days; i++) { const d = addDays(from, i); out.push({ d, v: round2(map[d] || 0) }); } return out;
+}
+function catBreakdown(a, b, n = 5) {
+  const map = {}; for (const x of txIn(a, b, x => x.kind === 'expense')) { const k = x.categoryId && cat(x.categoryId) ? x.categoryId : '_none'; map[k] = (map[k] || 0) + txBase(x); }
+  let arr = Object.entries(map).map(([id, v]) => ({ id, v: round2(v) })).filter(x => x.v > 0).sort((p, q) => q.v - p.v);
+  if (arr.length > n) { const rest = arr.slice(n - 1); arr = arr.slice(0, n - 1).concat([{ id: '_other', v: round2(sum(rest, r => r.v)), n: rest.length }]); }
+  return arr;
+}
+function acctSeries(days, pts = 18) {
+  const dates = sampleDates(days, pts), cur = {}, out = {};
+  for (const a of S().accounts) { cur[a.id] = +a.opening || 0; out[a.id] = []; }
+  const tx = S().transactions.filter(x => !x.planned).slice().sort((p, q) => p.date.localeCompare(q.date)); let j = 0;
+  for (const d of dates) { while (j < tx.length && tx[j].date <= d) { for (const [id, dv] of txEffects(tx[j])) if (id in cur) cur[id] += dv; j++; } for (const id in cur) out[id].push({ d, v: round2(cur[id]) }); }
+  const b = balances(); for (const id in out) { const s = out[id]; if (s.length) s[s.length - 1].v = round2(b[id]); }
+  return out;
+}
+function invMonths(n = 6) {
+  const first = today().slice(0, 8) + '01', out = [];
+  for (let i = n - 1; i >= 0; i--) { const s = addMonths(first, -i, 1), e = addDays(addMonths(s, 1, 1), -1); out.push({ d: s, v: round2(sum(I().entries.filter(x => x.date >= s && x.date <= e), x => x.amount)) }); }
+  return out;
+}
+function invAcctSeries(id, pts = 14) {
+  const es = I().entries.filter(e => e.accountId === id && isDate(e.date)).sort((p, q) => p.date.localeCompare(q.date)); if (!es.length) return [];
+  const days = Math.max(1, diffDays(es[0].date, today())); let j = 0, run = 0;
+  return sampleDates(days, pts).map(d => { while (j < es.length && es[j].date <= d) run += +es[j++].amount || 0; return { d, v: round2(run) }; });
+}
+function fundSeries(pts = 28) {
+  const ds = F().entries.map(e => e.date).filter(isDate).sort(); if (!ds.length) return [];
+  const start = addDays(ds[0], -1), days = Math.max(2, diffDays(start, today()));
+  return sampleDates(days, pts).map(d => ({ d, v: fBal(d) }));
 }
 
 /* ===== UI ===== */
@@ -607,6 +720,53 @@ function lineChart(series, w, h, c, fill = true) {
   const id = 'lg' + (++gid); const last = pts[pts.length - 1];
   return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="width:100%;height:${h}px;display:block;overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>${fill ? `<path d="${d} L${w} ${h} L0 ${h}Z" fill="url(#${id})"/>` : ''}<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="${c}"/></svg>`;
 }
+
+/* ---------- charts ---------- */
+const cpts = arr => esc(JSON.stringify(arr));
+function chartLine(ser, c, o = {}) {
+  if (!ser || ser.length < 2) return '';
+  const H = o.h || 120, W = 300, vs = ser.map(s => s.v); let lo = Math.min(...vs), hi = Math.max(...vs);
+  if (o.zero && lo > 0) lo = 0; if (o.ref != null) { hi = Math.max(hi, o.ref); lo = Math.min(lo, o.ref); } if (hi - lo < 1) { hi += 1; lo -= 1; }
+  const pad = 8, X = i => i / (ser.length - 1) * W, Y = v => pad + (1 - (v - lo) / (hi - lo)) * (H - pad * 2);
+  const pts = ser.map((s, i) => [X(i), Y(s.v)]), d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const id = 'cl' + (++gid), lab = s => s.l || fmtDate(s.d, o.dfmt || { month: 'short', day: 'numeric' });
+  const data = ser.map((s, i) => [lab(s), s.v, +(pts[i][1] / H * 100).toFixed(2)]), last = pts[pts.length - 1];
+  const ref = o.ref != null ? `<line x1="0" x2="${W}" y1="${Y(o.ref).toFixed(1)}" y2="${Y(o.ref).toFixed(1)}" class="cref-l"/>` : '';
+  return `<div class="chart" data-k="line" style="--c:${c};height:${H}px" data-pts="${cpts(data)}" data-fmt="${o.cents ? '' : 'w'}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".30"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#${id})"/>${ref}<path d="${d}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg><i class="cdot" style="left:100%;top:${(last[1] / H * 100).toFixed(2)}%"></i>${o.ref != null && o.refLabel ? `<span class="cref" style="top:${(Y(o.ref) / H * 100).toFixed(2)}%">${o.refLabel}</span>` : ''}</div>${o.axis === false ? '' : `<div class="caxis"><span>${lab(ser[0])}</span><span>${o.endLabel || lab(ser[ser.length - 1])}</span></div>`}`;
+}
+function chartBars(ser, c, o = {}) {
+  if (!ser || !ser.length) return '';
+  const H = o.h || 96, max = Math.max(1, ...ser.map(s => s.v), o.ref || 0), hi = o.hi == null ? ser.length - 1 : o.hi;
+  const lab = s => s.l || fmtDate(s.d, o.dfmt || { weekday: 'short', month: 'short', day: 'numeric' });
+  const data = ser.map(s => [lab(s), s.v]);
+  return `<div class="chart cbars" data-k="bar" style="--c:${c};height:${H}px" data-pts="${cpts(data)}" data-fmt="${o.cents ? '' : 'w'}">${ser.map((s, i) => `<i class="${i === hi ? 'on' : ''}${s.v > 0 ? '' : ' z'}" style="height:${s.v > 0 ? Math.max(3, s.v / max * 100).toFixed(1) : 0}%;animation-delay:${i * 22}ms"></i>`).join('')}${o.ref ? `<span class="cref-b" style="bottom:${(o.ref / max * 100).toFixed(2)}%"><em>${o.refLabel || ''}</em></span>` : ''}</div>${o.ticks ? `<div class="caxis even">${ser.map(s => `<span>${s.t}</span>`).join('')}</div>` : `<div class="caxis"><span>${o.startLabel || lab(ser[0])}</span><span>${o.endLabel || 'Today'}</span></div>`}`;
+}
+function spark(ser, c) {
+  if (!ser || ser.length < 2) return '<span class="spk"></span>';
+  const W = 64, H = 26, vs = ser.map(s => s.v); let lo = Math.min(...vs), hi = Math.max(...vs); const flat = hi - lo < .005 * Math.max(1, Math.abs(hi)); if (flat) { hi += 1; lo -= 1; }
+  const pts = ser.map((s, i) => [i / (ser.length - 1) * W, 3 + (1 - (s.v - lo) / (hi - lo)) * (H - 6)]), d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' '), id = 'sp' + (++gid);
+  return `<span class="spk"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".25"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts[pts.length - 1][0].toFixed(1)}" cy="${pts[pts.length - 1][1].toFixed(1)}" r="2.2" fill="${c}"/></svg></span>`;
+}
+function catBars(arr, c) {
+  const max = Math.max(1, ...arr.map(x => x.v)), tot = sum(arr, x => x.v) || 1;
+  return `<div class="hbars">${arr.map((x, i) => { const k = x.id === '_other' ? { emoji: '•••', name: `Other (${x.n})` } : x.id === '_none' ? { emoji: '🏷️', name: 'No category' } : cat(x.id) || { emoji: '🏷️', name: 'Other' }; return `<div class="hb"><div class="hb-l"><span>${k.emoji} ${esc(k.name)}</span><span class="hb-v">${m(x.v, { whole: true })} <em>${Math.round(x.v / tot * 100)}%</em></span></div><div class="hb-t"><i style="width:${(x.v / max * 100).toFixed(1)}%;--c:${c};animation-delay:${i * 60}ms"></i></div></div>`; }).join('')}</div>`;
+}
+function acctColor(a) { return a.linked === 'fund' ? '#FFC23D' : a.linked === 'invest' || a.type === 'investment' ? '#3FF2B0' : a.type === 'credit' ? '#FF8A8A' : '#38C8FF'; }
+let ctipT = 0;
+function chartTip(e) {
+  const ch = e.target.closest && e.target.closest('.chart'); const tip = $('#ctip');
+  if (!ch) return; const r = ch.getBoundingClientRect(), pts = JSON.parse(ch.dataset.pts || '[]'); if (!pts.length || !r.width) return;
+  const x = Math.min(r.width, Math.max(0, e.clientX - r.left)), bar = ch.dataset.k === 'bar';
+  const i = bar ? Math.min(pts.length - 1, Math.floor(x / r.width * pts.length)) : Math.round(x / r.width * (pts.length - 1));
+  const p = pts[i], cx = bar ? (i + .5) / pts.length * 100 : i / Math.max(1, pts.length - 1) * 100;
+  tip.innerHTML = `<b>${V.hide ? '•••' : money(p[1], { whole: ch.dataset.fmt === 'w' })}</b><span>${esc(p[0])}</span>`;
+  tip.classList.add('on'); const tw = tip.offsetWidth || 110;
+  tip.style.left = Math.min(window.innerWidth - tw - 8, Math.max(8, r.left + cx / 100 * r.width - tw / 2)) + 'px'; tip.style.top = (r.top - 46) + 'px';
+  $$('.chart .hov').forEach(h => h.remove());
+  ch.insertAdjacentHTML('beforeend', bar ? `<b class="hov bar" style="left:${(i / pts.length * 100).toFixed(2)}%;width:${(100 / pts.length).toFixed(2)}%"></b>` : `<b class="hov hair" style="left:${cx.toFixed(2)}%"></b><b class="hov hdot" style="left:${cx.toFixed(2)}%;top:${p[2]}%"></b>`);
+  clearTimeout(ctipT); ctipT = setTimeout(chartTipOff, e.pointerType === 'mouse' ? 4000 : 1800);
+}
+function chartTipOff() { const t = $('#ctip'); if (t) t.classList.remove('on'); $$('.chart .hov').forEach(h => h.remove()); }
 const vib = n => { try { navigator.vibrate && navigator.vibrate(n); } catch (e) { } };
 const payLabel = d => { const x = diffDays(today(), d); return x <= 6 ? fmtDate(d, { weekday: 'short' }) : fmtDate(d); };
 const hdr = (eye, title, right = '') => `<div class="hdr"><div><div class="eyebrow">${eye}</div><h1>${title}</h1></div>${right}</div>`;
@@ -660,13 +820,13 @@ function upNext() {
   for (const ac of dueToday()) if (!doneOn(ac.id, t)) items.push({ date: t, ico: '📈', k: 'var(--em)', t: `${esc(ac.name)} check-in`, d: 'Due today', a: m(ac.amount), act: `data-act="checkin" data-id="${ac.id}"` });
   if (spendReady()) for (const u of upcoming(t, addDays(t, 14)).slice(0, 6)) {
     const inc = u.kind === 'income';
-    items.push({ date: u.date, ico: inc ? '💸' : u.kind === 'transfer' ? '↔︎' : catEmoji(u.categoryId), k: inc ? 'var(--em)' : 'var(--cy)', t: esc(u.name), d: (inc ? 'Payday · ' : '') + relDay(u.date), a: `<span class="${inc ? 'pos' : ''}">${inc ? '+' : ''}${m(u.amount)}</span>`, act: u.src === 'rec' ? `data-act="editRec" data-id="${u.id}"` : '' });
+    { const mr = mainPayRec(); items.push({ date: u.date, ico: inc ? '💸' : u.kind === 'transfer' ? '↔︎' : catEmoji(u.categoryId), k: inc ? 'var(--em)' : 'var(--cy)', t: esc(u.name), d: (inc ? (mr && u.id === mr.id ? 'Payday · ' : 'Income · ') : '') + relDay(u.date), a: `<span class="${inc ? 'pos' : ''}">${inc ? '+' : ''}${m(u.amount)}</span>`, act: u.src === 'rec' ? `data-act="editRec" data-id="${u.id}"` : '' }); }
   }
   const c = F().contrib; if (c.auto && c.amount > 0 && c.next) items.push({ date: c.next, ico: '🛡️', k: 'var(--go)', t: 'FU Fund contribution', d: relDay(c.next), a: m(c.amount), act: 'data-act="plan"' });
   return items.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
 }
 function rowItem(x) { return `<div class="row" ${x.act || ''}>${ico(x.ico, x.k)}<div class="grow"><div class="t">${x.t}</div><div class="d">${x.d}</div></div><div class="a">${x.a}</div></div>`; }
-function paycheckToday() { return S().transactions.find(t => !t.planned && t.kind === 'income' && t.date === today() && !t.split); }
+function paycheckToday() { return S().transactions.find(t => !t.planned && t.kind === 'income' && t.date === today() && !t.split && splitWanted(t)); }
 function homeView() {
   const dt = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }).toUpperCase();
   let h = hdr(dt, greet(), avatar());
@@ -704,13 +864,16 @@ function spendView() {
   const s = safeToSpend(), [ps, pe] = periodRange(0);
   let h = hdr(`SPEND · PAYDAY ${payLabel(s.pay.date).toUpperCase()}`, 'Safe to spend');
   h += `<div class="card acc"><div class="hero"><div><div class="lab" style="margin-bottom:10px">Today</div><div class="big">${m(Math.max(0, s.todayLeft), { whole: true })}</div><div class="sub">${m(s.perDay, { whole: true })} a day for ${s.days} day${s.days === 1 ? '' : 's'}</div></div>${ring(s.pToday, 96, 10, COL.spend, `<div style="font-size:18px;font-weight:800">${Math.round(s.pToday * 100)}%</div>`)}</div>
-  <div class="row" style="margin-top:8px"><div class="grow d">Cash on hand</div><div class="a">${m(s.cash)}</div></div><div class="row"><div class="grow d">Bills before payday</div><div class="a">−${m(s.bills)}</div></div>${s.savings ? `<div class="row"><div class="grow d">Set aside</div><div class="a">−${m(s.savings)}</div></div>` : ''}<div class="row"><div class="grow t">Safe until payday</div><div class="a ${s.safe < 0 ? 'neg' : ''}">${m(s.safe)}</div></div></div>`;
+  <div class="row" style="margin-top:8px"><div class="grow d">Cash on hand</div><div class="a">${m(s.cash)}</div></div>${s.incoming ? `<div class="row" data-act="view" data-v="income"><div class="grow d">Coming in before payday</div><div class="a pos">+${m(s.incoming)}</div></div>` : ''}${s.bills ? `<div class="row"><div class="grow d">Bills before payday</div><div class="a">−${m(s.bills)}</div></div>` : ''}${s.savings ? `<div class="row"><div class="grow d">Set aside</div><div class="a">−${m(s.savings)}</div></div>` : ''}<div class="row"><div class="grow t">Safe until payday</div><div class="a ${s.safe < 0 ? 'neg' : ''}">${m(s.safe)}</div></div></div>`;
+  { const ds = dailySpend(14), tot = sum(ds, x => x.v);
+    h += `<div class="card"><div class="lab">Spending · 14 days <span>${m(tot / 14, { whole: true })} a day</span></div><div class="mid" style="margin-bottom:12px">${m(tot, { whole: true })}</div>${chartBars(ds, '#38C8FF', { ref: s.perDay > 0 && s.perDay <= Math.max(...ds.map(x => x.v)) * 2.5 ? s.perDay : null, refLabel: 'Safe a day', startLabel: fmtDate(ds[0].d) })}</div>`;
+    const cb = catBreakdown(ps, pe); if (cb.length) h += `<div class="card"><div class="lab">Where it went <span>${fmtDate(ps)}–${fmtDate(pe)}</span></div>${catBars(cb, '#38C8FF')}</div>`; }
   const bud = S().categories.filter(c => c.kind === 'expense' && +c.budget > 0);
   h += `<div class="card"><div class="lab">Budgets · ${fmtDate(ps)}–${fmtDate(pe)} <button data-act="budgets">Edit</button></div>${bud.length ? bud.map(c => { const sp = catSpent(c.id, ps, pe), p = sp / c.budget; return `<div style="padding:7px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${c.emoji} ${esc(c.name)}</span><span class="${p > 1 ? 'neg' : 'mut'}">${m(sp, { whole: true })} / ${m(c.budget, { whole: true })}</span></div><div class="prog" style="--k:${p > 1 ? 'var(--neg)' : p > .85 ? 'var(--go)' : 'var(--cy)'};--k2:${p > 1 ? 'var(--neg)' : p > .85 ? 'var(--go2)' : 'var(--cy2)'}"><i style="width:${Math.min(100, p * 100)}%"></i></div></div>`; }).join('') : '<div class="empty">No budgets yet. <button class="link" data-act="budgets">Set some</button></div>'}</div>`;
   const tx = S().transactions.filter(t => !t.planned).slice().sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0));
   const shown = NAV.allTx ? tx.slice(0, 200) : tx.slice(0, 8);
   h += `<div class="card list"><div class="lab">Recent ${tx.length > 8 ? `<button data-act="allTx">${NAV.allTx ? 'Less' : 'See all'}</button>` : ''}</div>${shown.length ? shown.map(txRow).join('') : '<div class="empty">Nothing yet. Tap + to add a purchase.</div>'}</div>`;
-  h += recCard() + acctCard();
+  h += incomeCard() + recCard() + acctCard();
   h += `<button class="btn ghost" data-act="split" data-id="">Split a paycheck</button>`;
   return h;
 }
@@ -723,12 +886,12 @@ function txRow(t) {
   return `<div class="row" data-act="editTx" data-id="${t.id}">${ico(e, t.kind === 'income' ? 'var(--em)' : 'var(--cy)')}<div class="grow"><div class="t">${esc(name)}</div><div class="d">${relDay(t.date)}${t.kind === 'expense' || t.kind === 'income' ? ' · ' + esc(catName(t.categoryId)) : ''}${a && S().accounts.length > 1 ? ' · ' + esc(a.name) : ''}</div></div><div class="a ${cls}">${amt}</div></div>`;
 }
 function acctCard() {
-  const b = balances(), accs = S().accounts.filter(a => !a.archived);
-  return `<div class="card list"><div class="lab">Accounts <button data-act="addAcct" data-id="">Add</button></div>${accs.map(a => `<div class="row" data-act="addAcct" data-id="${a.id}">${ico(a.emoji || '🏦', a.linked === 'fund' ? 'var(--go)' : a.linked === 'invest' || a.type === 'investment' ? 'var(--em)' : 'var(--cy)')}<div class="grow"><div class="t">${esc(a.name)}</div><div class="d">${a.linked ? 'Linked to ' + (a.linked === 'fund' ? 'FU Fund' : 'Invest') : { checking: 'Checking', savings: 'Savings', investment: 'Investing', credit: 'Credit card', cash: 'Cash' }[a.type] || ''}</div></div><div class="a ${b[a.id] < 0 ? 'neg' : ''}">${m(toBase(b[a.id], a.currency))}</div></div>`).join('')}</div>`;
+  const b = balances(), accs = S().accounts.filter(a => !a.archived), ser = accs.length ? acctSeries(30) : {};
+  return `<div class="card list"><div class="lab">Accounts <button data-act="addAcct" data-id="">Add</button></div>${accs.map(a => `<div class="row" data-act="addAcct" data-id="${a.id}">${ico(a.emoji || '🏦', a.linked === 'fund' ? 'var(--go)' : a.linked === 'invest' || a.type === 'investment' ? 'var(--em)' : 'var(--cy)')}<div class="grow"><div class="t">${esc(a.name)}</div><div class="d">${a.linked ? 'Linked to ' + (a.linked === 'fund' ? 'FU Fund' : 'Invest') : { checking: 'Checking', savings: 'Savings', investment: 'Investing', credit: 'Credit card', cash: 'Cash' }[a.type] || ''}</div></div>${spark(ser[a.id], acctColor(a))}<div class="a ${b[a.id] < 0 ? 'neg' : ''}">${m(toBase(b[a.id], a.currency))}</div></div>`).join('')}</div>`;
 }
 function recCard() {
   const rs = S().recurring.filter(r => r.active).slice().sort((a, b) => a.next.localeCompare(b.next));
-  return `<div class="card list"><div class="lab">Bills & paydays <button data-act="newRec" data-k="expense">Add</button></div>${rs.length ? rs.map(r => `<div class="row" data-act="editRec" data-id="${r.id}">${ico(r.kind === 'income' ? '💸' : r.kind === 'transfer' ? '↔︎' : catEmoji(r.categoryId), r.kind === 'income' ? 'var(--em)' : 'var(--cy)')}<div class="grow"><div class="t">${esc(r.name)}</div><div class="d">${freqText(r)} · next ${relDay(r.next)}</div></div><div class="a ${r.kind === 'income' ? 'pos' : ''}">${r.kind === 'income' ? '+' : ''}${m(r.amount)}</div></div>`).join('') : '<div class="empty">Add your payday and regular bills.</div>'}</div>`;
+  return `<div class="card list"><div class="lab">Bills & paydays <button data-act="newRec" data-k="expense">Add</button></div>${rs.length ? rs.map(r => `<div class="row" data-act="editRec" data-id="${r.id}">${ico(r.kind === 'income' ? '💸' : r.kind === 'transfer' ? '↔︎' : catEmoji(r.categoryId), r.kind === 'income' ? 'var(--em)' : 'var(--cy)')}<div class="grow"><div class="t">${esc(r.name)}</div><div class="d">${freqText(r)} · next ${relDay(r.next)}</div></div><div class="a ${r.kind === 'income' ? 'pos' : ''}">${r.kind === 'income' ? '+' : ''}${m(r.amount)}</div></div>`).join('') : '<div class="empty">Add your regular bills.</div>'}</div>`;
 }
 
 /* ---------- invest ---------- */
@@ -739,10 +902,11 @@ function investView() {
   h += `<div class="card acc"><div class="hero">${ring(mo.p, 116, 11, COL.invest, `<div style="font-size:30px;font-weight:800;line-height:1">${st}</div><div class="eyebrow" style="font-size:9.5px;margin-top:3px">day streak</div>`)}<div style="text-align:right"><div class="lab" style="justify-content:flex-end;margin-bottom:6px">This month</div><div class="mid">${m(mo.amt, { whole: true })}</div><div class="sub">${mo.did} of ${mo.due} check-ins</div>${mo.planned ? `<div class="sub" style="margin-top:2px">Plan ${m(mo.planned, { whole: true })}</div>` : ''}</div></div>`;
   const wk = []; for (let i = 6; i >= 0; i--) { const d = addDays(t, -i); wk.push({ d, on: I().entries.some(e => e.date === d) }); }
   h += `<div class="week">${wk.map(w => `<div>${fmtDate(w.d, { weekday: 'narrow' })}<span class="${w.on ? 'on' : w.d === t ? 'today' : ''}"></span></div>`).join('')}</div></div>`;
+  { const im = invMonths(6); h += `<div class="card"><div class="lab">Invested · 6 months <span>${m(sum(im, x => x.v), { whole: true })}</span></div>${chartBars(im.map(x => ({ ...x, l: fmtDate(x.d, { month: 'long', year: 'numeric' }), t: fmtDate(x.d, { month: 'short' }) })), '#3FF2B0', { h: 110, ticks: true })}</div>`; }
   const accs = invActive();
   h += `<div class="card list"><div class="lab">Today <button data-act="invAcct" data-id="">Add</button></div>${accs.map(ac => { const due = isDueOn(ac, t), done = doneOn(ac.id, t); return `<div class="row" data-act="invAcct" data-id="${ac.id}"><div class="ico" style="--k:${ac.color}"><i class="dot" style="background:${ac.color};width:12px;height:12px"></i></div><div class="grow"><div class="t">${esc(ac.name)}</div><div class="d">${m(ac.amount)} ${invFreq(ac)}${due ? '' : ' · next ' + relDay(nextDueAfter(ac))}</div></div>${due ? `<button class="check ${done ? 'on' : ''}" style="--k:${ac.color}" data-act="checkin" data-id="${ac.id}" aria-label="Check in">${done ? ICON.check : ''}</button>` : `<button class="checkin" style="--k:${ac.color}" data-act="checkin" data-id="${ac.id}">${done ? 'Done' : 'Extra'}</button>`}</div>`; }).join('')}<button class="addrow" data-act="invAcct" data-id=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add account</button></div>`;
   const tot = invTotal();
-  h += `<div class="card list"><div class="lab">All-time invested</div><div class="mid" style="margin-bottom:8px">${m(tot, { whole: true })}</div>${accs.map(ac => `<div class="row"><i class="dot" style="background:${ac.color}"></i><div class="grow t" style="font-weight:500">${esc(ac.name)}</div><div class="a">${m(sum(I().entries.filter(e => e.accountId === ac.id), e => e.amount), { whole: true })}</div></div>`).join('')}<div class="note">What you've put in, not market value.</div></div>`;
+  h += `<div class="card list"><div class="lab">All-time invested</div><div class="mid" style="margin-bottom:8px">${m(tot, { whole: true })}</div>${accs.map(ac => `<div class="row" data-act="invAcct" data-id="${ac.id}"><i class="dot" style="background:${ac.color}"></i><div class="grow t" style="font-weight:500">${esc(ac.name)}</div>${spark(invAcctSeries(ac.id), ac.color)}<div class="a">${m(sum(I().entries.filter(e => e.accountId === ac.id), e => e.amount), { whole: true })}</div></div>`).join('')}<div class="note">What you've put in, not market value.</div></div>`;
   return h;
 }
 function nextDueAfter(ac) { let d = addDays(today(), 1); for (let i = 0; i < 400; i++, d = addDays(d, 1)) if (isDueOn(ac, d)) return d; return d; }
@@ -756,6 +920,7 @@ function fundView() {
   h += `<div class="card rim" style="text-align:center"><div style="display:flex;justify-content:center;margin:4px 0 10px">${ring(g ? b / g : 0, 168, 13, COL.fund, mo != null ? `<div style="font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1">${monthsText(mo).replace(' mo', '')}</div><div class="eyebrow" style="font-size:10px;margin-top:4px">${mo < 1 ? 'of freedom' : 'months free'}</div>` : `<div class="mid">${m(b, { whole: true })}</div>`)}</div>
   <div class="mid">${m(b)}</div>${mo != null && b > 0 ? `<div class="sub">${mo >= 1200 ? 'You could walk away for good' : 'You could walk away until ' + fmtDate(walkAway(mo), { month: 'short', day: 'numeric', year: 'numeric' })}</div>` : ''}${g ? `<span class="chip warn"><i class="dot" style="background:var(--go)"></i>${Math.round(clamp(b / g) * 100)}% of ${gm ? monthsText(gm) : m(g, { whole: true })} goal</span>` : ''}</div>
   <div class="two" style="margin-bottom:14px"><button class="btn gold" data-act="qa" data-m="fund" data-dir="add">Add money</button><button class="btn ghost" data-act="qa" data-m="fund" data-dir="out">Take out</button></div>`;
+  { const fs = fundSeries(); if (fs.length >= 2) { const mx = Math.max(...fs.map(x => x.v)), showG = g > 0 && mx >= g * .3; h += `<div class="card"><div class="lab">Growth <span>${g ? Math.round(clamp(b / g) * 100) + '% of goal' : ''}</span></div>${chartLine(fs, '#FFC23D', { h: 130, zero: true, ref: showG ? g : null, refLabel: showG ? 'Goal ' + money(g, { whole: true, compact: g >= 10000 }) : '', endLabel: 'Today' })}</div>`; } }
   const ms = fMilestones();
   if (ms.length) h += `<div class="card"><div class="lab">Milestones</div><div class="ms" style="grid-template-columns:repeat(${ms.length},1fr)">${ms.map(x => `<div class="${b >= x.amount ? 'on' : ''}">${x.label}<small>${b >= x.amount ? 'Reached' : m(x.amount, { whole: true, compact: x.amount >= 10000 })}</small></div>`).join('')}</div></div>`;
   const et = fEta();
@@ -777,7 +942,7 @@ function networthView() {
   const pos = sum(rows.filter(x => x[1] > 0), x => x[1]) || 1;
   return topBar('Net worth') + `<div style="text-align:center;margin:6px 0 4px"><div class="big">${m(p.total, { whole: true })}</div><div class="sub ${ch >= 0 ? 'pos' : 'neg'}">${ch >= 0 ? '▲' : '▼'} ${m(Math.abs(ch), { whole: true })} ${r === 0 ? 'all time' : r === 30 ? 'this month' : r === 90 ? 'in 3 months' : 'this year'}</div></div>
   <div class="ranges">${[[30, '1M'], [90, '3M'], [365, '1Y'], [0, 'All']].map(([v, l]) => `<button class="${r === v ? 'on' : ''}" data-act="nwRange" data-r="${v}">${l}</button>`).join('')}</div>
-  <div class="card">${lineChart(ser, 320, 150, '#F1D58C')}</div>
+  <div class="card">${chartLine(ser, '#F1D58C', { h: 160, endLabel: 'Today' })}</div>
   <div class="card list"><div class="lab">What it's made of</div><div class="segbar">${rows.filter(x => x[1] > 0).map(x => `<i style="flex:${x[1] / pos};background:${x[2]}"></i>`).join('')}</div>${rows.map(x => `<div class="row"><i class="dot" style="background:${x[2]}"></i><div class="grow t" style="font-weight:500">${x[0]}</div><div class="a ${x[1] < 0 ? 'neg' : ''}">${m(x[1], { whole: true })}</div></div>`).join('') || '<div class="empty">Add accounts to see your net worth.</div>'}<div class="note">Invested counts what you've put in, not market value.</div></div>`;
 }
 function recapView() {
@@ -791,12 +956,12 @@ function recapView() {
 function settingsView() {
   const tg = (on, act) => `<button class="toggle ${on ? 'on' : ''}" data-act="${act}" aria-pressed="${!!on}"></button>`;
   const r = (t, d, right, act = '') => `<div class="row" ${act}><div class="grow"><div class="t">${t}</div>${d ? `<div class="d">${d}</div>` : ''}</div>${right}</div>`;
-  const pay = S().recurring.find(x => x.kind === 'income' && x.active);
+  const srcs = incomeSources(), inc = sum(srcs, x => x.monthly);
   return topBar('Settings') + `<div class="card list"><div class="lab">Privacy</div>
   ${r('Face ID lock', 'Asks for Face ID when Vault opens', tg(V.lock, 'lockToggle'))}
   ${r('Hide amounts', 'Blurs every number until you turn it off', tg(V.hide, 'hideToggle'))}</div>
   <div class="card list"><div class="lab">Money</div>
-  ${r('Payday', pay ? `${m(pay.amount)} · ${freqText(pay)} · next ${relDay(pay.next)}` : 'Not set', '<span class="chev">›</span>', pay ? `data-act="editRec" data-id="${pay.id}"` : 'data-act="newRec" data-k="income"')}
+  ${r('Income', srcs.length ? `${srcs.length} source${srcs.length === 1 ? '' : 's'} · about ${m(inc, { whole: true })} a month` : 'Not set', '<span class="chev">›</span>', 'data-act="view" data-v="income"')}
   ${r('Monthly cost of life', F().monthly ? m(F().monthly) : 'Not set', '<span class="chev">›</span>', 'data-act="plan"')}
   ${r('Payday split', `${V.split.spend}% spend · ${V.split.invest}% invest · ${V.split.fund}% fund`, '<span class="chev">›</span>', 'data-act="split" data-id=""')}
   ${r('Move money from checking', 'Fund deposits and check-ins come out of checking', tg(V.link, 'linkToggle'))}</div>
@@ -822,7 +987,7 @@ function menuSheet() {
   <div class="row" data-act="hideToggle">${ico(V.hide ? '👁️' : '🙈', 'var(--rim)')}<div class="grow t">${V.hide ? 'Show amounts' : 'Hide amounts'}</div></div>
   <div class="row" data-act="view" data-v="settings">${ico('⚙️', 'var(--rim)')}<div class="grow t">Settings</div><span class="chev">›</span></div></div>`);
 }
-const VIEWS = { networth: networthView, recap: recapView, settings: settingsView, movein: moveinView };
+const VIEWS = { income: incomeView, networth: networthView, recap: recapView, settings: settingsView, movein: moveinView };
 const TABS = { home: homeView, spend: spendView, invest: investView, fund: fundView };
 
 /* ---------- render ---------- */
@@ -861,7 +1026,7 @@ function qaRender() {
   const q = QA, c = qaColor(), st = `--k:${c[0]};--k2:${c[1]}`; let mid = '';
   if (q.mode === 'spend') {
     if (!spendReady() && !S().accounts.some(a => +a.opening)) mid += '';
-    const cats = (q.kind === 'income' ? S().categories.filter(x => x.kind === 'income') : topCats(8));
+    const cats = (q.kind === 'income' ? S().categories.filter(x => x.kind === 'income' && !x.hidden) : topCats(8));
     mid += `<div class="cats" style="${st}">${q.kind === 'expense' ? cats.map(x => `<button class="${q.cat === x.id ? 'on' : ''}" data-act="qaCat" data-id="${x.id}">${x.emoji} ${esc(x.name)}</button>`).join('') + `<button data-act="qaKind" data-k="income">💰 Got paid</button>` : `<button class="on" data-act="qaKind" data-k="expense">← Spent</button>` + cats.map(x => `<button class="${q.cat === x.id ? 'on' : ''}" data-act="qaCat" data-id="${x.id}">${x.emoji} ${esc(x.name)}</button>`).join('')}</div>`;
     const liq = S().accounts.filter(a => !a.archived && !a.linked);
     if (liq.length > 1) mid += `<select class="in" id="qaAcc" style="height:40px;font-size:14px;margin-bottom:10px">${liq.map(a => `<option value="${a.id}" ${a.id === q.acc ? 'selected' : ''}>${q.kind === 'income' ? 'Into' : 'From'} ${esc(a.name)}</option>`).join('')}</select>`;
@@ -896,7 +1061,7 @@ function qaSave() {
     const t = { id: uid(), date: today(), amount: amt, kind: q.kind, categoryId: q.cat, accountId: q.acc, toAccountId: null, note: q.note, tags: [], planned: false, created: Date.now() };
     S().transactions.push(t); save(); closeSheet(); rerender(); vib(10);
     toast(`${q.kind === 'income' ? 'Added' : 'Spent'} ${money(amt)}`, () => { S().transactions = S().transactions.filter(x => x.id !== t.id); });
-    if (q.kind === 'income') setTimeout(() => splitSheet(t.id), 400);
+    if (q.kind === 'income' && splitWanted(t)) setTimeout(() => splitSheet(t.id), 400);
   } else if (q.mode === 'invest') {
     if (!q.inv) { toast('Add an investing account first'); return; }
     const undo = checkIn(q.inv, amt, q.link); closeSheet(); rerender(); toast(`Checked in ${money(amt)}`, undo);
@@ -1158,7 +1323,8 @@ const ACT = {
   allTx: () => { NAV.allTx = !NAV.allTx; rerender(); },
   addAcct: d => acctSheet(d.id || null), acctSave: d => acctSave(d.id || null),
   acctArchive: d => { const a = acct(d.id); if (!a) return closeSheet(); a.archived = true; save(); closeSheet(); rerender(); toast(`${esc(a.name)} archived`, () => { a.archived = false; }); },
-  newRec: d => recSheet(null, d.k), editRec: d => recSheet(d.id), recSave: d => recSave(d.id || null, d.k),
+  newRec: d => d.k === 'income' ? incSheet(null) : recSheet(null, d.k), editRec: d => { const r = S().recurring.find(x => x.id === d.id); r && r.kind === 'income' ? incSheet(d.id) : recSheet(d.id); },
+  incNew: () => incSheet(null), incEdit: d => incSheet(d.id), incFreq: d => incFreq(d.f), incTg: d => { const b = $('#it-' + d.k); if (b) { b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); } }, incSave: d => incSave(d.id || null), incDel: d => incDel(d.id), recSave: d => recSave(d.id || null, d.k),
   recKind: d => { if (d.id) { const r = S().recurring.find(x => x.id === d.id); if (!r) return closeSheet(); r.kind = d.k; r.categoryId = (S().categories.find(c => c.kind === (d.k === 'income' ? 'income' : 'expense')) || {}).id; recSheet(d.id); } else recSheet(null, d.k); },
   recDel: d => { const r = S().recurring.find(x => x.id === d.id); if (!r) return closeSheet(); r.active = false; save(); closeSheet(); rerender(); toast('Stopped', () => { r.active = true; }); },
   budgets: () => budgetsSheet(),
@@ -1183,7 +1349,7 @@ const ACT = {
   setupSave: () => {
     V.name = (val('suName') || '').trim(); const bal = num('suBal'), amt = num('suAmt'), mo = num('suMonthly'), pay = val('suPay');
     const chk = ensureChecking(); if (isFinite(bal)) chk.opening = round2(bal);
-    if (amt > 0 && pay) { const [freq, n] = val('suFreq').split(':'); const sal = S().categories.find(c => c.kind === 'income'); S().recurring.push({ id: uid(), name: 'Paycheck', amount: round2(amt), kind: 'income', categoryId: sal && sal.id, accountId: chk.id, freq, interval: +n, next: pay, anchor: freq === 'month' ? parseD(pay).getDate() : undefined, active: true }); processRecurring(); }
+    if (amt > 0 && pay) { const [freq, n] = val('suFreq').split(':'); const sal = S().categories.find(c => c.kind === 'income'); S().recurring.push({ id: uid(), main: true, name: 'Paycheck', amount: round2(amt), kind: 'income', categoryId: sal && sal.id, accountId: chk.id, freq, interval: +n, next: pay, anchor: freq === 'month' ? parseD(pay).getDate() : undefined, active: true }); processRecurring(); }
     if (mo > 0) F().monthly = round2(mo);
     V.setup = true; save(); closeSheet(); NAV.tab = 'home'; NAV.view = null; render(); vib([15, 40, 15]);
   },
@@ -1196,7 +1362,7 @@ const ACT = {
 /* ---------- boot ---------- */
 let DL = null;
 function boot() {
-  document.body.insertAdjacentHTML('beforeend', '<div class="aura"></div><div id="app"></div><nav id="tabs"></nav><div id="scrim"></div><div id="sheet" role="dialog"></div><div id="toast" role="status"></div><div id="lock"></div><input type="file" id="file" accept=".json,application/json" hidden>');
+  document.body.insertAdjacentHTML('beforeend', '<div class="aura"></div><div id="app"></div><nav id="tabs"></nav><div id="scrim"></div><div id="sheet" role="dialog"></div><div id="toast" role="status"></div><div id="ctip" aria-hidden="true"></div><div id="lock"></div><input type="file" id="file" accept=".json,application/json" hidden>');
   load(); if (V.link === undefined) V.link = true;
   const n = processRecurring() + fProcessAuto(); if (n) save();
   render(); maybeLock();
@@ -1205,6 +1371,7 @@ function boot() {
   try { if (window.claude && claude.use) claude.use('downloads').then(d => { DL = d; }).catch(() => { }); } catch (e) { }
   document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; const f = ACT[el.dataset.act]; if (!f) return; e.preventDefault(); e.stopPropagation(); f(el.dataset, el, e); });
   $('#scrim').addEventListener('click', closeSheet);
+  document.addEventListener('pointerdown', chartTip); document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) chartTip(e); }, { passive: true }); window.addEventListener('scroll', chartTipOff, { passive: true });
   document.addEventListener('input', e => { const el = e.target; if (el.dataset.in === 'split') splitInput(el.dataset.k, el.value); else if (el.dataset.in === 'splitAmt') { SPL.amt = parseAmount(el.value) || 0; ['sp', 'iv', 'fd'].forEach(x => $('#sv-' + x).textContent = money(SPL.amt * SPL[x] / 100)); const b = $('#spBills'); if (b) { const nx = nextPayday(); const bills = sum(upcoming(today(), addDays(nx.date, -1)).filter(u => u.kind === 'expense'), u => u.amount); b.innerHTML = billsLine(SPL.amt * SPL.sp / 100, bills, nx.date); } $('[data-act="splitSave"]').textContent = 'Split ' + money(SPL.amt); } });
   document.addEventListener('change', e => { if (e.target.id === 'file') onFile(e.target.files[0]); if (e.target.dataset.in === 'invFreq') $('#iWhen').innerHTML = invWhen(e.target.value, {}); });
   let hiddenAt = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); flushIDB(); } else { if (Date.now() - hiddenAt > 60000) maybeLock(); const n2 = processRecurring() + fProcessAuto(); if (n2) { save(); rerender(); } } });
@@ -1212,4 +1379,83 @@ function boot() {
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic|usercontent/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => { });
 }
 boot();
+
+/* ---------- income sources ---------- */
+function incSub(s) { return s.type === 'rec' ? `${freqText(s.rec)} · next ${relDay(s.rec.next)}` : `Varies${s.monthly ? ' · about ' + m(s.monthly, { whole: true }) + ' a month' : ''}`; }
+function incomeCard() {
+  const srcs = incomeSources(); if (!srcs.length) return `<div class="card" data-act="incNew"><div class="lab">Income</div><div class="sub">Add your paycheck and any side income.</div></div>`;
+  const tot = sum(srcs, x => x.monthly) || 1;
+  return `<div class="card" data-act="view" data-v="income"><div class="lab">Income <span>${srcs.length} source${srcs.length === 1 ? '' : 's'} ›</span></div><div class="mid">${m(sum(srcs, x => x.monthly), { whole: true })}<small class="mut" style="font-size:14px;font-weight:500"> a month</small></div><div class="segbar" style="margin-top:12px">${srcs.filter(x => x.monthly > 0).map(x => `<i style="flex:${x.monthly / tot};background:${x.color}"></i>`).join('')}</div><div class="legend">${srcs.map(x => `<span><i class="dot" style="background:${x.color}"></i>${esc(x.name)}</span>`).join('')}</div></div>`;
+}
+function chartStack(ser, cols) {
+  const max = Math.max(1, ...ser.map(s => s.v)), data = ser.map(s => [fmtDate(s.d, { month: 'long', year: 'numeric' }), s.v]), last = ser.length - 1;
+  return `<div class="chart sbars" data-k="bar" style="height:130px" data-pts="${cpts(data)}" data-fmt="w">${ser.map((s, i) => `<i class="${i === last ? 'on' : ''}" style="height:${s.v > 0 ? Math.max(3, s.v / max * 100).toFixed(1) : 0}%;animation-delay:${i * 40}ms">${s.parts.map((p, j) => p > 0 ? `<b style="flex:${p};background:${cols[j] || '#8C939C'}"></b>` : '').join('')}</i>`).join('')}</div><div class="caxis even" style="gap:12px">${ser.map((s, i) => `<span class="${i === last ? 'on' : ''}">${fmtDate(s.d, { month: 'short' })}</span>`).join('')}</div>`;
+}
+function incomeView() {
+  const srcs = incomeSources(), tot = sum(srcs, x => x.monthly), mon = incomeMonths(srcs), hasHist = mon.some(x => x.v > 0);
+  let h = topBar('Income');
+  h += `<div class="card rim"><div class="lab">Coming in · a month <span>${srcs.length} source${srcs.length === 1 ? '' : 's'}</span></div><div class="big">${m(tot, { whole: true })}</div><div class="sub">expected</div>${srcs.length ? `<div class="legend" style="margin-top:12px">${srcs.map(x => `<span><i class="dot" style="background:${x.color}"></i>${esc(x.name)}</span>`).join('')}</div>` : ''}${hasHist ? `<div style="height:14px"></div>${chartStack(mon, srcs.map(x => x.color).concat(['#8C939C']))}` : ''}</div>`;
+  h += `<div class="card list"><div class="lab">Sources</div>${srcs.length ? srcs.map(s => `<div class="row" data-act="incEdit" data-id="${s.id}"><div class="ico" style="--k:${s.color}"><i class="dot" style="background:${s.color};width:12px;height:12px"></i></div><div class="grow"><div class="t">${esc(s.name)}${s.main ? ' <span class="badge">Main payday</span>' : ''}</div><div class="d">${incSub(s)}</div></div><div class="a ${s.type === 'rec' ? 'pos' : ''}">${s.type === 'rec' ? '+' + m(s.rec.amount) : s.monthly ? '~' + m(s.monthly, { whole: true }) : '—'}</div></div>`).join('') : '<div class="empty">No income yet.</div>'}<button class="addrow" style="--acc:var(--em)" data-act="incNew"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add income source</button></div>`;
+  h += `<div class="note">Safe to spend counts down to your main payday. Other income due before it is added once it's scheduled. Varies income counts once you log it.</div>`;
+  return h;
+}
+let INC = { freq: 'week:2' };
+const INC_FREQ = [['week:1', 'Weekly'], ['week:2', '2 weeks'], ['semi:1', '2x a month'], ['month:1', 'Monthly'], ['varies', 'Varies']];
+function incFreq(f) { INC.freq = f; $$('#incFreq button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); const sh = $('#incSched'); if (sh) sh.style.display = f === 'varies' ? 'none' : ''; }
+function incSheet(id) {
+  const r = id ? S().recurring.find(x => x.id === id) : null, c = !r && id ? S().categories.find(x => x.id === id) : null;
+  const mr = mainPayRec(), isMain = r ? r === mr : !mr;
+  INC = { freq: c ? 'varies' : r ? (r.freq === 'semi' ? 'semi:1' : r.freq + ':' + (r.interval || 1)) : (mr ? 'week:1' : 'week:2') };
+  if (!INC_FREQ.some(x => x[0] === INC.freq) && r) INC_FREQ_EXTRA = [INC.freq, freqText(r)]; else INC_FREQ_EXTRA = null;
+  const liq = S().accounts.filter(a => !a.archived && isLiquid(a) && a.type !== 'credit'), accId = (r && r.accountId) || (primaryChecking() || {}).id;
+  const name = r ? r.name : c ? c.name : (mr ? '' : 'Paycheck'), amt = r ? r.amount : c && +c.est ? c.est : '';
+  const split = r ? r.split !== false : c ? c.split !== false : true, count = r ? r.count !== false : true;
+  const tg = (k, on, t, d) => `<div class="row"><div class="grow"><div class="t">${t}</div><div class="d">${d}</div></div><button class="toggle ${on ? 'on' : ''}" id="it-${k}" data-act="incTg" data-k="${k}" aria-pressed="${!!on}"></button></div>`;
+  const freqs = INC_FREQ_EXTRA ? INC_FREQ.concat([INC_FREQ_EXTRA]) : INC_FREQ;
+  sheet(`<h3>${id ? esc(name) : 'New income source'}</h3>
+  <div class="two"><div><label class="f">Name</label><input class="in" id="iName" value="${esc(name)}" placeholder="e.g. Side gig"></div><div><label class="f">Amount</label><input class="in" id="iAmt" inputmode="decimal" value="${amt}" placeholder="0.00"></div></div>
+  <label class="f">How often</label><div class="pills" id="incFreq">${freqs.map(([v, l]) => `<button class="${v === INC.freq ? 'on' : ''}" data-act="incFreq" data-f="${v}">${l}</button>`).join('')}</div>
+  <div id="incSched" style="${INC.freq === 'varies' ? 'display:none' : ''}"><div class="two"><div><label class="f">Next one</label><input class="in" id="iNext" type="date" value="${r ? r.next : addDays(today(), 7)}"></div><div><label class="f">Goes into</label><select class="in" id="iAcc">${liq.map(a => `<option value="${a.id}" ${a.id === accId ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div></div>
+  ${tg('main', isMain, 'Main payday', 'Safe to spend counts down to this one')}
+  ${tg('count', count, 'Count it before it lands', 'Adds it to safe to spend on its date')}</div>
+  ${tg('split', split, 'Split it when it lands', `${V.split.spend}% spend · ${V.split.invest}% invest · ${V.split.fund}% fund`)}
+  <div style="height:16px"></div><button class="btn" style="--acc:var(--em);--acc2:var(--em2)" data-act="incSave" data-id="${id || ''}">${id ? 'Save' : 'Add income source'}</button>
+  ${id ? `<button class="link danger" style="display:block;margin:16px auto 0" data-act="incDel" data-id="${id}">Remove this income</button>` : ''}`);
+}
+let INC_FREQ_EXTRA = null;
+function incCat(name, cur) {
+  const cs = S().categories; if (cur && cs.some(c => c.id === cur)) return cur;
+  const f = cs.find(c => c.kind === 'income' && c.name.trim().toLowerCase() === name.trim().toLowerCase()); if (f) { f.hidden = false; return f.id; }
+  const id = uid(); cs.push({ id, name, emoji: '💵', kind: 'income', group: 'Income', budget: 0, src: true }); return id;
+}
+function semiAnchor(next) { const a = parseD(next).getDate(); return a === 15 || a >= 28 ? [15, 31] : a < 15 ? [a, a + 15] : [a - 15, a]; }
+function incSave(id) {
+  const r0 = id ? S().recurring.find(x => x.id === id) : null, c0 = !r0 && id ? S().categories.find(x => x.id === id) : null;
+  if (id && !r0 && !c0) return closeSheet();
+  const name = (val('iName') || '').trim(), amt = round2(num('iAmt')), on = k => { const b = $('#it-' + k); return !!(b && b.classList.contains('on')); };
+  if (!name) { toast('Give it a name'); return; }
+  const split = on('split');
+  if (INC.freq === 'varies') {
+    const cid = incCat(name, r0 ? r0.categoryId : c0 ? c0.id : null), c = cat(cid);
+    if (c.src || c0) c.name = name; c.varies = true; c.hidden = false; c.est = amt > 0 ? amt : 0; c.split = split;
+    if (r0) { r0.active = false; r0.main = false; }
+  } else {
+    if (!(amt > 0)) { toast('Enter an amount'); return; }
+    const next = val('iNext') || today(), [freq, n] = INC.freq.split(':');
+    const r = r0 || { id: uid(), kind: 'income' };
+    const cid = incCat(name, r0 ? r0.categoryId : c0 ? c0.id : null), c = cat(cid); if (c && c.src && !c0) c.name = name; if (c) c.varies = false;
+    Object.assign(r, { name, amount: amt, freq, interval: +n || 1, next, anchor: freq === 'semi' ? semiAnchor(next) : freq === 'month' ? parseD(next).getDate() : undefined, accountId: val('iAcc') || (primaryChecking() || ensureChecking()).id, categoryId: cid, active: true, count: on('count'), split });
+    if (on('main')) { for (const x of S().recurring) if (x.kind === 'income') x.main = false; r.main = true; } else r.main = false;
+    if (!r0) S().recurring.push(r);
+    if (!incomeRecs().some(x => x.main)) { const first = incomeRecs()[0]; if (first && first !== r) first.main = true; }
+    processRecurring();
+  }
+  save(); closeSheet(); rerender(); toast('Saved');
+}
+function incDel(id) {
+  const r = S().recurring.find(x => x.id === id), c = !r ? S().categories.find(x => x.id === id) : null;
+  if (r) { const was = r.main; r.active = false; r.main = false; save(); closeSheet(); rerender(); toast('Removed', () => { r.active = true; r.main = was; }); }
+  else if (c) { c.hidden = true; c.varies = false; save(); closeSheet(); rerender(); toast('Removed', () => { c.hidden = false; c.varies = true; }); }
+  else closeSheet();
+}
 </script></body></html>
