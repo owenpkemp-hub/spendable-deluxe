@@ -591,7 +591,7 @@ function roll() {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const els = $$('#app .big .amt, #app .mid .amt, #app .tile .amt'); if (!els.length || !window.requestAnimationFrame) return;
   const t0 = performance.now();
-  const step = now => { const p = Math.min(1, (now - t0) / 650), k = 1 - Math.pow(1 - p, 3); for (const el of els) { if (!el.isConnected) continue; const v = +el.dataset.n, o = el.dataset.o ? JSON.parse(el.dataset.o) : {}; el.textContent = money(p < 1 ? (o.whole ? Math.round(v * k) : round2(v * k)) : v, o); } if (p < 1) requestAnimationFrame(step); };
+  const step = now => { const p = Math.min(1, Math.max(0, (now - t0) / 650)), k = 1 - Math.pow(1 - p, 3); for (const el of els) { if (!el.isConnected) continue; const v = +el.dataset.n, o = el.dataset.o ? JSON.parse(el.dataset.o) : {}; el.textContent = money(p < 1 ? (o.whole ? Math.round(v * k) : round2(v * k)) : v, o); } if (p < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
 let gid = 0;
