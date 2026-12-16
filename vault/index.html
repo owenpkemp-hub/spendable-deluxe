@@ -403,6 +403,92 @@ body[data-imm] .back{background:rgba(255,255,255,.1);box-shadow:none}
 .dialact .pill.on{background:var(--silver);color:#0B0B0C}
 .dialact.off .pill{opacity:0;transform:translateY(6px) scale(.9);pointer-events:none}
 .swin-spr.swin-l,.swin-spr.swin-r{animation:none}
+
+/* ===== App Store round: tour, guided setup, press, contrast (Dec 2026) ===== */
+.hap{position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+:focus-visible{outline:2px solid #F1D58C;outline-offset:3px}
+button:focus:not(:focus-visible){outline:none}
+body.notabs #imm{opacity:1}
+body.calm #imm::before{background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.44) 34%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.62) 100%)}
+/* tour */
+.ob{margin:0 -16px;padding:4px 0 0}
+.ob>*{animation:wlUp .9s cubic-bezier(.2,.8,.2,1) both}
+.ob-top{margin-bottom:0;padding-bottom:6px}
+.ob-track{flex:1;width:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;animation-delay:.12s}
+.ob-track::-webkit-scrollbar{display:none}
+.ob-s{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 30px 0;min-width:0}
+.ob-hero{position:relative;width:min(58vw,232px);aspect-ratio:1;margin:0 auto clamp(18px,4vh,36px)}
+.ob-hero .wl-mark,.ob-art{position:relative;width:100%;height:100%;overflow:visible;display:block}
+.ob-s .ob-hero,.ob-s h2,.ob-s p{transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.9,.2,1)}
+.ob-s:not(.on) .ob-hero{opacity:.25;transform:scale(.86)}
+.ob-s:not(.on) h2,.ob-s:not(.on) p{opacity:0;transform:translateY(10px)}
+.ob-s.on .ob-arc{animation:wlDraw 1.5s cubic-bezier(.3,.7,.2,1) both}
+.ob-s.on .ob-line{stroke-dasharray:100;animation:obLine 1.4s cubic-bezier(.3,.7,.2,1) both}
+@keyframes obLine{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.ob-s.on .ob-dot{animation:obPop .5s cubic-bezier(.25,1.7,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes obPop{from{transform:scale(0)}}
+.ob-s.on .ob-knob{transform-origin:100px 100px;animation:obKnob 1.5s cubic-bezier(.3,.7,.2,1) both}
+@keyframes obKnob{from{transform:rotate(-223deg)}}
+.ob-s.on .ob-face{animation:obFace 2.4s ease-in-out .3s both}
+@keyframes obFace{0%{opacity:.2}40%{opacity:1}55%{opacity:.6}70%,100%{opacity:1}}
+.ob-s.on .ob-lock{animation:obPop .6s cubic-bezier(.25,1.7,.4,1) 1.1s both;transform-box:fill-box;transform-origin:center}
+.ob-v{font:700 30px Inter,-apple-system,system-ui,sans-serif;letter-spacing:-.04em;fill:#fff}
+.ob-v.big{font-size:44px}
+.ob-k{font:500 12px Inter,-apple-system,system-ui,sans-serif;fill:rgba(255,255,255,.72);letter-spacing:.02em}
+.ob-d{font:700 8.5px Inter,-apple-system,system-ui,sans-serif}
+.ob-h{font-size:clamp(34px,10vw,44px)}
+.ob-h.silver span{background:linear-gradient(95deg,#FFFFFF,#C9CBD1 60%,#8E9098);-webkit-background-clip:text;background-clip:text}
+.ob-h.emerald span{background:linear-gradient(95deg,#B5FFE6,#3FF2B0 55%,#14C98A);-webkit-background-clip:text;background-clip:text}
+.ob-h.ember span{background:linear-gradient(95deg,#FFE3A6,#FFB23D 50%,#F2541B);-webkit-background-clip:text;background-clip:text}
+.ob-s p{margin:12px auto 0;max-width:290px;font-size:15.5px;line-height:1.45;color:rgba(255,255,255,.76);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.ob h2{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.ob-dots{display:flex;justify-content:center;gap:2px;margin:14px 0 2px;animation-delay:.3s}
+.ob-dots button{width:24px;height:24px;display:grid;place-items:center}
+.ob-dots button i{display:block;width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.32);transition:width .45s cubic-bezier(.25,1.4,.4,1),background .45s}
+.ob-dots button.on i{width:22px;background:#fff}
+.ob .wl-cta{margin:0 auto;padding:12px 20px 0;max-width:400px;animation-delay:.42s}
+.ob-alt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ob-alt .btn{height:48px;font-size:14px;background:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.ob .wl-foot{color:rgba(255,255,255,.66);animation-delay:.5s;margin-bottom:4px}
+.ob .wl-brand{color:#F1D58C}
+/* guided setup */
+.wz-top{display:flex;align-items:center;gap:12px;margin:2px 0 18px}
+.wz-bar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.wz-bar i{display:block;height:100%;border-radius:2px;background:var(--silver,#E4E5E9);transition:width .55s cubic-bezier(.25,1.2,.4,1)}
+.wz-n{font-size:12px;font-weight:600;color:rgba(255,255,255,.66);min-width:40px;text-align:right}
+.wz-view{overflow:hidden;margin:0 -20px 16px}
+.wz-panes{display:flex;transition:transform .55s cubic-bezier(.2,.9,.2,1)}
+.wz-p{flex:0 0 100%;padding:0 20px;min-height:232px;opacity:.2;transition:opacity .45s}
+.wz-p.on{opacity:1}
+.wz-p h3{font-size:24px!important;letter-spacing:-.03em;margin:6px 0 6px!important;text-align:left!important;line-height:1.15}
+.wz-p p{margin:0 0 20px;color:rgba(255,255,255,.66);font-size:14px}
+.wz-in{height:64px;font-size:26px;font-weight:650;letter-spacing:-.02em;text-align:center;border-radius:20px}
+.wz-freq{flex-wrap:wrap}
+.wz-skip{display:block;margin:14px auto 4px;color:rgba(255,255,255,.66)}
+/* celebration */
+.cel{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(10,10,11,.55),rgba(0,0,0,.92));animation:celOut .7s ease 1.9s both}
+.cel>div{text-align:center;animation:celIn .8s cubic-bezier(.2,1.3,.3,1) both}
+.cel .wl-mark{width:170px;height:170px}
+.cel b{display:block;font-size:30px;font-weight:800;letter-spacing:-.035em;margin-top:18px}
+.cel span{display:block;color:rgba(255,255,255,.72);font-size:15px;margin-top:6px}
+@keyframes celIn{from{opacity:0;transform:scale(.82) translateY(10px)}}
+@keyframes celOut{to{opacity:0;visibility:hidden}}
+/* tabs, privacy, empty */
+#tabs button.pop svg{animation:tabPop .5s cubic-bezier(.25,1.8,.4,1)}
+@keyframes tabPop{40%{transform:scale(1.22) translateY(-1px)}}
+.pv{display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:8px;border-radius:18px;background:rgba(63,242,176,.08);color:#3FF2B0}
+.pv b{display:block;color:#fff;font-size:15px}.pv span{display:block;color:rgba(255,255,255,.68);font-size:13px}
+.empty::before{content:"";display:block;width:40px;height:40px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(255,255,255,.04) 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+body[data-imm] .empty{color:rgba(255,255,255,.72)}
+@media (prefers-reduced-motion:reduce){.ob-s:not(.on) .ob-hero,.ob-s:not(.on) h2,.ob-s:not(.on) p{opacity:1;transform:none}}
+
+#lock{background:radial-gradient(120% 70% at 20% 0%,#24252A,#0A0A0B 60%),#0A0A0B}
+.lockv .wl-brand{margin-bottom:28px;color:#E9E9EC}
+.lock-id{width:180px;height:180px;margin-bottom:20px}
+.lockv h2{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:0}
+.lockv .sub{margin:8px 0 26px;color:rgba(255,255,255,.7)}
+.lockv .btn{max-width:300px}
+.lockv .ob-face{animation:obFace 2.4s ease-in-out infinite}
 </style></head><body>
 <script>'use strict';
 /* ===== utilities ===== */
@@ -473,7 +559,7 @@ function fundBlank() { return { v: 1, setup: true, monthly: 0, goalMode: 'months
 function blank() {
   return { vault: 1, setup: false, name: '', currency: 'USD', created: today(), installedAt: Date.now(),
     spend: { v: 1, spaces: {}, active: null }, fund: fundBlank(), invest: { accounts: [], entries: [] },
-    split: { spend: 70, invest: 20, fund: 10 }, lock: false, credId: null, hide: false, movedIn: {} };
+    split: { spend: 70, invest: 20, fund: 10 }, lock: false, credId: null, hide: false, movedIn: {}, calm: false, haptics: true };
 }
 function normalize(d) {
   const b = blank();
@@ -956,7 +1042,12 @@ function chartTip(e) {
   clearTimeout(ctipT); ctipT = setTimeout(chartTipOff, e.pointerType === 'mouse' ? 4000 : 1800);
 }
 function chartTipOff() { const t = $('#ctip'); if (t) t.classList.remove('on'); $$('.chart .hov').forEach(h => h.remove()); }
-const vib = n => { try { navigator.vibrate && navigator.vibrate(n); } catch (e) { } };
+let hapEl = null, hapAt = 0;
+function hapTap() {
+  if (!hapEl) { const l = document.createElement('label'); l.setAttribute('aria-hidden', 'true'); l.className = 'hap'; const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1; l.appendChild(i); document.body.appendChild(l); hapEl = l; }
+  hapEl.click();
+}
+const vib = n => { try { if (V && V.haptics === false) return; const now = Date.now(); if (now - hapAt < 45) return; hapAt = now; if (navigator.vibrate) navigator.vibrate(n); else if (/iP(hone|ad|od)/.test(navigator.userAgent || '')) hapTap(); } catch (e) { } };
 const payLabel = d => { const x = diffDays(today(), d); return x <= 6 ? fmtDate(d, { weekday: 'short' }) : fmtDate(d); };
 const hdr = (eye, title, right = '') => `<div class="hdr"><div><div class="eyebrow">${eye}</div><h1>${title}</h1></div>${right}</div>`;
 const avatar = () => `<button class="avatar" data-act="menu" aria-label="Menu">${esc((V.name || 'V').trim()[0].toUpperCase())}</button>`;
@@ -979,26 +1070,95 @@ function vaultMark() {
   ${[0, 60, 120].map(a => `<line x1="100" y1="76" x2="100" y2="124" stroke="url(#wgr)" stroke-width="3" stroke-linecap="round" transform="rotate(${a} 100 100)"/>`).join('')}
   <circle cx="100" cy="100" r="9" fill="url(#wgr)"/><circle cx="100" cy="100" r="3.2" fill="#0B0B0C"/></g></svg>`;
 }
+const OB_KEYS = ['home', 'spend', 'invest', 'fund', 'home'];
+let OB = { i: 0, t: 0, held: false };
+let TOUR = false;
+function obArt(i) {
+  if (i === 0) return vaultMark();
+  if (i === 1) return `<svg class="ob-art" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="obd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#C9CBD1"/><stop offset="1" stop-color="#7E8088"/></linearGradient></defs>
+  ${Array.from({ length: 40 }, (_, k) => { const a = k / 40 * Math.PI * 2, o = k % 10 ? 68 : 63; return `<line x1="${(100 + Math.cos(a) * 71).toFixed(1)}" y1="${(100 + Math.sin(a) * 71).toFixed(1)}" x2="${(100 + Math.cos(a) * o).toFixed(1)}" y2="${(100 + Math.sin(a) * o).toFixed(1)}" stroke="rgba(255,255,255,${k % 10 ? .2 : .45})" stroke-width="1.3"/>`; }).join('')}
+  <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/>
+  <circle class="ob-arc" cx="100" cy="100" r="86" fill="none" stroke="url(#obd)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="62 100" transform="rotate(-90 100 100)"/>
+  <g class="ob-knob"><circle cx="41.2" cy="162.8" r="13" fill="#E9EAEE" stroke="rgba(255,255,255,.6)"/><circle cx="41.2" cy="162.8" r="20" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/></g>
+  <text x="100" y="104" text-anchor="middle" class="ob-v">$84</text><text x="100" y="126" text-anchor="middle" class="ob-k">safe today</text></svg>`;
+  if (i === 2) { const H = [52, 60, 57, 72, 80, 77, 96]; return `<svg class="ob-art" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="obe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FF2B0" stop-opacity=".35"/><stop offset="1" stop-color="#3FF2B0" stop-opacity="0"/></linearGradient></defs>
+  <path d="M20 ${150 - H[0]} ${H.map((h, k) => `L${20 + k * 26.7} ${150 - h}`).join(' ')} L180 150 L20 150Z" fill="url(#obe)"/><path class="ob-line" pathLength="100" d="M20 ${150 - H[0]} ${H.map((h, k) => `L${20 + k * 26.7} ${150 - h}`).join(' ')}" fill="none" stroke="#3FF2B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  ${'MTWTFSS'.split('').map((d, k) => `<circle class="ob-dot" style="animation-delay:${.3 + k * .09}s" cx="${20 + k * 26.7}" cy="176" r="8.5" fill="${k < 6 ? '#3FF2B0' : 'none'}" stroke="#3FF2B0" stroke-width="${k < 6 ? 0 : 2}"/><text x="${20 + k * 26.7}" y="${k < 6 ? 179.5 : 179.5}" text-anchor="middle" class="ob-d" fill="${k < 6 ? '#04130D' : '#3FF2B0'}">${d}</text>`).join('')}
+  <text x="20" y="34" class="ob-k" text-anchor="start">streak</text><text x="20" y="62" class="ob-v" text-anchor="start" fill="#3FF2B0">6 days</text></svg>`; }
+  if (i === 3) return `<svg class="ob-art" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="obf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3A6"/><stop offset=".5" stop-color="#FFB23D"/><stop offset="1" stop-color="#F2541B"/></linearGradient><radialGradient id="obg"><stop offset="0" stop-color="#FF8A1F" stop-opacity=".35"/><stop offset="1" stop-color="#FF8A1F" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="100" cy="100" r="96" fill="url(#obg)"/><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>
+  <circle class="ob-arc" cx="100" cy="100" r="78" fill="none" stroke="url(#obf)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="70 100" transform="rotate(-90 100 100)"/>
+  <text x="100" y="108" text-anchor="middle" class="ob-v big" fill="#FFE3A6">4.2</text><text x="100" y="132" text-anchor="middle" class="ob-k">months free</text></svg>`;
+  return `<svg class="ob-art" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="obs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#7E8088"/></linearGradient></defs>
+  <circle cx="100" cy="100" r="88" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>
+  <g class="ob-face" fill="none" stroke="url(#obs)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M62 82V70a8 8 0 0 1 8-8h12M118 62h12a8 8 0 0 1 8 8v12M138 118v12a8 8 0 0 1-8 8h-12M82 138H70a8 8 0 0 1-8-8v-12"/><path d="M84 86v8M116 86v8M100 86v18h-5M86 118c8 7 20 7 28 0"/></g>
+  <g class="ob-lock" transform="translate(128 128)"><circle r="21" fill="#0B0B0C" stroke="rgba(255,255,255,.4)"/><rect x="-8" y="-3" width="16" height="12" rx="3" fill="#E9EAEE"/><path d="M-5 -3v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#E9EAEE" stroke-width="2.6"/></g></svg>`;
+}
 function welcome() {
-  return `<div class="wl">
-  <div class="wl-top"><span class="wl-brand">VAULT HUB</span></div>
-  <div class="wl-hero"><div class="wl-glow"></div>${vaultMark()}</div>
-  <h2 class="wl-h">Your money,<br><span>one vault.</span></h2>
-  <div class="wl-pills"><span style="--k:var(--cy)">Spend</span><span style="--k:var(--em)">Invest</span><span style="--k:var(--go)">Freedom</span></div>
-  <div class="wl-cta"><button class="btn gold wl-main" data-act="moveinStart">Move in my 3 apps<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <button class="btn ghost" data-act="setupFresh">Start fresh</button>
-  <button class="link wl-try" data-act="demoOn">Look around first</button></div>
+  const SL = [
+    ['Your money,', 'one vault.', 'Spend, invest and save in one calm place.', 'gold'],
+    ['Know what’s', 'safe to spend.', 'One number for today. It counts down to payday.', 'silver'],
+    ['Make investing', 'a habit.', 'Check in, keep the streak, watch it grow.', 'emerald'],
+    ['Buy your', 'freedom.', 'See how many months you could walk away.', 'ember'],
+    ['Private', 'by design.', 'No bank login. Your numbers stay on this phone.', 'silver']];
+  const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const cta = TOUR ? `<button class="btn gold wl-main" data-act="tourEnd">Back to my vault</button>`
+    : `<button class="btn gold wl-main" data-act="setupFresh">Get started${arrow}</button>
+  <div class="ob-alt"><button class="btn ghost" data-act="demoOn">Look around first</button><button class="btn ghost" data-act="moveinStart">Move in my apps</button></div>`;
+  return `<div class="ob wl">
+  <div class="wl-top ob-top"><span class="wl-brand">VAULT HUB</span></div>
+  <div class="ob-track" id="obTrack" data-noswipe role="region" aria-roledescription="carousel" aria-label="What Vault Hub does">${SL.map((s, i) => `<section class="ob-s ${i === OB.i ? 'on' : ''}" data-i="${i}" aria-label="${i + 1} of 5"><div class="ob-hero">${i === 0 ? '<div class="wl-glow"></div>' : ''}${obArt(i)}</div><h2 class="wl-h ob-h ${s[3]}">${s[0]}<br><span>${s[1]}</span></h2><p>${s[2]}</p></section>`).join('')}</div>
+  <div class="ob-dots" role="tablist">${SL.map((s, i) => `<button class="${i === OB.i ? 'on' : ''}" data-act="obGo" data-i="${i}" aria-label="Card ${i + 1}"><i></i></button>`).join('')}</div>
+  <div class="wl-cta">${cta}</div>
   <div class="wl-foot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>On this device only. No bank login.</div>
   </div>`;
 }
+function obSet(i, scroll) {
+  const tr = $('#obTrack'); if (!tr) return; i = Math.max(0, Math.min(4, i));
+  if (scroll) { try { tr.scrollTo({ left: i * tr.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { } }
+  if (i === OB.i && $('.ob-s.on')) return; OB.i = i;
+  $$('.ob-s').forEach(s => s.classList.toggle('on', +s.dataset.i === i));
+  $$('.ob-dots button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  try { Flow.set(OB_KEYS[i]); } catch (e) { }
+}
+function obBind() {
+  clearInterval(OB.t); const tr = $('#obTrack'); if (!tr) return;
+  if (tr.clientWidth && OB.i) tr.scrollLeft = OB.i * tr.clientWidth;
+  let raf = 0; tr.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const w = tr.clientWidth || 1, i = Math.round(tr.scrollLeft / w); if (i !== OB.i) { obSet(i); vib(4); } }); }, { passive: true });
+  const hold = () => { OB.held = true; clearInterval(OB.t); }; tr.addEventListener('pointerdown', hold, { passive: true }); tr.addEventListener('touchstart', hold, { passive: true });
+  if (OB.held || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  OB.t = setInterval(() => { if (!$('#obTrack')) { clearInterval(OB.t); return; } if (document.hidden || $('#sheet').classList.contains('on')) return; obSet((OB.i + 1) % 5, true); }, 4600);
+}
+let WZ = 0;
 function setupSheet() {
-  sheet(`<h3>Start fresh</h3>
-  <label class="f">Your first name (optional)</label><input class="in" id="suName" value="${esc(V.name || '')}" autocomplete="given-name">
-  <label class="f">Checking balance right now</label><input class="in" id="suBal" inputmode="decimal" placeholder="0.00">
-  <label class="f">Next payday</label><input class="in" id="suPay" type="date" value="${addDays(today(), 7)}">
-  <div class="two"><div><label class="f">Paycheck</label><input class="in" id="suAmt" inputmode="decimal" placeholder="0.00"></div><div><label class="f">How often</label><select class="in" id="suFreq"><option value="week:2">Every 2 weeks</option><option value="week:1">Weekly</option><option value="month:1">Monthly</option></select></div></div>
-  <label class="f">What a month of life costs you</label><input class="in" id="suMonthly" inputmode="decimal" placeholder="For your FU Fund, e.g. 2500">
-  <div style="height:16px"></div><button class="btn gold" data-act="setupSave">Open my vault</button><div class="note">Everything here can be changed later in Settings.</div>`);
+  WZ = 0;
+  const step = (i, title, sub, body) => `<section class="wz-p ${i ? '' : 'on'}" data-i="${i}" ${i ? 'inert' : ''}><h3>${title}</h3><p>${sub}</p>${body}</section>`;
+  sheet(`<div class="wz" id="wz"><div class="wz-top"><button class="back wz-back" data-act="wzBack" aria-label="Back">${ICON.back}</button><div class="wz-bar"><i id="wzBar" style="width:25%"></i></div><span class="wz-n" id="wzN">1 of 4</span></div>
+  <div class="wz-view"><div class="wz-panes" id="wzPanes">
+  ${step(0, 'What should we call you?', 'Optional. It’s only shown to you.', `<input class="in wz-in" id="suName" value="${esc(V.name || '')}" autocomplete="given-name" placeholder="First name" data-enter="wzNext" enterkeyhint="next">`)}
+  ${step(1, 'What’s in checking right now?', 'Your starting point for safe to spend.', `<input class="in wz-in" id="suBal" inputmode="decimal" placeholder="$0" data-enter="wzNext" enterkeyhint="next">`)}
+  ${step(2, 'When do you get paid?', 'Safe to spend counts down to it.', `<div class="two"><div><label class="f">Next payday</label><input class="in" id="suPay" type="date" value="${addDays(today(), 7)}"></div><div><label class="f">Paycheck</label><input class="in" id="suAmt" inputmode="decimal" placeholder="$0"></div></div>
+  <label class="f">How often</label><div class="pills wz-freq">${[['week:2', 'Every 2 weeks'], ['week:1', 'Weekly'], ['month:1', 'Monthly']].map(([v, l], k) => `<button class="${k ? '' : 'on'}" data-act="wzFreq" data-f="${v}">${l}</button>`).join('')}</div><input type="hidden" id="suFreq" value="week:2">`)}
+  ${step(3, 'What does a month of life cost?', 'Rent, food, bills. It turns your FU Fund into months of freedom.', `<input class="in wz-in" id="suMonthly" inputmode="decimal" placeholder="$2,500" data-enter="wzNext" enterkeyhint="done">`)}
+  </div></div>
+  <button class="btn gold" id="wzGo" data-act="wzNext">Next</button><button class="btn gold" id="wzDone" data-act="setupSave" hidden>Open my vault</button>
+  <button class="link wz-skip" data-act="wzNext" data-skip="1">Skip for now</button><div class="note" style="text-align:center">You can change all of this later in Settings.</div></div>`);
+  wzShow();
+}
+function wzShow() {
+  const p = $('#wzPanes'); if (!p) return;
+  p.style.transform = `translate3d(${-WZ * 100}%,0,0)`;
+  $$('.wz-p').forEach(s => { const on = +s.dataset.i === WZ; s.classList.toggle('on', on); if (on) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
+  $('#wzBar').style.width = ((WZ + 1) * 25) + '%'; $('#wzN').textContent = `${WZ + 1} of 4`;
+  $('.wz-back').style.visibility = WZ ? 'visible' : 'hidden';
+  const last = WZ === 3; $('#wzGo').hidden = last; $('#wzDone').hidden = !last;
+  const f = $(`.wz-p[data-i="${WZ}"] input:not([type=hidden])`); if (f && !/iP(hone|ad)/.test(navigator.userAgent || '')) { try { f.focus({ preventScroll: true }); } catch (e) { } }
+}
+function celebrate() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { toast('Your vault is open'); return; }
+  const c = document.createElement('div'); c.className = 'cel'; c.setAttribute('role', 'status');
+  c.innerHTML = `<div>${vaultMark()}<b>Your vault is open</b><span>${V.name ? 'Welcome, ' + esc(V.name) + '.' : 'Welcome in.'}</span></div>`;
+  document.body.appendChild(c); setTimeout(() => c.remove(), 2700);
 }
 
 /* ---------- home ---------- */
@@ -1090,7 +1250,7 @@ function emptyHome() {
     [S().recurring.some(r => r.kind === 'income' && r.active), 'Set your payday', 'Safe-to-spend counts down to it', 'data-act="newRec" data-k="income"'],
     [I().accounts.length > 0, 'Add an investing habit', 'Check in to build your streak', 'data-act="invAcct" data-id=""'],
     [F().monthly > 0, 'Set what a month costs you', 'Turns your fund into months of freedom', 'data-act="plan"']];
-  return `<div class="card rim"><div class="lab">Get set up</div><div class="mid" style="margin-bottom:6px">Four steps to a full vault</div><div class="steps">${st.map((s, i) => `<div class="row" ${s[3]}><div class="num ${s[0] ? 'on' : ''}">${s[0] ? '✓' : i + 1}</div><div class="grow"><div class="t">${s[1]}</div><div class="d">${s[2]}</div></div><span class="chev">›</span></div>`).join('')}</div></div>
+  return `<div class="card rim"><div class="lab">Get set up <span class="mut">${st.filter(s => s[0]).length} of 4</span></div><div class="mid" style="margin-bottom:6px">Four steps to a full vault</div><div class="prog" style="margin:4px 0 10px"><i style="width:${st.filter(s => s[0]).length * 25}%"></i></div><div class="steps">${st.map((s, i) => `<div class="row" ${s[3]}><div class="num ${s[0] ? 'on' : ''}">${s[0] ? '✓' : i + 1}</div><div class="grow"><div class="t">${s[1]}</div><div class="d">${s[2]}</div></div><span class="chev">›</span></div>`).join('')}</div></div>
   <button class="btn gold" data-act="view" data-v="movein">Move in from my 3 apps</button><div style="height:10px"></div><button class="btn ghost" data-act="demoOn">Look around with sample data</button>`;
 }
 
@@ -1196,6 +1356,9 @@ function settingsView() {
   return topBar('Settings') + `<div class="card list"><div class="lab">Privacy</div>
   ${r('Face ID lock', 'Asks for Face ID when Vault opens', tg(V.lock, 'lockToggle'))}
   ${r('Hide amounts', 'Blurs every number until you turn it off', tg(V.hide, 'hideToggle'))}</div>
+  <div class="card list"><div class="lab">Appearance</div>
+  ${r('Calm background', 'Slower, dimmer motion behind your numbers', tg(V.calm, 'calmToggle'))}
+  ${r('Haptics', 'A light tap when you press things', tg(V.haptics !== false, 'hapToggle'))}</div>
   <div class="card list"><div class="lab">Money</div>
   ${r('Income', srcs.length ? `${srcs.length} source${srcs.length === 1 ? '' : 's'} · about ${m(inc, { whole: true })} a month` : 'Not set', '<span class="chev">›</span>', 'data-act="view" data-v="income"')}
   ${r('Monthly cost of life', F().monthly ? m(F().monthly) : 'Not set', '<span class="chev">›</span>', 'data-act="plan"')}
@@ -1207,7 +1370,24 @@ function settingsView() {
   ${r('Restore from a backup', 'Replaces what\'s in Vault', '<span class="chev">›</span>', 'data-act="pick" data-k="vault"')}
   ${r('Look around with sample data', 'Your own data stays as it is', '<span class="chev">›</span>', 'data-act="demoOn"')}
   ${r('<span class="danger">Erase everything</span>', '', '', 'data-act="erase"')}</div>
+  <div class="card list"><div class="lab">About</div>
+  ${r('Share Vault Hub', 'Friends get their own empty vault', '<span class="chev">›</span>', 'data-act="share"')}
+  ${r('Privacy', 'Data not collected', '<span class="chev">›</span>', 'data-act="privacy"')}
+  ${r('Welcome tour', 'See the intro again', '<span class="chev">›</span>', 'data-act="tour"')}
+  ${r('Version', '', '<span class="mut">1.0</span>')}</div>
   <div class="note" style="text-align:center">Vault keeps everything on this device. Back up now and then.</div>`;
+}
+const SHARE_URL = () => /github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://owenpkemp-hub.github.io/spendable-deluxe/vault/';
+async function shareVault() {
+  const url = SHARE_URL(), data = { title: 'Vault Hub', text: 'Safe to spend, an investing streak and a freedom fund in one app. Free, no bank login.', url };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch (e) { toast(esc(url)); }
+}
+function privacySheet() {
+  const p = (e, t, d) => `<div class="row">${ico(e, 'var(--rim)')}<div class="grow"><div class="t">${t}</div><div class="d">${d}</div></div></div>`;
+  sheet(`<h3>Privacy</h3><div class="pv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Data Not Collected</b><span>Vault Hub has no account and no server.</span></div></div>
+  <div class="list">${p('📱', 'Stays on this phone', 'Everything is saved in this app on this device.')}${p('🏦', 'No bank login', 'You type your numbers. Nothing connects to your bank.')}${p('🚫', 'No ads, no tracking', 'Nothing about you is sold, shared or measured.')}${p('🙂', 'Face ID stays on device', 'Vault only asks your phone if it\u2019s you.')}${p('💾', 'Backups are yours', 'A backup is a file you save and keep.')}</div>
+  <div style="height:12px"></div><button class="btn ghost" data-act="backup">Back up now</button>`);
 }
 function moveinView() {
   const st = k => V.movedIn[k] ? `Moved in ${relDay(V.movedIn[k].date)} · ${esc(V.movedIn[k].what)}` : hasData(k) ? 'Has data already' : 'Not moved in yet';
@@ -1231,18 +1411,21 @@ const TABS = { home: homeView, spend: spendView, invest: investView, fund: fundV
 /* ---------- render ---------- */
 function render() {
   document.body.classList.toggle('hide', !!V.hide);
-  const welcomeMode = !V.setup && !DEMO;
+  const welcomeMode = (!V.setup && !DEMO) || TOUR;
+  document.body.classList.toggle('calm', !!V.calm); try { Flow.calm(!!V.calm); } catch (e) { }
   document.body.classList.toggle('notabs', welcomeMode);
   document.body.dataset.acc = welcomeMode || NAV.view ? 'home' : NAV.tab;
   const imm = welcomeMode ? '' : NAV.view ? (IMM_VIEWS.includes(NAV.view) ? NAV.view : 'home') : NAV.tab;
   if (imm) document.body.dataset.imm = imm; else delete document.body.dataset.imm;
-  try { Flow.set(imm); } catch (e) { }
+  try { Flow.set(imm || (welcomeMode ? OB_KEYS[OB.i] : '')); } catch (e) { }
   try { const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = IMM_BASE[imm] || '#060606'; } catch (e) { }
   const banner = DEMO ? `<div class="demo"><span>Sample data · nothing is saved</span><button data-act="demoOff" style="color:var(--go);font-weight:800">Exit</button></div>` : '';
   $('#app').innerHTML = banner + (welcomeMode ? welcome() : NAV.view ? VIEWS[NAV.view]() : TABS[NAV.tab]());
   const scr = (welcomeMode ? 'w' : '') + (NAV.view || NAV.tab) + DEMO; if (scr !== lastScreen) { lastScreen = scr; roll(); }
   try { dialBind(); } catch (e) { }
-  $('#tabs').innerHTML = ['home', 'spend', 'plus', 'invest', 'fund'].map(t => t === 'plus' ? `<button class="plus" data-act="qa" aria-label="Add">${ICON.plus}</button>` : `<button class="${!NAV.view && NAV.tab === t ? 'on' : ''}" data-act="tab" data-t="${t}">${ICON[t]}${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
+  if (welcomeMode) { try { obBind(); } catch (e) { } } else clearInterval(OB.t);
+  $('#tabs').innerHTML = ['home', 'spend', 'plus', 'invest', 'fund'].map(t => t === 'plus' ? `<button class="plus" data-act="qa" aria-label="Add">${ICON.plus}</button>` : `<button class="${!NAV.view && NAV.tab === t ? 'on' : ''}${!NAV.view && NAV.tab === t && render.tab !== t ? ' pop' : ''}" data-act="tab" data-t="${t}" ${!NAV.view && NAV.tab === t ? 'aria-current="page"' : ''}>${ICON[t]}${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
+  render.tab = NAV.view ? null : NAV.tab;
 }
 function rerender() { const y = window.scrollY; render(); try { window.scrollTo(0, y); } catch (e) { } }
 
@@ -1570,7 +1753,7 @@ async function unlock() {
 async function maybeLock() {
   if (DEMO || !V.lock || !V.credId) return;
   if (!(await faceIdOk())) return;
-  $('#lock').innerHTML = `<div class="full">${ring(1, 96, 8, COL.gold, '<div style="font-size:30px">◎</div>')}<h2 style="font-size:30px">Vault is locked</h2><div class="sub" id="lockMsg" style="margin-bottom:24px">Your money, kept private.</div><button class="btn gold" style="max-width:300px" data-act="unlock">Unlock with Face ID</button></div>`;
+  $('#lock').innerHTML = `<div class="full lockv"><span class="wl-brand">VAULT HUB</span><div class="lock-id">${obArt(4)}</div><h2>Vault is locked</h2><div class="sub" id="lockMsg">Your numbers stay on this phone.</div><button class="btn gold" data-act="unlock">Unlock with Face ID</button></div>`;
   $('#lock').classList.add('on'); unlock();
 }
 
@@ -1623,8 +1806,18 @@ const ACT = {
     const chk = ensureChecking(); if (isFinite(bal)) chk.opening = round2(bal);
     if (amt > 0 && pay) { const [freq, n] = val('suFreq').split(':'); const sal = S().categories.find(c => c.kind === 'income'); S().recurring.push({ id: uid(), main: true, name: 'Paycheck', amount: round2(amt), kind: 'income', categoryId: sal && sal.id, accountId: chk.id, freq, interval: +n, next: pay, anchor: freq === 'month' ? parseD(pay).getDate() : undefined, active: true }); processRecurring(); }
     if (mo > 0) F().monthly = round2(mo);
-    V.setup = true; save(); closeSheet(); NAV.tab = 'home'; NAV.view = null; render(); vib([15, 40, 15]);
+    V.setup = true; save(); closeSheet(); NAV.tab = 'home'; NAV.view = null; render(); vib([15, 40, 15]); celebrate();
   },
+  wzNext: () => { if (WZ >= 3) return ACT.setupSave(); WZ++; wzShow(); },
+  wzBack: () => { if (WZ <= 0) return closeSheet(); WZ--; wzShow(); },
+  wzFreq: (d, el) => { $('#suFreq').value = d.f; $$('.wz-freq button').forEach(b => b.classList.toggle('on', b === el)); },
+  obGo: d => { OB.held = true; clearInterval(OB.t); obSet(+d.i, true); },
+  tour: () => { TOUR = true; OB.i = 0; OB.held = false; closeSheet(); render(); window.scrollTo(0, 0); },
+  tourEnd: () => { TOUR = false; clearInterval(OB.t); NAV.view = null; NAV.tab = 'home'; render(); window.scrollTo(0, 0); },
+  calmToggle: () => { V.calm = !V.calm; save(); rerender(); },
+  hapToggle: () => { V.haptics = V.haptics === false; save(); rerender(); if (V.haptics) vib(8); },
+  share: () => shareVault(),
+  privacy: () => privacySheet(),
   demoOn: () => { if (!DEMO) REAL = V; V = buildDemo(); V.name = 'Alex'; DEMO = true; NAV.tab = 'home'; NAV.view = null; closeSheet(); render(); window.scrollTo(0, 0); },
   demoOff: () => { V = REAL; DEMO = false; NAV.tab = 'home'; NAV.view = null; closeSheet(); render(); window.scrollTo(0, 0); },
   undo: () => { const f = toastUndo; toastUndo = null; $('#toast').classList.remove('on'); if (f) { f(); save(); rerender(); toast('Undone'); } },
@@ -1641,14 +1834,14 @@ const Flow = (() => {
     networth: ['#0E0B36', '#6B5BFF', '#B04DFF', '#E1C9FF'], recap: ['#0A0E2E', '#6A7CFF', '#2FB8FF', '#D2DAFF'] };
   const LIFT = 1.15, SPEED = 1.3;
   const hx = h => [1, 3, 5].map(i => Math.min(1, parseInt(h.slice(i, i + 2), 16) / 255 * LIFT));
-  let scr = 0, gl = null, cv = null, prog = null, U = {}, raf = 0, last = 0, T = Math.random() * 100, alpha = 0, target = 0, cur = null, goal = null, still = false;
+  let LC = .34, SPK = 1, scr = 0, gl = null, cv = null, prog = null, U = {}, raf = 0, last = 0, T = Math.random() * 100, alpha = 0, target = 0, cur = null, goal = null, still = false;
   const tp = [.5, .5, 0]; let tpT = 0;
   const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 r;uniform float t,a,sc;uniform vec3 c0,c1,c2,c3,tp;
+uniform vec2 r;uniform float t,a,sc,lc;uniform vec3 c0,c1,c2,c3,tp;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){vec2 uv=gl_FragCoord.xy/r;float ar=r.x/r.y;vec2 p=(uv-.5)*vec2(ar,1.)*2.4;p.y-=sc;float s=t*.05;
 vec2 tq=vec2((uv.x-tp.x)*ar,uv.y-tp.y);float tl=tp.z*exp(-dot(tq,tq)*6.);
@@ -1665,6 +1858,7 @@ col+=c3*shn*.133*(.35+.65*f);
 col+=c3*tl*.08;
 col=mix(c0,col,.4+.6*smoothstep(-.2,1.,uv.y));
 vec2 vc=uv-.5;col*=1.-.55*dot(vc,vc);
+float L=dot(col,vec3(.2126,.7152,.0722));col*=min(1.,lc/max(L,.0001));
 vec3 bg=vec3(.0235);col=mix(bg,col,a);
 col+=(h(gl_FragCoord.xy)-.5)/110.;
 gl_FragColor=vec4(col,1.);}`;
@@ -1681,7 +1875,7 @@ gl_FragColor=vec4(col,1.);}`;
     gl.useProgram(prog); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['r', 't', 'a', 'sc', 'c0', 'c1', 'c2', 'c3', 'tp'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+    ['r', 't', 'a', 'sc', 'lc', 'c0', 'c1', 'c2', 'c3', 'tp'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
     document.body.classList.add('flowgl'); size(); addEventListener('resize', size);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
     const at = e => { tp[0] = Math.min(1, Math.max(0, e.clientX / Math.max(1, innerWidth))); tp[1] = Math.min(1, Math.max(0, 1 - e.clientY / Math.max(1, innerHeight))); };
@@ -1701,7 +1895,7 @@ gl_FragColor=vec4(col,1.);}`;
   function kick() { if (gl && !raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function frame(now) {
     raf = 0; const dt = Math.min(1 / 30, Math.max(0, (now - last) / 1000)); last = now;
-    if (!still) T += dt * SPEED;
+    if (!still) T += dt * SPEED * SPK;
     const k = 1 - Math.exp(-dt * 2.4);
     scr += (((window.scrollY || 0) / Math.max(1, innerHeight) * .3) - scr) * (1 - Math.exp(-dt * 6));
     tp[2] += (tpT - tp[2]) * (1 - Math.exp(-dt * (tpT ? 5 : 1.4)));
@@ -1709,13 +1903,14 @@ gl_FragColor=vec4(col,1.);}`;
     if (goal && cur) cur.forEach((c, i) => c.forEach((v, j) => { c[j] = v + (goal[i][j] - v) * k; }));
     if (cur) {
       gl.uniform2f(U.r, cv.width, cv.height); gl.uniform1f(U.t, T); gl.uniform1f(U.a, alpha);
-      gl.uniform1f(U.sc, scr); gl.uniform3fv(U.tp, tp);
+      gl.uniform1f(U.sc, scr); gl.uniform1f(U.lc, LC); gl.uniform3fv(U.tp, tp);
       ['c0', 'c1', 'c2', 'c3'].forEach((n, i) => gl.uniform3fv(U[n], cur[i])); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     if (document.hidden) return;
     if (alpha > 0 || target > 0) raf = requestAnimationFrame(frame);
   }
-  return { init, set };
+  function calm(on) { const l = on ? .26 : .34, k = on ? .5 : 1; if (l !== LC || k !== SPK) { LC = l; SPK = k; kick(); } }
+  return { init, set, calm };
 })();
 
 
@@ -1770,6 +1965,21 @@ function swipeInit() {
   };
 }
 
+
+/* ---------- press: a soft spring under the finger on anything you can tap ---------- */
+function pressInit() {
+  const SEL = '.btn,.row[data-act],.card[data-act],.tile[data-act],.pill,.pills button,.cats button,.seg button,#tabs button,.toggle,.addrow,.avatar,.back,.keys button,.ob-dots button,.link';
+  const still = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let cur = null;
+  addEventListener('pointerdown', e => {
+    const el = e.target.closest && e.target.closest(SEL); if (!el || !el.animate || still()) return;
+    cur = el; const s = el.matches('.row,.card,.tile') ? '.985' : '.955';
+    try { if (el._pa) el._pa.cancel(); el._pa = el.animate([{ scale: '1' }, { scale: s }], { duration: 120, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }); el._ps = s; } catch (x) { }
+  }, { passive: true });
+  const up = () => { const el = cur; cur = null; if (!el || !el.animate) return; try { if (el._pa) el._pa.cancel(); el._pa = el.animate([{ scale: el._ps || '.96' }, { scale: '1.015' }, { scale: '1' }], { duration: 460, easing: 'cubic-bezier(.25,1,.4,1)' }); } catch (x) { } };
+  addEventListener('pointerup', up, { passive: true }); addEventListener('pointercancel', up, { passive: true });
+}
+
 /* ---------- boot ---------- */
 let DL = null;
 function boot() {
@@ -1781,7 +1991,8 @@ function boot() {
   recoverIDB().then(ch => { if (ch) { if (V.link === undefined) V.link = true; render(); } });
   persist();
   try { if (window.claude && claude.use) claude.use('downloads').then(d => { DL = d; }).catch(() => { }); } catch (e) { }
-  document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; const f = ACT[el.dataset.act]; if (!f) return; e.preventDefault(); e.stopPropagation(); f(el.dataset, el, e); });
+  document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; const f = ACT[el.dataset.act]; if (!f) return; e.preventDefault(); e.stopPropagation(); if (el.matches('.btn,#tabs button,.toggle,.pills button,.cats button,.seg button,.pill,.keys button')) vib(6); f(el.dataset, el, e); });
+  pressInit();
   $('#scrim').addEventListener('click', closeSheet);
   document.addEventListener('keydown', e => { const el = e.target; if (e.key !== 'Enter' || !el || !el.dataset || !el.dataset.enter) return; const f = ACT[el.dataset.enter]; if (!f) return; e.preventDefault(); f(el.dataset, el, e); });
   swipeInit();
