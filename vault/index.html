@@ -800,9 +800,9 @@ function buildDemo() {
   const keep = V; V = normalize({ currency: 'USD', setup: true }); ensureSpace();
   const sp = S(), t = today(), C = n => sp.categories.find(c => c.name === n).id, chk = sp.accounts[0];
   chk.opening = 1650;
-  const card = { id: uid(), name: 'Apple Card', type: 'credit', currency: 'USD', opening: -640, emoji: '💳' }; sp.accounts.push(card);
+  const card = { id: uid(), name: 'Credit card', type: 'credit', currency: 'USD', opening: -640, emoji: '💳' }; sp.accounts.push(card);
   const sav = { id: uid(), name: 'HYSA', type: 'savings', currency: 'USD', opening: 5200, emoji: '🏦' }; sp.accounts.push(sav);
-  const brk = { id: uid(), name: 'Robinhood', type: 'investment', currency: 'USD', opening: 9400, emoji: '📈' }; sp.accounts.push(brk);
+  const brk = { id: uid(), name: 'Brokerage', type: 'investment', currency: 'USD', opening: 9400, emoji: '📈' }; sp.accounts.push(brk);
   const sal = sp.categories.find(c => c.name === 'Salary').id;
   let pay = addDays(t, 4); while (diffDays(addDays(t, -60), pay) > 0) pay = addDays(pay, -14);
   sp.recurring.push({ id: uid(), name: 'Paycheck', amount: 1840, kind: 'income', categoryId: sal, accountId: chk.id, freq: 'week', interval: 2, next: pay, active: true, main: true });
@@ -811,10 +811,10 @@ function buildDemo() {
   sp.recurring.push({ id: uid(), name: 'Netflix', amount: 15.49, kind: 'expense', categoryId: C('Subscriptions'), accountId: card.id, freq: 'month', interval: 1, next: addMonths(addDays(t, -1), -2), active: true });
   sp.recurring.push({ id: uid(), name: 'Card payment', amount: 400, kind: 'transfer', accountId: chk.id, toAccountId: card.id, freq: 'month', interval: 1, next: addMonths(addDays(t, 9), -2), active: true });
   processRecurring();
-  const buys = [['Blue Bottle', 'Coffee', 6.2], ['Meijer', 'Groceries', 41.1], ['Shell', 'Gas', 38.9], ['Chipotle', 'Dining Out', 13.4], ['Amazon', 'Shopping', 24.99], ['Planet Fitness', 'Fitness', 24.99], ['Trader Joe\'s', 'Groceries', 58.3], ['Movie night', 'Entertainment', 18]];
+  const buys = [['Blue Bottle', 'Coffee', 6.2], ['Grocery run', 'Groceries', 41.1], ['Shell', 'Gas', 38.9], ['Chipotle', 'Dining Out', 13.4], ['Amazon', 'Shopping', 24.99], ['Planet Fitness', 'Fitness', 24.99], ['Trader Joe\'s', 'Groceries', 58.3], ['Movie night', 'Entertainment', 18]];
   let k = 0; for (let i = 58; i >= 1; i--) { if (i % 2 && i % 5) continue; const [n, c, a] = buys[k++ % buys.length]; sp.transactions.push({ id: uid(), date: addDays(t, -i), amount: a, kind: 'expense', categoryId: C(c), accountId: k % 3 ? chk.id : card.id, toAccountId: null, note: n, tags: [], planned: false, created: Date.now() }); }
   sp.transactions.push({ id: uid(), date: t, amount: 6.2, kind: 'expense', categoryId: C('Coffee'), accountId: chk.id, toAccountId: null, note: 'Blue Bottle', tags: [], planned: false, created: Date.now() });
-  sp.transactions.push({ id: uid(), date: t, amount: 41.1, kind: 'expense', categoryId: C('Groceries'), accountId: chk.id, toAccountId: null, note: 'Meijer', tags: [], planned: false, created: Date.now() });
+  sp.transactions.push({ id: uid(), date: t, amount: 41.1, kind: 'expense', categoryId: C('Groceries'), accountId: chk.id, toAccountId: null, note: 'Groceries', tags: [], planned: false, created: Date.now() });
   [['Groceries', 400], ['Dining Out', 150], ['Gas', 120], ['Coffee', 60], ['Entertainment', 100]].forEach(([n, b]) => sp.categories.find(c => c.name === n).budget = b);
   Object.assign(V.fund, { monthly: 1500, goalMode: 'months', goalMonths: 12, contrib: { amount: 400, day: 1, auto: false, next: addMonths(t.slice(0, 8) + '01', 1) } });
   let fb = 0; for (let m = 10; m >= 0; m--) { const d = addMonths(t.slice(0, 8) + '01', -m); if (d <= t) { V.fund.entries.push({ id: uid(), date: d, amount: m === 3 ? 700 : 400, note: m === 3 ? 'Bonus' : 'Monthly contribution' }); fb += m === 3 ? 700 : 400; } }
@@ -1625,7 +1625,7 @@ const ACT = {
     if (mo > 0) F().monthly = round2(mo);
     V.setup = true; save(); closeSheet(); NAV.tab = 'home'; NAV.view = null; render(); vib([15, 40, 15]);
   },
-  demoOn: () => { if (!DEMO) REAL = V; V = buildDemo(); V.name = 'Owen'; DEMO = true; NAV.tab = 'home'; NAV.view = null; closeSheet(); render(); window.scrollTo(0, 0); },
+  demoOn: () => { if (!DEMO) REAL = V; V = buildDemo(); V.name = 'Alex'; DEMO = true; NAV.tab = 'home'; NAV.view = null; closeSheet(); render(); window.scrollTo(0, 0); },
   demoOff: () => { V = REAL; DEMO = false; NAV.tab = 'home'; NAV.view = null; closeSheet(); render(); window.scrollTo(0, 0); },
   undo: () => { const f = toastUndo; toastUndo = null; $('#toast').classList.remove('on'); if (f) { f(); save(); rerender(); toast('Undone'); } },
   unlock: () => unlock(),
