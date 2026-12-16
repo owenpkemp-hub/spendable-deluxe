@@ -348,6 +348,61 @@ body.flowgl #imm{background:none}
 @keyframes swinR{from{opacity:0;transform:translateX(-28px)}}
 #app{touch-action:pan-y}
 body[data-imm] .eyebrow{color:rgba(255,255,255,.62)}
+
+/* ===== Liquid Titanium, open: no boxes, Ember Glow behind everything (Dec 2026) ===== */
+body[data-imm=home]{--m1:#7E8089;--m2:#303238;--m3:#0B0B0C}
+#imm::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.26) 34%,rgba(0,0,0,.22) 60%,rgba(0,0,0,.5) 100%)}
+body[data-imm] .card,body[data-imm] .tile,body[data-imm] .split-row,body[data-imm] .card.rim,body[data-imm] .card.acc{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:0;border-radius:0;overflow:visible}
+body[data-imm] .card{padding:20px 6px 28px;margin-bottom:8px;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(255,255,255,.16) 30%,rgba(255,255,255,.16) 70%,transparent) 1}
+body[data-imm] .card.rim::after,body[data-imm] .card.acc::after{display:none}
+body[data-imm] .card.rim::before,body[data-imm] .card.acc::before{left:30%;right:30%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--acc),transparent);box-shadow:0 0 14px 1px color-mix(in srgb,var(--acc) 70%,transparent)}
+body[data-imm=home] .card.rim::before,body[data-imm=home] .card.acc::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);box-shadow:0 0 14px 1px rgba(255,255,255,.35)}
+body[data-imm] .tiles{gap:0;margin-bottom:8px}
+body[data-imm] .tile{padding:16px 6px;border-left:1px solid transparent;border-image:linear-gradient(180deg,transparent,rgba(255,255,255,.14),transparent) 1}
+body[data-imm] .tile:first-child{border-left:0;border-image:none}
+body[data-imm] .split-row{padding:14px 4px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.1)}
+body[data-imm] .lab{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:600}
+body[data-imm] .lab a,body[data-imm] .lab button{text-transform:none;letter-spacing:0}
+body[data-imm] .big{font-size:58px}
+body[data-imm] .big,body[data-imm] .mid,body[data-imm] .amount,body[data-imm] .tile .v{filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
+body[data-imm] .lab,body[data-imm] .sub,body[data-imm] .note,body[data-imm] .d,body[data-imm] .t,body[data-imm] .a,body[data-imm] .eyebrow,body[data-imm] h1,body[data-imm] .tile .s{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+body[data-imm] .lab,body[data-imm] .sub,body[data-imm] .note,body[data-imm] .d,body[data-imm] .tile .s{color:rgba(255,255,255,.72)}
+body[data-imm] .row{border-bottom:0}
+body[data-imm] .ico{border-radius:50%;background:rgba(255,255,255,.12);box-shadow:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body[data-imm] .prog,body[data-imm] .hb-t{height:4px;background:rgba(255,255,255,.14)}
+body[data-imm] .prog>i,body[data-imm] .hb-t i{box-shadow:0 0 12px var(--acc)}
+body[data-imm] .seg,body[data-imm] .ranges{background:rgba(0,0,0,.28);box-shadow:none}
+body[data-imm=home] .ranges button.on,body[data-imm=home] .seg button.on{color:#0B0B0C}
+body[data-imm] #tabs{left:0;right:0;transform:none;width:auto;bottom:0;height:calc(72px + var(--sab));padding-bottom:var(--sab);border-radius:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 45%,rgba(0,0,0,.78));box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body[data-imm] #tabs button{color:rgba(255,255,255,.6)}
+body[data-imm] #tabs button.on{color:#fff}
+body[data-imm] #tabs button.on::after{background:var(--acc);box-shadow:0 0 12px 1px var(--acc)}
+body[data-imm=home] #tabs button.on::after{background:#fff;box-shadow:0 0 12px 1px rgba(255,255,255,.7)}
+body[data-imm] #sheet{background:rgba(8,8,9,.74);-webkit-backdrop-filter:blur(34px) saturate(140%);backdrop-filter:blur(34px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+body[data-imm] #scrim{background:rgba(0,0,0,.5)}
+body[data-imm] .keys button{background:none;box-shadow:none;font-size:26px;font-weight:300}
+body[data-imm] .keys button:active{background:rgba(255,255,255,.08)}
+body[data-imm] .demo{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+body[data-imm] .btn.ghost{background:rgba(255,255,255,.1);box-shadow:none}
+body[data-imm] .back{background:rgba(255,255,255,.1);box-shadow:none}
+
+/* ===== Titanium dial + spring swipes ===== */
+#app{will-change:transform}
+.dialcard{padding-bottom:20px}
+.dial{position:relative;width:236px;height:236px;margin:6px auto 8px;touch-action:none;-webkit-user-select:none;user-select:none}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial .knob{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;left:50%;top:7.6%;background:conic-gradient(from 200deg,#8E9098,#F7F7F9,#A9ABB1,#FFFFFF,#8E9098);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 0 7px rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.6);transition:width .3s,height .3s,margin .3s}
+.dial.drag .knob{width:42px;height:42px;margin:-21px 0 0 -21px}
+.dial .ctr{position:absolute;inset:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.dial .ctr .k{font-size:12px;color:rgba(255,255,255,.7);font-weight:500;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.dial .ctr .v{font-size:46px;font-weight:500;letter-spacing:-.05em;line-height:1.05;background:linear-gradient(180deg,#FFFFFF 10%,#B4B4BB 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
+.dial .ctr .s{font-size:12.5px;color:rgba(255,255,255,.75);margin-top:3px;max-width:150px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.dial .ctr .s b{color:#fff}.dial .ctr .s b.neg{color:#FF9A9A}
+.dialact{display:flex;justify-content:center;gap:8px;height:38px;margin-top:10px}
+.dialact .pill{height:36px;padding:0 16px;border-radius:18px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.12);color:#fff;transition:opacity .3s,transform .4s cubic-bezier(.25,1.6,.4,1)}
+.dialact .pill.on{background:var(--silver);color:#0B0B0C}
+.dialact.off .pill{opacity:0;transform:translateY(6px) scale(.9);pointer-events:none}
+.swin-spr.swin-l,.swin-spr.swin-r{animation:none}
 </style></head><body>
 <script>'use strict';
 /* ===== utilities ===== */
@@ -968,7 +1023,7 @@ function homeView() {
   if (spendReady()) {
     const s = safeToSpend();
     const chip = s.safe < 0 ? `<span class="chip bad"><i class="dot" style="background:var(--neg)"></i>Short ${m(-s.safe, { whole: true })} before payday</span>` : s.todayLeft < 0 ? `<span class="chip warn"><i class="dot" style="background:var(--go)"></i>Over today by ${m(-s.todayLeft, { whole: true })}</span>` : `<span class="chip"><i class="dot" style="background:var(--cy)"></i>On pace this week</span>`;
-    h += `<div class="card rim" data-act="tab" data-t="spend"><div class="hero"><div><div class="lab" style="margin-bottom:10px">Safe to spend today</div><div class="big">${m(Math.max(0, s.todayLeft), { whole: true })}</div><div class="sub">${m(Math.max(0, s.safe), { whole: true })} left until payday ${payLabel(s.pay.date)}</div>${chip}</div>${ring(s.pToday, 104, 10, COL.spend, `<div style="font-size:20px;font-weight:800">${Math.round(s.pToday * 100)}%</div><div class="eyebrow" style="font-size:9.5px">left</div>`)}</div></div>`;
+    h += dialCard(s, chip);
   } else h += `<div class="card rim" data-act="addAcct" data-id=""><div class="lab">Safe to spend today</div><div class="mid">Add your checking balance</div><div class="sub">Vault works out what's safe to spend each day until payday.</div></div>`;
   const pc = spendReady() && paycheckToday();
   if (pc) h += `<div class="card acc" style="--acc:var(--go)" data-act="split" data-id="${pc.id}"><div class="hero"><div><div class="lab" style="margin:0">Payday</div><div class="mid" style="margin-top:6px">${m(pc.amount)} landed</div><div class="sub">Split it between spending, investing and your fund.</div></div><span class="btn gold sm">Split</span></div></div>`;
@@ -981,6 +1036,53 @@ function homeView() {
   const un = upNext();
   h += `<div class="card"><div class="lab">Up next</div>${un.length ? un.map(rowItem).join('') : '<div class="empty">Nothing due in the next two weeks.</div>'}</div>`;
   return h;
+}
+/* ---------- Titanium dial: turn it to try a spend, see what's left per day ---------- */
+let DIAL = 0, dialSpr = null;
+function dialMax(s) { return Math.max(50, Math.round(Math.max(0, s.dayStart) * 2 / 10) * 10); }
+function dialCard(s, chip) {
+  const ticks = Array.from({ length: 40 }, (_, i) => { const a = i / 40 * Math.PI * 2 - Math.PI / 2, o = i % 10 ? 77 : 72; return `<line x1="${(118 + Math.cos(a) * 80).toFixed(1)}" y1="${(118 + Math.sin(a) * 80).toFixed(1)}" x2="${(118 + Math.cos(a) * o).toFixed(1)}" y2="${(118 + Math.sin(a) * o).toFixed(1)}" stroke="rgba(255,255,255,${i % 10 ? .2 : .45})" stroke-width="1.5"/>`; }).join('');
+  return `<div class="card rim dialcard"><div class="lab" style="margin-bottom:4px"><span>Safe to spend today</span><button data-act="tab" data-t="spend">${m(Math.max(0, s.safe), { whole: true })} left until payday ${payLabel(s.pay.date)} ›</button></div>
+  <div class="dial" id="dial" data-noswipe><svg viewBox="0 0 236 236" aria-hidden="true"><defs><linearGradient id="dlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C9CBD1"/><stop offset="1" stop-color="#7E8088"/></linearGradient><linearGradient id="dlk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F4F6"/><stop offset="1" stop-color="#5E6068"/></linearGradient></defs><circle cx="118" cy="118" r="112" fill="none" stroke="url(#dlk)" stroke-width="3" stroke-dasharray="1.2 3.2" opacity=".7"/><circle cx="118" cy="118" r="100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="16"/><circle id="darc" cx="118" cy="118" r="100" fill="none" stroke="url(#dlg)" stroke-width="16" stroke-linecap="round" transform="rotate(-90 118 118)" stroke-dasharray="628.32" stroke-dashoffset="628.32"/>${ticks}</svg><i class="knob" id="knob"></i>
+  <div class="ctr"><div class="k" id="dk"></div><div class="v" id="dv"></div><div class="s" id="ds"></div></div></div>
+  <div style="text-align:center">${chip}</div>
+  <div class="dialact" id="dact"><button class="pill on" data-act="dialLog">Log it</button><button class="pill" data-act="dialReset">Reset</button></div></div>`;
+}
+function dialBind() {
+  const dial = $('#dial'); if (!dial || !spendReady()) { dialSpr = null; return; }
+  const s = safeToSpend(), max = dialMax(s), days = Math.max(1, s.days), cur = money(0, { whole: true }).replace(/[\d.,\s]/g, '') || '$';
+  const paint = v => {
+    DIAL = Math.max(0, Math.round(v)); const f = clamp(v / max, 0, 1), a = f * Math.PI * 2 - Math.PI / 2, R = 100 / 236 * 100;
+    const arc = $('#darc'), k = $('#knob'); if (!arc || !k) return;
+    arc.setAttribute('stroke-dashoffset', (628.32 * (1 - f)).toFixed(2)); k.style.left = (50 + Math.cos(a) * R).toFixed(2) + '%'; k.style.top = (50 + Math.sin(a) * R).toFixed(2) + '%';
+    const after = (s.safe - DIAL) / days;
+    $('#dk').textContent = DIAL ? 'If you spend' : 'Turn to try a spend';
+    $('#dv').textContent = DIAL ? money(DIAL, { whole: true }) : money(Math.max(0, s.todayLeft), { whole: true });
+    $('#ds').innerHTML = DIAL ? `then <b class="${after < Math.max(0, s.perDay) * .6 ? 'neg' : ''}">${money(after, { whole: true })}</b> a day to ${payLabel(s.pay.date)}` : 'left for today';
+    const act = $('#dact'); act.classList.toggle('off', !DIAL); $('[data-act="dialLog"]', act).textContent = 'Log ' + money(DIAL, { whole: true });
+  };
+  dialSpr = springVal(DIAL, paint); paint(DIAL);
+  let on = false, lastF = DIAL / max;
+  const ang = e => { const rc = dial.getBoundingClientRect(), cx = rc.left + (rc.width || 236) / 2, cy = rc.top + (rc.height || 236) / 2; let a = Math.atan2(e.clientY - cy, e.clientX - cx) + Math.PI / 2; if (a < 0) a += Math.PI * 2; return a / (Math.PI * 2); };
+  const move = e => { if (!on) return; let f = ang(e); if (Math.abs(f - lastF) > .5) f = lastF > .5 ? 1 : 0; lastF = f; const v = Math.round(f * max); if (v !== dialSpr.t && v % 5 === 0) vib(2); dialSpr.to(v); };
+  dial.addEventListener('pointerdown', e => { on = true; dial.classList.add('drag'); try { dial.setPointerCapture(e.pointerId); } catch (x) { } lastF = clamp(DIAL / max); move(e); });
+  dial.addEventListener('pointermove', move);
+  const end = () => { on = false; dial.classList.remove('drag'); };
+  dial.addEventListener('pointerup', end); dial.addEventListener('pointercancel', end);
+}
+/* a small spring: follows its target with a little overshoot */
+function springVal(x, fn, k = 200, c = 24) {
+  const s = { x, v: 0, t: x, raf: 0, last: 0 };
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step = now => {
+    s.raf = 0; const dt = Math.min(.05, Math.max(.001, (now - s.last) / 1000)); s.last = now;
+    let n = Math.ceil(dt / .008); const hh = dt / n; while (n--) { const a = -k * (s.x - s.t) - c * s.v; s.v += a * hh; s.x += s.v * hh; }
+    if (Math.abs(s.x - s.t) < .05 && Math.abs(s.v) < .3) { s.x = s.t; s.v = 0; fn(s.x); return; }
+    fn(s.x); s.raf = requestAnimationFrame(step);
+  };
+  s.to = (t, v) => { s.t = t; if (v !== undefined) s.v = v; if (still) { s.x = t; fn(t); return s; } if (!s.raf) { s.last = performance.now(); s.raf = requestAnimationFrame(step); } return s; };
+  s.set = t => { if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0; s.x = s.t = t; s.v = 0; fn(t); return s; };
+  return s;
 }
 function emptyHome() {
   const st = [
@@ -1122,7 +1224,7 @@ function menuSheet() {
   <div class="row" data-act="view" data-v="settings">${ico('⚙️', 'var(--rim)')}<div class="grow t">Settings</div><span class="chev">›</span></div></div>`);
 }
 const IMM_VIEWS = ['income', 'networth', 'recap'];
-const IMM_BASE = { spend: '#061634', invest: '#03201A', fund: '#241206', income: '#0A1238', networth: '#120E3E', recap: '#0D1030' };
+const IMM_BASE = { home: '#0B0B0C', spend: '#061634', invest: '#03201A', fund: '#241206', income: '#0A1238', networth: '#120E3E', recap: '#0D1030' };
 const VIEWS = { income: incomeView, networth: networthView, recap: recapView, settings: settingsView, movein: moveinView };
 const TABS = { home: homeView, spend: spendView, invest: investView, fund: fundView };
 
@@ -1132,13 +1234,14 @@ function render() {
   const welcomeMode = !V.setup && !DEMO;
   document.body.classList.toggle('notabs', welcomeMode);
   document.body.dataset.acc = welcomeMode || NAV.view ? 'home' : NAV.tab;
-  const imm = welcomeMode ? '' : NAV.view ? (IMM_VIEWS.includes(NAV.view) ? NAV.view : '') : (NAV.tab === 'home' ? '' : NAV.tab);
+  const imm = welcomeMode ? '' : NAV.view ? (IMM_VIEWS.includes(NAV.view) ? NAV.view : 'home') : NAV.tab;
   if (imm) document.body.dataset.imm = imm; else delete document.body.dataset.imm;
   try { Flow.set(imm); } catch (e) { }
   try { const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = IMM_BASE[imm] || '#060606'; } catch (e) { }
   const banner = DEMO ? `<div class="demo"><span>Sample data · nothing is saved</span><button data-act="demoOff" style="color:var(--go);font-weight:800">Exit</button></div>` : '';
   $('#app').innerHTML = banner + (welcomeMode ? welcome() : NAV.view ? VIEWS[NAV.view]() : TABS[NAV.tab]());
   const scr = (welcomeMode ? 'w' : '') + (NAV.view || NAV.tab) + DEMO; if (scr !== lastScreen) { lastScreen = scr; roll(); }
+  try { dialBind(); } catch (e) { }
   $('#tabs').innerHTML = ['home', 'spend', 'plus', 'invest', 'fund'].map(t => t === 'plus' ? `<button class="plus" data-act="qa" aria-label="Add">${ICON.plus}</button>` : `<button class="${!NAV.view && NAV.tab === t ? 'on' : ''}" data-act="tab" data-t="${t}">${ICON[t]}${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
 }
 function rerender() { const y = window.scrollY; render(); try { window.scrollTo(0, y); } catch (e) { } }
@@ -1477,6 +1580,8 @@ const ACT = {
   view: d => { if (DEMO && d.v === 'movein') { V = REAL; DEMO = false; } NAV.view = d.v; closeSheet(); render(); window.scrollTo(0, 0); },
   back: () => { NAV.view = null; render(); window.scrollTo(0, 0); },
   menu: () => menuSheet(),
+  dialLog: () => { const v = DIAL; qaOpen('spend'); if (v > 0) { QA.amt = String(v); qaRender(); } },
+  dialReset: () => { if (dialSpr) dialSpr.to(0); },
   qa: d => qaOpen(d.m, d.dir), qaMode: d => { QA.mode = d.m; if (d.m === 'invest' && !QA.amt) { const a = invActive().find(x => x.id === QA.inv); if (a) QA.amt = String(a.amount); } qaRender(); },
   qaCat: d => { QA.note = val('qaNote') || QA.note; QA.cat = d.id; $$('.cats button[data-act="qaCat"]').forEach(b => b.classList.toggle('on', b.dataset.id === d.id)); },
   qaKind: d => { QA.note = val('qaNote') || ''; QA.kind = d.k; QA.cat = ((d.k === 'income' ? S().categories.find(c => c.kind === 'income') : topCats(1)[0]) || {}).id; qaRender(); },
@@ -1529,34 +1634,39 @@ const ACT = {
 
 /* ---------- Flow: living color for immersive sections (WebGL, low-res, pauses when idle) ---------- */
 const Flow = (() => {
-  const PAL = { // base, light, deep, glint
+  const PAL = { // base, light, deep, glint (Ember Glow brightens each by 15%)
+    home: ['#0A0A0B', '#6E7078', '#2A2C31', '#D8DAE0'],
     spend: ['#03102C', '#2EA8FF', '#2342E8', '#8FE3FF'], invest: ['#021A15', '#1FD9A0', '#0B6F66', '#B5FFE6'],
     fund: ['#1E0D04', '#FFB23D', '#F2541B', '#FFE3A6'], income: ['#08103A', '#36C2FF', '#6A4DFF', '#BFE9FF'],
     networth: ['#0E0B36', '#6B5BFF', '#B04DFF', '#E1C9FF'], recap: ['#0A0E2E', '#6A7CFF', '#2FB8FF', '#D2DAFF'] };
-  const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const LIFT = 1.15, SPEED = 1.3;
+  const hx = h => [1, 3, 5].map(i => Math.min(1, parseInt(h.slice(i, i + 2), 16) / 255 * LIFT));
   let scr = 0, gl = null, cv = null, prog = null, U = {}, raf = 0, last = 0, T = Math.random() * 100, alpha = 0, target = 0, cur = null, goal = null, still = false;
+  const tp = [.5, .5, 0]; let tpT = 0;
   const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 r;uniform float t,a,sc;uniform vec3 c0,c1,c2,c3;
+uniform vec2 r;uniform float t,a,sc;uniform vec3 c0,c1,c2,c3,tp;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fb(vec2 p){float v=0.,m=.5;for(int i=0;i<4;i++){v+=m*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;m*=.5;}return v;}
-void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*.9;p.y-=sc;float s=t*.03;
-vec2 q=vec2(fb(p+vec2(0.,s)),fb(p+vec2(5.2,1.3)-s));
-vec2 w=vec2(fb(p+2.2*q+vec2(1.7,9.2)+s*1.4),fb(p+2.2*q+vec2(8.3,2.8)-s*1.1));
-float f=fb(p+2.6*w);
-vec3 col=mix(c0,c2,smoothstep(.3,.8,f)*.9);
-col=mix(col,c1,smoothstep(.5,.95,f+.18*w.x)*.9);
-float silk=pow(.5+.5*sin(f*7.+w.y*4.-s*6.),10.);
-col+=c3*silk*.24*smoothstep(.35,.85,f);
-col=mix(c0,col,.35+.65*smoothstep(-.15,1.,uv.y));
-col*=.86;
-vec3 bg=vec3(.0235);col=mix(bg,col,a);
+void main(){vec2 uv=gl_FragCoord.xy/r;float ar=r.x/r.y;vec2 p=(uv-.5)*vec2(ar,1.)*2.4;p.y-=sc;float s=t*.05;
+vec2 tq=vec2((uv.x-tp.x)*ar,uv.y-tp.y);float tl=tp.z*exp(-dot(tq,tq)*6.);
+p-=tq*tl*.9;
+vec2 w=p;
+for(int i=1;i<6;i++){float fi=float(i);
+w+=1.2*vec2(sin(w.y*fi*.62+s*(1.+fi*.37)+fi*1.31),cos(w.x*fi*.55-s*(1.+fi*.29)+fi*.73))/fi;}
+float f=.5+.5*sin(w.x*.85+w.y*.55);
+float g=.5+.5*sin(w.y*1.05-w.x*.45+s*.7+2.);
+vec3 col=mix(c0,c2,smoothstep(.05,.95,f)*.88);
+col=mix(col,c1,smoothstep(.3,1.,f*g));
+float shn=pow(.5+.5*sin((w.x+w.y)*1.6-s*1.3),6.);
+col+=c3*shn*.133*(.35+.65*f);
+col+=c3*tl*.08;
+col=mix(c0,col,.4+.6*smoothstep(-.2,1.,uv.y));
 vec2 vc=uv-.5;col*=1.-.55*dot(vc,vc);
-col+=(h(gl_FragCoord.xy)-.5)/200.;
+vec3 bg=vec3(.0235);col=mix(bg,col,a);
+col+=(h(gl_FragCoord.xy)-.5)/110.;
 gl_FragColor=vec4(col,1.);}`;
   function init(canvas) {
     cv = canvas; still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1571,13 +1681,17 @@ gl_FragColor=vec4(col,1.);}`;
     gl.useProgram(prog); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['r', 't', 'a', 'sc', 'c0', 'c1', 'c2', 'c3'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+    ['r', 't', 'a', 'sc', 'c0', 'c1', 'c2', 'c3', 'tp'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
     document.body.classList.add('flowgl'); size(); addEventListener('resize', size);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+    const at = e => { tp[0] = Math.min(1, Math.max(0, e.clientX / Math.max(1, innerWidth))); tp[1] = Math.min(1, Math.max(0, 1 - e.clientY / Math.max(1, innerHeight))); };
+    addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#sheet,#tabs')) return; at(e); tpT = 1; kick(); }, { passive: true });
+    addEventListener('pointermove', e => { if (tpT) at(e); }, { passive: true });
+    const off = () => { tpT = 0; }; addEventListener('pointerup', off, { passive: true }); addEventListener('pointercancel', off, { passive: true });
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; });
     cv.addEventListener('webglcontextrestored', () => { gl = null; document.body.classList.remove('flowgl'); init(cv); set(goalKey); });
   }
-  function size() { if (!gl) return; const k = .34; cv.width = Math.max(64, Math.round(innerWidth * k)); cv.height = Math.max(64, Math.round(innerHeight * k)); gl.viewport(0, 0, cv.width, cv.height); }
+  function size() { if (!gl) return; const k = .5; cv.width = Math.max(64, Math.round(innerWidth * k)); cv.height = Math.max(64, Math.round(innerHeight * k)); gl.viewport(0, 0, cv.width, cv.height); }
   let goalKey = null;
   function set(key) {
     goalKey = key || null; if (!gl) return;
@@ -1586,15 +1700,16 @@ gl_FragColor=vec4(col,1.);}`;
   }
   function kick() { if (gl && !raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function frame(now) {
-    raf = 0; const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
-    if (!still) T += dt;
+    raf = 0; const dt = Math.min(1 / 30, Math.max(0, (now - last) / 1000)); last = now;
+    if (!still) T += dt * SPEED;
     const k = 1 - Math.exp(-dt * 2.4);
     scr += (((window.scrollY || 0) / Math.max(1, innerHeight) * .3) - scr) * (1 - Math.exp(-dt * 6));
+    tp[2] += (tpT - tp[2]) * (1 - Math.exp(-dt * (tpT ? 5 : 1.4)));
     alpha += (target - alpha) * k; if (Math.abs(target - alpha) < .002) alpha = target;
     if (goal && cur) cur.forEach((c, i) => c.forEach((v, j) => { c[j] = v + (goal[i][j] - v) * k; }));
     if (cur) {
       gl.uniform2f(U.r, cv.width, cv.height); gl.uniform1f(U.t, T); gl.uniform1f(U.a, alpha);
-      gl.uniform1f(U.sc, scr);
+      gl.uniform1f(U.sc, scr); gl.uniform3fv(U.tp, tp);
       ['c0', 'c1', 'c2', 'c3'].forEach((n, i) => gl.uniform3fv(U[n], cur[i])); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     if (document.hidden) return;
@@ -1607,7 +1722,7 @@ gl_FragColor=vec4(col,1.);}`;
 /* ---------- Swipe: left/right between tabs, and between Quick add modes ---------- */
 const TAB_ORDER = ['home', 'spend', 'invest', 'fund'], QA_ORDER = ['spend', 'invest', 'fund'];
 function swipeAnim(el, dir) { if (!el || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return; el.classList.remove('swin-l', 'swin-r'); void el.offsetWidth; el.classList.add(dir > 0 ? 'swin-l' : 'swin-r'); clearTimeout(el._swt); el._swt = setTimeout(() => el.classList.remove('swin-l', 'swin-r'), 460); }
-function swipeGo(dir, inSheet) {
+function swipeGo(dir, inSheet, from, vx) {
   if (inSheet) {
     if (!QA || !$('#sheet .qa-mid')) return false;
     const i = QA_ORDER.indexOf(QA.mode), n = i + dir; if (i < 0 || n < 0 || n >= QA_ORDER.length) return false;
@@ -1615,23 +1730,44 @@ function swipeGo(dir, inSheet) {
   }
   if (NAV.view || $('#sheet').classList.contains('on') || document.body.classList.contains('notabs') || $('#lock').classList.contains('on')) return false;
   const i = TAB_ORDER.indexOf(NAV.tab), n = i + dir; if (i < 0 || n < 0 || n >= TAB_ORDER.length) return false;
-  NAV.tab = TAB_ORDER[n]; NAV.allTx = false; render(); try { window.scrollTo(0, 0); } catch (e) { } swipeAnim($('#app'), dir); vib(6); return true;
+  NAV.tab = TAB_ORDER[n]; NAV.allTx = false; render(); try { window.scrollTo(0, 0); } catch (e) { } if (swipeInit.land) swipeInit.land(dir, from, vx); else swipeAnim($('#app'), dir); vib(6); return true;
 }
 function swipeInit() {
-  let s = null;
+  let s = null; const app = () => $('#app');
+  const still = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const skip = t => t.closest && t.closest('.chart, .cats, .pills, .ranges, input, select, textarea, .keys, #tabs, #lock, [data-noswipe]');
+  const paint = x => { const el = app(); if (!el) return; const w = Math.max(1, innerWidth); el.style.transform = x ? `translate3d(${x.toFixed(1)}px,0,0)` : ''; el.style.opacity = x ? String(1 - Math.min(.35, Math.abs(x) / w * .5)) : ''; };
+  let spr = null; const sp = () => spr || (spr = springVal(0, paint, 230, 28));
+  const canTabs = () => !(NAV.view || $('#sheet').classList.contains('on') || document.body.classList.contains('notabs') || $('#lock').classList.contains('on'));
   document.addEventListener('touchstart', e => {
     if (e.touches.length !== 1) { s = null; return; }
     const t = e.touches[0]; if (skip(e.target) || t.clientX < 18 || t.clientX > innerWidth - 18) { s = null; return; }
-    s = { x: t.clientX, y: t.clientY, t: Date.now(), sheet: !!(e.target.closest && e.target.closest('#sheet')) };
+    s = { x: t.clientX, y: t.clientY, t: Date.now(), sheet: !!(e.target.closest && e.target.closest('#sheet')), ax: null, h: [[Date.now(), t.clientX]] };
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!s || s.sheet || !e.touches || !e.touches[0]) return; const t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+    if (!s.ax) { if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return; s.ax = Math.abs(dx) > Math.abs(dy) * 1.3 && canTabs() ? 'x' : 'y'; if (s.ax === 'x' && spr) spr.set(spr.x); }
+    if (s.ax !== 'x' || still()) return;
+    s.h.push([Date.now(), t.clientX]); if (s.h.length > 6) s.h.shift();
+    const i = TAB_ORDER.indexOf(NAV.tab), edge = (dx > 0 && i <= 0) || (dx < 0 && i >= TAB_ORDER.length - 1);
+    sp().set(edge ? dx * .3 / (1 + Math.abs(dx) / 300) : dx);
   }, { passive: true });
   document.addEventListener('touchend', e => {
     if (!s) return; const t = e.changedTouches[0], dx = t.clientX - s.x, dy = t.clientY - s.y, dt = Date.now() - s.t; const st = s; s = null;
-    if (dt > 700 || Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
-    if (st.sheet !== $('#sheet').classList.contains('on')) return;
-    swipeGo(dx < 0 ? 1 : -1, st.sheet);
+    const a0 = st.h[0], vx = (t.clientX - a0[1]) / Math.max(1, Date.now() - a0[0]);
+    const flick = Math.abs(vx) > .45 && Math.abs(dx) > 30;
+    const go = (dt <= 700 && Math.abs(dx) >= 56 && Math.abs(dx) >= Math.abs(dy) * 1.6) || (st.ax === 'x' && (flick || Math.abs(dx) > innerWidth * .28));
+    if (st.sheet !== $('#sheet').classList.contains('on')) { if (spr) spr.to(0); return; }
+    if (go && swipeGo(dx < 0 ? 1 : -1, st.sheet, st.ax === 'x' ? (spr ? spr.x : dx) : 0, vx)) return;
+    if (spr) spr.to(0, vx * 1000);
   }, { passive: true });
-  document.addEventListener('touchcancel', () => { s = null; }, { passive: true });
+  document.addEventListener('touchcancel', () => { s = null; if (spr) spr.to(0); }, { passive: true });
+  swipeInit.land = (dir, from, vx) => {
+    if (still()) { paint(0); return; }
+    const w = Math.max(1, innerWidth), start = (from || 0) + dir * w * .9;
+    const el = app(); if (el) { el.classList.remove('swin-l', 'swin-r'); el.classList.add('swin-spr', dir > 0 ? 'swin-l' : 'swin-r'); clearTimeout(el._sp); el._sp = setTimeout(() => el.classList.remove('swin-spr', 'swin-l', 'swin-r'), 700); }
+    sp().set(start); spr.to(0, (vx || 0) * 1000);
+  };
 }
 
 /* ---------- boot ---------- */
