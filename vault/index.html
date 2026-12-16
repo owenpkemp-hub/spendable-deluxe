@@ -489,6 +489,21 @@ body[data-imm] .empty{color:rgba(255,255,255,.72)}
 .lockv .sub{margin:8px 0 26px;color:rgba(255,255,255,.7)}
 .lockv .btn{max-width:300px}
 .lockv .ob-face{animation:obFace 2.4s ease-in-out infinite}
+
+/* backup nudge, import */
+.card.bk .hero{align-items:center}
+.bkb{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.bkb .btn{width:auto;padding:0 20px}
+.lnk{font-size:13px;font-weight:600;color:var(--mut);background:none;border:0;padding:4px 2px}
+.lbtns{display:flex;gap:14px}
+.rp{width:auto;padding:0 14px;height:34px;flex:none}
+.ico.sm{width:30px;height:30px;font-size:15px}
+.btn[disabled]{opacity:.45}
+
+/* plain explainer under tab titles, section label */
+.tipl{font-size:13px;color:var(--mut);margin-top:5px;max-width:300px;line-height:1.35}
+.secl{font-size:12.5px;font-weight:600;color:var(--mut);margin:22px 10px 10px}
+.dialcard{padding-top:18px}
 </style></head><body>
 <script>'use strict';
 /* ===== utilities ===== */
@@ -559,7 +574,7 @@ function fundBlank() { return { v: 1, setup: true, monthly: 0, goalMode: 'months
 function blank() {
   return { vault: 1, setup: false, name: '', currency: 'USD', created: today(), installedAt: Date.now(),
     spend: { v: 1, spaces: {}, active: null }, fund: fundBlank(), invest: { accounts: [], entries: [] },
-    split: { spend: 70, invest: 20, fund: 10 }, lock: false, credId: null, hide: false, movedIn: {}, calm: false, haptics: true };
+    split: { spend: 70, invest: 20, fund: 10 }, lock: false, credId: null, hide: false, movedIn: {}, calm: false, haptics: true, backupNudge: true };
 }
 function normalize(d) {
   const b = blank();
@@ -611,6 +626,155 @@ async function recoverIDB() {
   } catch (e) { }
   return false;
 }
+/* ===== automatic restore points: one a day, last 14, kept inside the app ===== */
+const SNAP_N = 14;
+async function snapAll() {
+  try {
+    const db = await idbOpen(); const rows = await new Promise(res => { const out = [], q = db.transaction('kv').objectStore('kv').openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return res(out); if (String(c.key).startsWith('snap-')) out.push({ key: c.key, json: c.value }); c.continue(); }; q.onerror = () => res(out); }); db.close();
+    return rows.sort((p, q) => String(q.key).localeCompare(String(p.key)));
+  } catch (e) { return []; }
+}
+async function snapTake(tag) {
+  if (DEMO || !V || !V.setup) return false;
+  try {
+    const key = 'snap-' + today() + (tag ? '-' + tag : ''), j = JSON.stringify(V);
+    const db = await idbOpen(); await new Promise(res => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(j, key); tx.oncomplete = res; tx.onerror = res; }); db.close();
+    const all = await snapAll(); const old = all.slice(SNAP_N);
+    if (old.length) { const db2 = await idbOpen(); await new Promise(res => { const tx = db2.transaction('kv', 'readwrite'); old.forEach(o => tx.objectStore('kv').delete(o.key)); tx.oncomplete = res; tx.onerror = res; }); db2.close(); }
+    return true;
+  } catch (e) { return false; }
+}
+function snapDaily() { try { if (localStorage.getItem('vault-snap-day') === today()) return; snapTake().then(ok => { if (ok) try { localStorage.setItem('vault-snap-day', today()); } catch (e) { } }); } catch (e) { } }
+function snapSummary(d) {
+  try { const sp = Object.values(d.spend.spaces || {}); const n = sum(sp, s => (s.transactions || []).length); const a = (d.invest.accounts || []).length, f = (d.fund.entries || []).length; return `${n} activit${n === 1 ? 'y' : 'ies'} · ${a} investing account${a === 1 ? '' : 's'} · ${f} fund entr${f === 1 ? 'y' : 'ies'}`; } catch (e) { return ''; }
+}
+function backupDue() { if (DEMO || !V.setup || V.backupNudge === false) return false; const last = V.lastBackup || V.installedAt || Date.now(); if (V.nudgeSnooze && V.nudgeSnooze > Date.now()) return false; return Date.now() - last > 7 * 864e5; }
+
+/* ===== bank statement CSV import (no bank login: the file stays on the phone) ===== */
+function csvParse(text) {
+  text = String(text || '').replace(/^﻿/, '');
+  const first = text.split(/\r?\n/).slice(0, 15).join('\n');
+  const dl = [',', ';', '\t'].map(c => [c, first.split(c).length]).sort((p, q) => q[1] - p[1])[0][0];
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === dl) { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows.map(x => x.map(y => y.trim())).filter(x => x.some(y => y !== ''));
+}
+const MON3 = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+function csvDate(s, dmy) {
+  s = String(s || '').trim(); let y, mo, d, k;
+  if ((k = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))) [y, mo, d] = [+k[1], +k[2], +k[3]];
+  else if ((k = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})\b/))) { [mo, d, y] = dmy ? [+k[2], +k[1], +k[3]] : [+k[1], +k[2], +k[3]]; if (y < 100) y += 2000; if (mo > 12 && d <= 12) [mo, d] = [d, mo]; }
+  else if ((k = s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/))) [mo, d, y] = [MON3[k[1].toLowerCase()], +k[2], +k[3]];
+  else if ((k = s.match(/^(\d{1,2})[\s-]([A-Za-z]{3})[a-z]*[\s-](\d{2,4})/))) { [d, mo, y] = [+k[1], MON3[k[2].toLowerCase()], +k[3]]; if (y < 100) y += 2000; }
+  else return null;
+  if (!mo || mo > 12 || !d || d > 31 || y < 1990 || y > 2100) return null;
+  const dt = new Date(y, mo - 1, d); if (dt.getMonth() !== mo - 1) return null;
+  return ymd(dt);
+}
+function csvAmt(s) {
+  s = String(s ?? '').trim(); if (!s || !/\d/.test(s)) return NaN;
+  const neg = /^\(.*\)$/.test(s) || /^[-−]|[-−]$/.test(s) || /^\$?\s*[-−]/.test(s) || /\bDR\b/i.test(s);
+  let t = s.replace(/[^\d.,]/g, '');
+  if (/,\d{1,2}$/.test(t) && !/\.\d+$/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else t = t.replace(/,/g, '');
+  const v = parseFloat(t); return isNaN(v) ? NaN : (neg ? -v : v);
+}
+function cleanDesc(s) {
+  let t = String(s || '').replace(/\s+/g, ' ').trim();
+  t = t.replace(/^((pos|debit card|dbt|checkcard|visa|ach|recurring|card) (purchase|debit|credit|payment|pmt)?\s*|purchase (authorized )?(on )?(\d{1,2}\/\d{1,2} )?)+/i, '');
+  t = t.replace(/\b(x{2,}|\*{2,})\d+\b/gi, '').replace(/#\s*\d+/g, '').replace(/\b\d{5,}\b/g, '').replace(/\s{2,}/g, ' ').trim();
+  if (t && t === t.toUpperCase() && /[A-Z]/.test(t)) t = t.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+  return t.slice(0, 60) || 'Bank transaction';
+}
+const XFER_RE = /transfer|xfer|payment.{0,4}thank|autopay|online (pmt|payment)|card payment|credit card (pmt|payment)|epay|to savings|from savings|to checking|from checking/i;
+const PAY_RE = /payroll|direct dep|dir dep|salary|paycheck/i;
+const CAT_RULES = [['Utilities', /consumers energy|\bdte\b|electric|water|sewer|utilit/i], ['Groceries', /kroger|aldi|whole ?foods|trader joe|costco|sam'?s club|safeway|publix|wegmans|\bheb\b|grocer|market/i], ['Gas', /\bshell\b|\bbp\b|speedway|marathon|exxon|chevron|sunoco|mobil|citgo|circle k|wawa|sheetz|fuel|\bgas\b/i], ['Coffee', /starbucks|dunkin|coffee|espresso|biggby|tim hortons/i], ['Dining Out', /restaurant|grill|pizza|mcdonald|chipotle|taco|burger|wendy|subway|chick-?fil|panera|doordash|uber ?eats|grubhub|\bcafe\b|diner|sushi|bbq|kitchen/i], ['Subscriptions', /netflix|spotify|hulu|disney|youtube|apple\.com|icloud|prime video|amazon prime|patreon|openai|anthropic|claude\.ai|adobe|subscription/i], ['Phone & Internet', /verizon|at&t|t-mobile|tmobile|comcast|xfinity|spectrum|mint mobile|internet/i], ['Transport', /\buber\b|\blyft\b|parking|transit|metro|toll|amtrak/i], ['Fitness', /\bgym\b|fitness|planet fit|crossfit|peloton|ymca/i], ['Health', /\bcvs\b|walgreens|pharmacy|rite aid|dental|clinic|hospital|medical/i], ['Travel', /airline|delta air|united air|american air|southwest|hotel|marriott|hilton|airbnb|expedia|booking\.com/i], ['Entertainment', /steam|playstation|xbox|nintendo|ticketmaster|\bamc\b|cinema|theat(er|re)|stubhub/i], ['Shopping', /amazon|amzn|target|walmart|best buy|etsy|ebay|apple store|home depot|lowe'?s|ikea|nike/i], ['Rent', /\brent\b|mortgage|property m(gmt|anagement)|apartments/i]];
+function guessCat(desc, kind) {
+  const cs = S().categories.filter(c => c.kind === (kind === 'income' ? 'income' : 'expense')), by = n => cs.find(c => c.name === n);
+  if (kind === 'income') return (PAY_RE.test(desc) && (by('Salary') || cs[0]) || by('Other Income') || cs[0] || {}).id || null;
+  for (const [n, re] of CAT_RULES) if (re.test(desc) && by(n)) return by(n).id;
+  return (by('Other') || cs[cs.length - 1] || {}).id || null;
+}
+function csvDetect(rows) {
+  let hi = -1;
+  for (let i = 0; i < Math.min(15, rows.length - 1); i++) if (rows[i].filter(c => /[a-z]/i.test(c)).length >= 2 && !rows[i].some(c => csvDate(c)) && rows[i + 1].some(c => csvDate(c))) { hi = i; break; }
+  const w = Math.max(...rows.map(x => x.length), 0);
+  const head = hi >= 0 ? rows[hi].slice() : Array.from({ length: w }, (_, j) => 'Column ' + (j + 1));
+  while (head.length < w) head.push('Column ' + (head.length + 1));
+  const body = rows.slice(hi + 1).filter(x => x.length >= 2 && x.some(c => csvDate(c)));
+  const n = head.length, H = head.map(h => h.toLowerCase());
+  const frac = (j, f) => j < 0 || !body.length ? 0 : body.filter(x => f(x[j])).length / body.length;
+  const isAmt = c => !isNaN(csvAmt(c));
+  const find = (re, f, not, skip = []) => { for (let j = 0; j < n; j++) if (!skip.includes(j) && re.test(H[j]) && (!not || !not.test(H[j])) && (!f || frac(j, f) > .5)) return j; return -1; };
+  let date = find(/date|posted|trans/, c => !!csvDate(c)); if (date < 0) for (let j = 0; j < n; j++) if (frac(j, c => !!csvDate(c)) > .8) { date = j; break; }
+  const debit = find(/debit|withdraw|money out|paid out|outflow/, null, null, [date]), credit = find(/credit|deposit|money in|paid in|inflow/, null, /card|type/, [date]);
+  let amount = find(/amount|amt\b|value/, isAmt, /balance/, [date]);
+  if (amount < 0 && !(debit >= 0 && credit >= 0)) for (let j = 0; j < n; j++) if (j !== date && !/balance|\bbal\b/.test(H[j]) && frac(j, isAmt) > .8) { amount = j; break; }
+  const type = find(/type|dr\/cr|cr\/dr/, c => /^(debit|credit|dr|cr|withdrawal|deposit)$/i.test(String(c).trim()), null, [date, amount]);
+  let desc = find(/desc|payee|merchant|name|memo|detail|narrat|transaction|reference/, null, /date|type|amount|number|#/, [date, amount, debit, credit]);
+  if (desc < 0) { let bl = 0; for (let j = 0; j < n; j++) { if ([date, amount, debit, credit, type].includes(j)) continue; const L = body.reduce((s, x) => s + String(x[j] || '').replace(/[\d.,$-]/g, '').length, 0); if (L > bl) { bl = L; desc = j; } } }
+  const dmy = date >= 0 && body.some(x => { const k = String(x[date]).match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.]/); return k && +k[1] > 12; });
+  const split = amount < 0 && debit >= 0 && credit >= 0;
+  let negSpend = true;
+  if (!split && amount >= 0 && type < 0) { const vals = body.map(x => csvAmt(x[amount])).filter(v => !isNaN(v)); negSpend = vals.filter(v => v < 0).length >= vals.length * .3; }
+  return { head, body, map: { date, desc, amount: split ? -1 : amount, debit: split ? debit : -1, credit: split ? credit : -1, type: split ? -1 : type }, dmy, negSpend, ok: date >= 0 && (amount >= 0 || split) };
+}
+function csvRows(det, o) {
+  const mp = o.map, out = [];
+  for (const x of det.body) {
+    const date = csvDate(x[mp.date], o.dmy); if (!date) continue;
+    let v;
+    if (mp.amount >= 0) {
+      v = csvAmt(x[mp.amount]); if (isNaN(v)) continue;
+      const t = mp.type >= 0 ? String(x[mp.type]).toLowerCase() : '';
+      if (/^(debit|dr|withdrawal)/.test(t)) v = -Math.abs(v); else if (/^(credit|cr|deposit)/.test(t)) v = Math.abs(v); else if (!o.negSpend) v = -v;
+    } else { const d = csvAmt(x[mp.debit]), c = csvAmt(x[mp.credit]); v = (isNaN(c) ? 0 : Math.abs(c)) - (isNaN(d) ? 0 : Math.abs(d)); }
+    v = round2(v); if (!v) continue;
+    const raw = mp.desc >= 0 ? x[mp.desc] : '', desc = cleanDesc(raw);
+    out.push({ date, desc, v, xfer: XFER_RE.test(raw), key: date + '|' + v.toFixed(2) + '|' + String(raw).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 24) });
+  }
+  return out.sort((p, q) => p.date.localeCompare(q.date));
+}
+function balanceSince(accId) {
+  let b = S().created || '2000-01-01'; const a = acct(accId); if (a && isDate(a.since) && a.since > b) b = a.since;
+  for (const t of S().transactions) if (t.kind === 'adjust' && t.accountId === accId && !t.importId && t.date > b) b = t.date;
+  return b;
+}
+function csvPlan(rows, accId, withXfer) {
+  const keys = new Map(), seen = new Map(), bump = (m, k) => m.set(k, (m.get(k) || 0) + 1), take = (m, k) => { const c = m.get(k) || 0; if (c) m.set(k, c - 1); return c > 0; };
+  for (const t of S().transactions) {
+    if (t.planned) continue;
+    if (t.importKey) { bump(keys, t.importKey); continue; }
+    const sg = t.kind === 'expense' && t.accountId === accId ? -1 : t.kind === 'income' && t.accountId === accId ? 1 : t.kind === 'transfer' ? (t.accountId === accId ? -1 : t.toAccountId === accId ? 1 : 0) : 0;
+    if (sg) bump(seen, t.date + '|' + (sg * round2(t.kind === 'transfer' && t.toAccountId === accId && t.toAmount != null ? t.toAmount : t.amount)).toFixed(2));
+  }
+  const add = [], since = balanceSince(accId); let dup = 0, xfer = 0;
+  for (const x of rows) {
+    if (take(keys, x.key) || take(seen, x.date + '|' + x.v.toFixed(2))) { dup++; continue; }
+    if (x.xfer && !withXfer) { xfer++; continue; }
+    add.push(x);
+  }
+  const kind = x => x.v < 0 ? 'expense' : 'income';
+  const out = add.filter(x => x.v < 0), inn = add.filter(x => x.v > 0), before = round2(sum(add.filter(x => x.date <= since), x => x.v)), after = round2(sum(add.filter(x => x.date > since), x => x.v));
+  return { add, kind, dup, xfer, since, before, after, outN: out.length, outSum: round2(-sum(out, x => x.v)), inN: inn.length, inSum: round2(sum(inn, x => x.v)), from: add.length ? add[0].date : null, to: add.length ? add[add.length - 1].date : null };
+}
+function csvApply(plan, accId) {
+  const id = uid(), now = Date.now();
+  plan.add.forEach((x, i) => { const k = plan.kind(x); S().transactions.push({ id: uid(), date: x.date, amount: Math.abs(x.v), kind: k, categoryId: guessCat(x.desc, k), accountId: accId, toAccountId: null, note: x.desc, tags: ['import'], planned: false, created: now + i, importKey: x.key, importId: id }); });
+  // statement rows from before the balance was set are already inside it: one offset keeps today's balance true
+  if (plan.before) S().transactions.push({ id: uid(), date: addDays(plan.from, -1), amount: round2(-plan.before), kind: 'adjust', categoryId: null, accountId: accId, toAccountId: null, note: 'Statement history (keeps your balance)', tags: ['import'], planned: false, created: now - 1, importId: id });
+  V.lastImport = { id, n: plan.add.length, at: now, acc: accId };
+  return id;
+}
+function csvUndo(id) { const n0 = S().transactions.length; S().transactions = S().transactions.filter(t => t.importId !== id); if (V.lastImport && V.lastImport.id === id) V.lastImport = null; return n0 - S().transactions.length; }
+
 async function persist() { try { if (navigator.storage && navigator.storage.persist && !(await navigator.storage.persisted())) await navigator.storage.persist(); } catch (e) { } }
 
 /* ===== SPEND (same data model as Spendable) ===== */
@@ -1049,7 +1213,7 @@ function hapTap() {
 }
 const vib = n => { try { if (V && V.haptics === false) return; const now = Date.now(); if (now - hapAt < 45) return; hapAt = now; if (navigator.vibrate) navigator.vibrate(n); else if (/iP(hone|ad|od)/.test(navigator.userAgent || '')) hapTap(); } catch (e) { } };
 const payLabel = d => { const x = diffDays(today(), d); return x <= 6 ? fmtDate(d, { weekday: 'short' }) : fmtDate(d); };
-const hdr = (eye, title, right = '') => `<div class="hdr"><div><div class="eyebrow">${eye}</div><h1>${title}</h1></div>${right}</div>`;
+const hdr = (eye, title, right = '', tip = '') => `<div class="hdr"><div><div class="eyebrow">${eye}</div><h1>${title}</h1>${tip ? `<div class="tipl">${tip}</div>` : ''}</div>${right}</div>`;
 const avatar = () => `<button class="avatar" data-act="menu" aria-label="Menu">${esc((V.name || 'V').trim()[0].toUpperCase())}</button>`;
 const topBar = t => `<div class="bar-top"><button class="back" data-act="back" aria-label="Back">${ICON.back}</button><b>${t}</b><span style="width:36px"></span></div>`;
 const ico = (e, k) => `<div class="ico" style="--k:${k}">${e}</div>`;
@@ -1188,11 +1352,12 @@ function homeView() {
   const pc = spendReady() && paycheckToday();
   if (pc) h += `<div class="card acc" style="--acc:var(--go)" data-act="split" data-id="${pc.id}"><div class="hero"><div><div class="lab" style="margin:0">Payday</div><div class="mid" style="margin-top:6px">${m(pc.amount)} landed</div><div class="sub">Split it between spending, investing and your fund.</div></div><span class="btn gold sm">Split</span></div></div>`;
   const s2 = spendReady() ? safeToSpend() : null, st = streak(), fm = fMonths(fBal());
-  h += `<div class="tiles"><div class="tile" data-act="tab" data-t="spend">${ico(ICON.spend, 'var(--cy)').replace('class="ico"', 'class="ico" style="margin:0 auto;--k:var(--cy);color:var(--cy)"')}<div class="v">${s2 ? m(Math.max(0, s2.safe), { whole: true }) : '—'}</div><div class="s">to payday</div></div>
-  <div class="tile" data-act="tab" data-t="invest">${ico(ICON.invest, 'var(--em)').replace('class="ico"', 'class="ico" style="margin:0 auto;--k:var(--em);color:var(--em)"')}<div class="v">${st} day${st === 1 ? '' : 's'}</div><div class="s">streak</div></div>
+  h += `<div class="tiles"><div class="tile" data-act="tab" data-t="spend">${ico(ICON.spend, 'var(--cy)').replace('class="ico"', 'class="ico" style="margin:0 auto;--k:var(--cy);color:var(--cy)"')}<div class="v">${s2 ? m(Math.max(0, s2.safe), { whole: true }) : '—'}</div><div class="s">until payday</div></div>
+  <div class="tile" data-act="tab" data-t="invest">${ico(ICON.invest, 'var(--em)').replace('class="ico"', 'class="ico" style="margin:0 auto;--k:var(--em);color:var(--em)"')}<div class="v">${st} day${st === 1 ? '' : 's'}</div><div class="s">investing streak</div></div>
   <div class="tile" data-act="tab" data-t="fund">${ico(ICON.fund, 'var(--go)').replace('class="ico"', 'class="ico" style="margin:0 auto;--k:var(--go);color:var(--go)"')}<div class="v">${fm == null ? m(fBal(), { whole: true }) : monthsText(fm)}</div><div class="s">${fm == null ? 'in your fund' : 'of freedom'}</div></div></div>`;
   const nw = netWorth(), ser = nwSeries(30, 20), ch = nw - ser[0].v;
   h += `<div class="card" data-act="view" data-v="networth"><div class="lab">Net worth <span>30 days ›</span></div><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px"><div><div class="mid">${m(nw, { whole: true })}</div><div class="sub ${ch >= 0 ? 'pos' : 'neg'}" style="margin-top:4px">${ch >= 0 ? '▲' : '▼'} ${m(Math.abs(ch), { whole: true })} this month</div></div><div style="width:46%">${lineChart(ser, 160, 50, '#F1D58C')}</div></div></div>`;
+  if (backupDue()) h += `<div class="card bk"><div class="hero"><div><div class="lab" style="margin:0">Backup</div><div class="mid" style="margin-top:6px">${V.lastBackup ? 'Last copy ' + Math.floor((Date.now() - V.lastBackup) / 864e5) + ' days ago' : 'No copy saved yet'}</div><div class="sub">Save one to iCloud Drive. Two taps.</div></div><div class="bkb"><button class="btn sm" data-act="backup">Back up</button><button class="lnk" data-act="nudgeLater">Later</button></div></div></div>`;
   const un = upNext();
   h += `<div class="card"><div class="lab">Up next</div>${un.length ? un.map(rowItem).join('') : '<div class="empty">Nothing due in the next two weeks.</div>'}</div>`;
   return h;
@@ -1202,7 +1367,7 @@ let DIAL = 0, dialSpr = null;
 function dialMax(s) { return Math.max(50, Math.round(Math.max(0, s.dayStart) * 2 / 10) * 10); }
 function dialCard(s, chip) {
   const ticks = Array.from({ length: 40 }, (_, i) => { const a = i / 40 * Math.PI * 2 - Math.PI / 2, o = i % 10 ? 77 : 72; return `<line x1="${(118 + Math.cos(a) * 80).toFixed(1)}" y1="${(118 + Math.sin(a) * 80).toFixed(1)}" x2="${(118 + Math.cos(a) * o).toFixed(1)}" y2="${(118 + Math.sin(a) * o).toFixed(1)}" stroke="rgba(255,255,255,${i % 10 ? .2 : .45})" stroke-width="1.5"/>`; }).join('');
-  return `<div class="card rim dialcard"><div class="lab" style="margin-bottom:4px"><span>Safe to spend today</span><button data-act="tab" data-t="spend">${m(Math.max(0, s.safe), { whole: true })} left until payday ${payLabel(s.pay.date)} ›</button></div>
+  return `<div class="card rim dialcard">
   <div class="dial" id="dial" data-noswipe><svg viewBox="0 0 236 236" aria-hidden="true"><defs><linearGradient id="dlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C9CBD1"/><stop offset="1" stop-color="#7E8088"/></linearGradient><linearGradient id="dlk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F4F6"/><stop offset="1" stop-color="#5E6068"/></linearGradient></defs><circle cx="118" cy="118" r="112" fill="none" stroke="url(#dlk)" stroke-width="3" stroke-dasharray="1.2 3.2" opacity=".7"/><circle cx="118" cy="118" r="100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="16"/><circle id="darc" cx="118" cy="118" r="100" fill="none" stroke="url(#dlg)" stroke-width="16" stroke-linecap="round" transform="rotate(-90 118 118)" stroke-dasharray="628.32" stroke-dashoffset="628.32"/>${ticks}</svg><i class="knob" id="knob"></i>
   <div class="ctr"><div class="k" id="dk"></div><div class="v" id="dv"></div><div class="s" id="ds"></div></div></div>
   <div style="text-align:center">${chip}</div>
@@ -1216,9 +1381,9 @@ function dialBind() {
     const arc = $('#darc'), k = $('#knob'); if (!arc || !k) return;
     arc.setAttribute('stroke-dashoffset', (628.32 * (1 - f)).toFixed(2)); k.style.left = (50 + Math.cos(a) * R).toFixed(2) + '%'; k.style.top = (50 + Math.sin(a) * R).toFixed(2) + '%';
     const after = (s.safe - DIAL) / days;
-    $('#dk').textContent = DIAL ? 'If you spend' : 'Turn to try a spend';
+    $('#dk').textContent = DIAL ? 'If you spend' : 'Safe to spend today';
     $('#dv').textContent = DIAL ? money(DIAL, { whole: true }) : money(Math.max(0, s.todayLeft), { whole: true });
-    $('#ds').innerHTML = DIAL ? `then <b class="${after < Math.max(0, s.perDay) * .6 ? 'neg' : ''}">${money(after, { whole: true })}</b> a day to ${payLabel(s.pay.date)}` : 'left for today';
+    $('#ds').innerHTML = DIAL ? `then <b class="${after < Math.max(0, s.perDay) * .6 ? 'neg' : ''}">${money(after, { whole: true })}</b> a day to ${payLabel(s.pay.date)}` : 'Turn the ring to test a purchase';
     const act = $('#dact'); act.classList.toggle('off', !DIAL); $('[data-act="dialLog"]', act).textContent = 'Log ' + money(DIAL, { whole: true });
   };
   dialSpr = springVal(DIAL, paint); paint(DIAL);
@@ -1256,21 +1421,23 @@ function emptyHome() {
 
 /* ---------- spend ---------- */
 function spendView() {
-  if (!spendReady()) return hdr('SPEND', 'Safe to spend') + `<div class="card rim"><div class="mid">Start with your checking balance</div><div class="sub">Then add your payday and bills. Vault does the rest.</div><div style="height:14px"></div><button class="btn" data-act="addAcct" data-id="">Add checking balance</button></div>` + recCard() + acctCard();
+  if (!spendReady()) return hdr('SPEND', 'Safe to spend', '', 'What you can spend each day until payday, after bills.') + `<div class="card rim"><div class="mid">Start with your checking balance</div><div class="sub">Then add your payday and bills. Vault does the rest.</div><div style="height:14px"></div><button class="btn" data-act="addAcct" data-id="">Add checking balance</button></div>` + recCard() + acctCard();
   const s = safeToSpend(), [ps, pe] = periodRange(0);
-  let h = hdr(`SPEND · PAYDAY ${payLabel(s.pay.date).toUpperCase()}`, 'Safe to spend');
+  let h = hdr(`SPEND · PAYDAY ${payLabel(s.pay.date).toUpperCase()}`, 'Safe to spend', '', 'What you can spend each day until payday, after bills.');
   h += `<div class="card acc"><div class="hero"><div><div class="lab" style="margin-bottom:10px">Today</div><div class="big">${m(Math.max(0, s.todayLeft), { whole: true })}</div><div class="sub">${m(s.perDay, { whole: true })} a day for ${s.days} day${s.days === 1 ? '' : 's'}</div></div>${ring(s.pToday, 96, 10, COL.spend, `<div style="font-size:18px;font-weight:800">${Math.round(s.pToday * 100)}%</div>`)}</div>
   <div class="row" style="margin-top:8px"><div class="grow d">Cash on hand</div><div class="a">${m(s.cash)}</div></div>${s.incoming ? `<div class="row" data-act="view" data-v="income"><div class="grow d">Coming in before payday</div><div class="a pos">+${m(s.incoming)}</div></div>` : ''}${s.bills ? `<div class="row"><div class="grow d">Bills before payday</div><div class="a">−${m(s.bills)}</div></div>` : ''}${s.savings ? `<div class="row"><div class="grow d">Set aside</div><div class="a">−${m(s.savings)}</div></div>` : ''}<div class="row"><div class="grow t">Safe until payday</div><div class="a ${s.safe < 0 ? 'neg' : ''}">${m(s.safe)}</div></div></div>`;
+  const tx = S().transactions.filter(t => !t.planned).slice().sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0));
+  const shown = NAV.allTx ? tx.slice(0, 200) : tx.slice(0, 6);
+  const li = V.lastImport && Date.now() - V.lastImport.at < 864e5 ? V.lastImport : null;
+  h += `<div class="card list"><div class="lab">Recent <span class="lbtns">${li ? `<button data-act="csvUndo">Undo import</button>` : `<button data-act="csv">Import</button>`}${tx.length > 6 ? `<button data-act="allTx">${NAV.allTx ? 'Less' : 'See all'}</button>` : ''}</span></div>${shown.length ? shown.map(txRow).join('') : '<div class="empty">Nothing yet. Tap + to add a purchase, or import a bank statement.</div>'}</div>`;
+  h += recCard() + acctCard() + incomeCard();
+  h += `<button class="btn ghost" data-act="split" data-id="">Split a paycheck</button>`;
+  h += `<div class="secl">Insights</div>`;
   { const ds = dailySpend(14), tot = sum(ds, x => x.v);
     h += `<div class="card"><div class="lab">Spending · 14 days <span>${m(tot / 14, { whole: true })} a day</span></div><div class="mid" style="margin-bottom:12px">${m(tot, { whole: true })}</div>${chartBars(ds, '#38C8FF', { ref: s.perDay > 0 && s.perDay <= Math.max(...ds.map(x => x.v)) * 2.5 ? s.perDay : null, refLabel: 'Safe a day', startLabel: fmtDate(ds[0].d) })}</div>`;
     const cb = catBreakdown(ps, pe); if (cb.length) h += `<div class="card"><div class="lab">Where it went <span>${fmtDate(ps)}–${fmtDate(pe)}</span></div>${catBars(cb, '#38C8FF')}</div>`; }
   const bud = S().categories.filter(c => c.kind === 'expense' && +c.budget > 0);
   h += `<div class="card"><div class="lab">Budgets · ${fmtDate(ps)}–${fmtDate(pe)} <button data-act="budgets">Edit</button></div>${bud.length ? bud.map(c => { const sp = catSpent(c.id, ps, pe), p = sp / c.budget; return `<div style="padding:7px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${c.emoji} ${esc(c.name)}</span><span class="${p > 1 ? 'neg' : 'mut'}">${m(sp, { whole: true })} / ${m(c.budget, { whole: true })}</span></div><div class="prog" style="--k:${p > 1 ? 'var(--neg)' : p > .85 ? 'var(--go)' : 'var(--cy)'};--k2:${p > 1 ? 'var(--neg)' : p > .85 ? 'var(--go2)' : 'var(--cy2)'}"><i style="width:${Math.min(100, p * 100)}%"></i></div></div>`; }).join('') : '<div class="empty">No budgets yet. <button class="link" data-act="budgets">Set some</button></div>'}</div>`;
-  const tx = S().transactions.filter(t => !t.planned).slice().sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0));
-  const shown = NAV.allTx ? tx.slice(0, 200) : tx.slice(0, 8);
-  h += `<div class="card list"><div class="lab">Recent ${tx.length > 8 ? `<button data-act="allTx">${NAV.allTx ? 'Less' : 'See all'}</button>` : ''}</div>${shown.length ? shown.map(txRow).join('') : '<div class="empty">Nothing yet. Tap + to add a purchase.</div>'}</div>`;
-  h += incomeCard() + recCard() + acctCard();
-  h += `<button class="btn ghost" data-act="split" data-id="">Split a paycheck</button>`;
   return h;
 }
 function txRow(t) {
@@ -1293,16 +1460,16 @@ function recCard() {
 /* ---------- invest ---------- */
 function investView() {
   const st = streak(), mo = invMonth(), t = today();
-  let h = hdr('INVEST', 'Your habit');
+  let h = hdr('INVEST', 'Investing', '', 'Tap the circle each time you invest. Days in a row make your streak.');
   if (!I().accounts.length) return h + `<div class="card rim"><div class="mid">Build wealth one check-in at a time</div><div class="sub">Add where you invest and how often. Check in each time you do it.</div><div style="height:14px"></div><button class="btn" data-act="invAcct" data-id="">Add an account</button></div><div class="card"><div class="lab">Moving from Investa?</div><div class="sub" style="margin:0">Investa can't export yet, so add your accounts here by hand. Your streak starts fresh.</div></div>`;
-  h += `<div class="card acc"><div class="hero">${ring(mo.p, 116, 11, COL.invest, `<div style="font-size:30px;font-weight:800;line-height:1">${st}</div><div class="eyebrow" style="font-size:9.5px;margin-top:3px">day streak</div>`)}<div style="text-align:right"><div class="lab" style="justify-content:flex-end;margin-bottom:6px">This month</div><div class="mid">${m(mo.amt, { whole: true })}</div><div class="sub">${mo.did} of ${mo.due} check-ins</div>${mo.planned ? `<div class="sub" style="margin-top:2px">Plan ${m(mo.planned, { whole: true })}</div>` : ''}</div></div>`;
+  h += `<div class="card acc"><div class="hero">${ring(mo.p, 116, 11, COL.invest, `<div style="font-size:30px;font-weight:800;line-height:1">${st}</div><div class="eyebrow" style="font-size:9.5px;margin-top:3px">day streak</div>`)}<div style="text-align:right"><div class="lab" style="justify-content:flex-end;margin-bottom:6px">This month</div><div class="mid">${m(mo.amt, { whole: true })}</div><div class="sub">${mo.did} of ${mo.due} check-ins</div></div></div>`;
   const wk = []; for (let i = 6; i >= 0; i--) { const d = addDays(t, -i); wk.push({ d, on: I().entries.some(e => e.date === d) }); }
   h += `<div class="week">${wk.map(w => `<div>${fmtDate(w.d, { weekday: 'narrow' })}<span class="${w.on ? 'on' : w.d === t ? 'today' : ''}"></span></div>`).join('')}</div></div>`;
   { const im = invMonths(6); h += `<div class="card"><div class="lab">Invested · 6 months <span>${m(sum(im, x => x.v), { whole: true })}</span></div>${chartBars(im.map(x => ({ ...x, l: fmtDate(x.d, { month: 'long', year: 'numeric' }), t: fmtDate(x.d, { month: 'short' }) })), '#3FF2B0', { h: 110, ticks: true })}</div>`; }
   const accs = invActive();
-  h += `<div class="card list"><div class="lab">Today <button data-act="invAcct" data-id="">Add</button></div>${accs.map(ac => { const due = isDueOn(ac, t), done = doneOn(ac.id, t); return `<div class="row" data-act="invAcct" data-id="${ac.id}"><div class="ico" style="--k:${ac.color}"><i class="dot" style="background:${ac.color};width:12px;height:12px"></i></div><div class="grow"><div class="t">${esc(ac.name)}</div><div class="d">${m(ac.amount)} ${invFreq(ac)}${due ? '' : ' · next ' + relDay(nextDueAfter(ac))}</div></div>${due ? `<button class="check ${done ? 'on' : ''}" style="--k:${ac.color}" data-act="checkin" data-id="${ac.id}" aria-label="Check in">${done ? ICON.check : ''}</button>` : `<button class="checkin" style="--k:${ac.color}" data-act="checkin" data-id="${ac.id}">${done ? 'Done' : 'Extra'}</button>`}</div>`; }).join('')}<button class="addrow" data-act="invAcct" data-id=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add account</button></div>`;
+  h += `<div class="card list"><div class="lab">Check in today <button data-act="invAcct" data-id="">New account</button></div>${accs.map(ac => { const due = isDueOn(ac, t), done = doneOn(ac.id, t); return `<div class="row" data-act="invAcct" data-id="${ac.id}"><div class="ico" style="--k:${ac.color}"><i class="dot" style="background:${ac.color};width:12px;height:12px"></i></div><div class="grow"><div class="t">${esc(ac.name)}</div><div class="d">${m(ac.amount)} ${invFreq(ac)}${due ? '' : ' · next ' + relDay(nextDueAfter(ac))}</div></div>${due ? `<button class="check ${done ? 'on' : ''}" style="--k:${ac.color}" data-act="checkin" data-id="${ac.id}" aria-label="Check in">${done ? ICON.check : ''}</button>` : `<button class="checkin" style="--k:${ac.color}" data-act="checkin" data-id="${ac.id}">${done ? 'Done' : 'Extra'}</button>`}</div>`; }).join('')}<button class="addrow" data-act="invAcct" data-id=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add account</button></div>`;
   { const put = invTotal(), worth = invWorth(), gain = round2(worth - put), any = accs.some(invHasValue);
-  h += `<div class="card list"><div class="lab">Account values</div><div class="mid" style="margin-bottom:2px">${m(worth, { whole: true })}</div><div class="sub" style="margin:0 0 8px">${m(put, { whole: true })} put in${any && Math.abs(gain) >= 1 ? ` · <span class="${gain >= 0 ? 'pos' : 'neg'}">${gain >= 0 ? '+' : '−'}${m(Math.abs(gain), { whole: true })}</span>` : ''}</div>${accs.map(ac => { const v = invAcctValue(ac.id), lv = invLastVal(ac); return `<div class="row" data-act="invVal" data-id="${ac.id}"><i class="dot" style="background:${ac.color}"></i><div class="grow"><div class="t" style="font-weight:500">${esc(ac.name)}</div><div class="d">${lv ? 'Updated ' + relLow(lv.date) : 'Put in · tap to set value'}</div></div>${spark(invValSeries(ac.id), ac.color)}<div class="a">${m(v, { whole: true })}</div></div>`; }).join('')}<div class="note">${any ? 'Check-ins add on top of the value you set.' : 'Showing what you\'ve put in. Tap an account to set its real value.'}</div></div>`; }
+  h += `<div class="card list"><div class="lab">What it's worth</div><div class="mid" style="margin-bottom:2px">${m(worth, { whole: true })}</div><div class="sub" style="margin:0 0 8px">${m(put, { whole: true })} put in${any && Math.abs(gain) >= 1 ? ` · <span class="${gain >= 0 ? 'pos' : 'neg'}">${gain >= 0 ? '+' : '−'}${m(Math.abs(gain), { whole: true })}</span>` : ''}</div>${accs.map(ac => { const v = invAcctValue(ac.id), lv = invLastVal(ac); return `<div class="row" data-act="invVal" data-id="${ac.id}"><i class="dot" style="background:${ac.color}"></i><div class="grow"><div class="t" style="font-weight:500">${esc(ac.name)}</div><div class="d">${lv ? 'Updated ' + relLow(lv.date) : 'Tap to enter what it\'s worth'}</div></div>${spark(invValSeries(ac.id), ac.color)}<div class="a">${m(v, { whole: true })}</div></div>`; }).join('')}<div class="note">${any ? 'Check-ins add on top of the value you set.' : 'Showing what you\'ve put in. Tap an account to set its real value.'}</div></div>`; }
   return h;
 }
 function nextDueAfter(ac) { let d = addDays(today(), 1); for (let i = 0; i < 400; i++, d = addDays(d, 1)) if (isDueOn(ac, d)) return d; return d; }
@@ -1310,7 +1477,7 @@ function nextDueAfter(ac) { let d = addDays(today(), 1); for (let i = 0; i < 400
 /* ---------- fund ---------- */
 function fundView() {
   const f = F(), b = fBal(), g = fGoal(), mo = fMonths(b);
-  let h = hdr('FU FUND', 'Freedom');
+  let h = hdr('FU FUND', 'Freedom', '', 'Money that buys you time. Shown as months you could live on it.');
   if (!f.monthly && !f.entries.length) return h + `<div class="card rim"><div class="mid">How long could you walk away?</div><div class="sub">Tell Vault what a month of life costs you. Every dollar you add turns into days of freedom.</div><div style="height:14px"></div><button class="btn" data-act="plan">Set my monthly cost</button></div>`;
   const gm = f.goalMode === 'months' ? +f.goalMonths : fMonths(g);
   h += `<div class="card rim" style="text-align:center"><div style="display:flex;justify-content:center;margin:4px 0 10px">${ring(g ? b / g : 0, 168, 13, COL.fund, mo != null ? `<div style="font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1">${monthsText(mo).replace(' mo', '')}</div><div class="eyebrow" style="font-size:10px;margin-top:4px">${mo < 1 ? 'of freedom' : 'months free'}</div>` : `<div class="mid">${m(b, { whole: true })}</div>`)}</div>
@@ -1320,11 +1487,11 @@ function fundView() {
   const ms = fMilestones();
   if (ms.length) h += `<div class="card"><div class="lab">Milestones</div><div class="ms" style="grid-template-columns:repeat(${ms.length},1fr)">${ms.map(x => `<div class="${b >= x.amount ? 'on' : ''}">${x.label}<small>${b >= x.amount ? 'Reached' : m(x.amount, { whole: true, compact: x.amount >= 10000 })}</small></div>`).join('')}</div></div>`;
   const et = fEta();
-  h += `<div class="card list"><div class="lab">Plan <button data-act="plan">Edit</button></div>
+  h += `<div class="card list"><div class="lab">Your plan <button data-act="plan">Edit</button></div>
   <div class="row" data-act="plan"><div class="grow d">A month of life costs</div><div class="a">${f.monthly ? m(f.monthly) : 'Not set'}</div></div>
   <div class="row" data-act="plan"><div class="grow d">Goal</div><div class="a">${g ? (f.goalMode === 'months' ? `${f.goalMonths} months · ` : '') + m(g, { whole: true }) : 'Not set'}</div></div>
-  <div class="row" data-act="plan"><div class="grow d">Monthly contribution</div><div class="a">${f.contrib.amount > 0 ? m(f.contrib.amount) + (f.contrib.auto ? ' · auto' : '') : 'None'}</div></div>
-  ${et ? `<div class="row"><div class="grow d">Goal reached</div><div class="a">${et.none ? 'Add money to see' : et.far ? 'Over 100 years' : fmtDate(et.date, { month: 'short', year: 'numeric' })}</div></div>` : g && b >= g ? '<div class="row"><div class="grow d">Goal</div><div class="a pos">Reached 🎉</div></div>' : ''}</div>`;
+  <div class="row" data-act="plan"><div class="grow d">You add each month</div><div class="a">${f.contrib.amount > 0 ? m(f.contrib.amount) + (f.contrib.auto ? ' · auto' : '') : 'None'}</div></div>
+  ${et ? `<div class="row"><div class="grow d">You hit your goal</div><div class="a">${et.none ? 'Add money to see' : et.far ? 'Over 100 years' : fmtDate(et.date, { month: 'short', year: 'numeric' })}</div></div>` : g && b >= g ? '<div class="row"><div class="grow d">Goal</div><div class="a pos">Reached 🎉</div></div>' : ''}</div>`;
   const ent = f.entries.slice().sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0)).slice(0, 8);
   h += `<div class="card list"><div class="lab">History</div>${ent.length ? ent.map(e => `<div class="row" data-act="editFund" data-id="${e.id}">${ico(e.amount >= 0 ? '🛡️' : '↩︎', 'var(--go)')}<div class="grow"><div class="t">${esc(e.note || (e.amount >= 0 ? 'Added' : 'Took out'))}</div><div class="d">${relDay(e.date)}</div></div><div class="a ${e.amount >= 0 ? 'pos' : 'neg'}">${e.amount >= 0 ? '+' : '−'}${m(Math.abs(e.amount))}</div></div>`).join('') : '<div class="empty">Add your first dollars.</div>'}</div>`;
   return h;
@@ -1367,7 +1534,10 @@ function settingsView() {
   <div class="card list"><div class="lab">Your data</div>
   ${r('Move in from my apps', 'Spendable, FU Fund, Investa', '<span class="chev">›</span>', 'data-act="view" data-v="movein"')}
   ${r('Back up Vault', V.lastBackup ? 'Last backup ' + relDay(ymd(new Date(V.lastBackup))) : 'Never backed up', '<span class="chev">›</span>', 'data-act="backup"')}
-  ${r('Restore from a backup', 'Replaces what\'s in Vault', '<span class="chev">›</span>', 'data-act="pick" data-k="vault"')}
+  ${r('Weekly backup reminder', 'Save a copy to iCloud Drive', tg(V.backupNudge !== false, 'nudgeToggle'))}
+  ${r('Restore points', 'Vault saves one each day, last 14', '<span class="chev">›</span>', 'data-act="snaps"')}
+  ${r('Restore from a backup file', 'Replaces what\'s in Vault', '<span class="chev">›</span>', 'data-act="pick" data-k="vault"')}
+  ${r('Import bank statement', 'CSV file, no bank login', '<span class="chev">›</span>', 'data-act="csv"')}
   ${r('Look around with sample data', 'Your own data stays as it is', '<span class="chev">›</span>', 'data-act="demoOn"')}
   ${r('<span class="danger">Erase everything</span>', '', '', 'data-act="erase"')}</div>
   <div class="card list"><div class="lab">About</div>
@@ -1588,8 +1758,8 @@ function acctSave(id) {
   if (!id) {
     const blank = S().accounts.find(x => x.name === 'Checking' && !+x.opening && !S().transactions.some(t => t.accountId === x.id || t.toAccountId === x.id));
     const type = val('aType') || 'checking';
-    if (blank && type === 'checking' && !spendReady()) { blank.name = name; blank.opening = isFinite(bal) ? round2(bal) : 0; }
-    else S().accounts.push({ id: uid(), name, type, currency: S().currency, opening: isFinite(bal) ? round2(bal) : 0, emoji: { checking: '🏦', savings: '💰', investment: '📈', credit: '💳', cash: '💵' }[type] });
+    if (blank && type === 'checking' && !spendReady()) { blank.name = name; blank.opening = isFinite(bal) ? round2(bal) : 0; blank.since = today(); }
+    else S().accounts.push({ id: uid(), name, type, currency: S().currency, opening: isFinite(bal) ? round2(bal) : 0, since: today(), emoji: { checking: '🏦', savings: '💰', investment: '📈', credit: '💳', cash: '💵' }[type] });
   } else {
     const a = acct(id); if (!a) return closeSheet(); a.name = name; if ($('#aType')) a.type = val('aType');
     const cur = balances()[id]; if (isFinite(bal) && Math.abs(bal - cur) >= 0.005) S().transactions.push({ id: uid(), date: today(), amount: round2(bal - cur), kind: 'adjust', categoryId: null, accountId: id, toAccountId: null, note: 'Balance update', tags: [], planned: false, created: Date.now() });
@@ -1722,6 +1892,8 @@ let PICK = null;
 function pickFile(kind) { PICK = kind; const f = $('#file'); f.value = ''; f.click(); }
 function onFile(file) {
   if (!file) return; const r = new FileReader();
+  const isCsv = PICK === 'csv' || /\.(csv|txt)$/i.test(file.name || '');
+  if (isCsv) { r.onload = () => csvOpen(String(r.result || ''), file.name || 'statement.csv'); r.onerror = () => toast('That file couldn\'t be read'); r.readAsText(file); return; }
   r.onload = () => { let d; try { d = JSON.parse(r.result); } catch (e) { toast('That isn\'t a backup file'); return; } const k = detectKind(d); if (!k) { toast('Not a backup from Spendable, FU Fund, Investa or Vault'); return; } doImport(k, d, PICK); };
   r.onerror = () => toast('That file couldn\'t be read'); r.readAsText(file);
 }
@@ -1732,6 +1904,57 @@ async function backup() {
   if (DL) { try { await DL.save({ filename: name, data: json }); return done(); } catch (e) { if (e && e.code === 'declined') return; } }
   try { const file = new File([blob], name, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Vault backup' }); return done(); } } catch (e) { if (e && e.name === 'AbortError') return; }
   const a = document.createElement('a'); const obj = URL.createObjectURL ? URL.createObjectURL(blob) : 'data:application/json;charset=utf-8,' + encodeURIComponent(json); a.href = obj; a.download = name; document.body.appendChild(a); try { a.click(); } catch (e) { } a.remove(); if (URL.revokeObjectURL && obj.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(obj), 4000); done();
+}
+
+/* ---------- restore points ---------- */
+async function snapsSheet() {
+  const all = await snapAll();
+  const rows = all.map(s => { const k = String(s.key).slice(5), d = k.slice(0, 10), tag = k.slice(11); let sm = ''; try { sm = snapSummary(JSON.parse(s.json)); } catch (e) { } return `<div class="row"><div class="grow"><div class="t">${relDay(d) === '—' ? esc(d) : relDay(d) + ' · ' + fmtDate(d)}${tag ? ' · before ' + esc(tag) : ''}</div><div class="d">${esc(sm)}</div></div><button class="btn ghost sm rp" data-act="snapGo" data-k="${esc(s.key)}">Restore</button></div>`; }).join('');
+  sheet(`<h3>Restore points</h3><div class="note" style="margin-top:0">Vault saves a copy of itself each day you open it. These live inside the app, so also keep a backup in iCloud Drive.</div><div class="list" style="margin-top:8px">${rows || '<div class="empty">The first one is saved today.</div>'}</div><div style="height:10px"></div><button class="btn ghost" data-act="backup">Back up to iCloud Drive</button>`);
+}
+async function snapGo(key) {
+  const s = (await snapAll()).find(x => x.key === key); if (!s) { toast('That restore point is gone'); return; }
+  let d; try { d = JSON.parse(s.json); } catch (e) { toast('That restore point couldn\'t be read'); return; }
+  if (!confirm('Go back to this restore point? Vault saves what you have now as a restore point first.')) return;
+  await snapTake('restore');
+  V = normalize(d); REAL = V; ensureSpace(); save(); closeSheet(); rerender(); vib([15, 40, 15]); toast('Restored');
+}
+
+/* ---------- bank statement import ---------- */
+let CSV = null;
+function csvOpen(text, name) {
+  if (DEMO) { toast('Exit sample data to import'); return; }
+  const rows = csvParse(text), det = csvDetect(rows);
+  if (!rows.length || !det.body.length || !det.ok) { toast('Couldn\'t find dates and amounts in that file'); return; }
+  const accs = S().accounts.filter(a => !a.archived && a.type !== 'investment');
+  const pc = primaryChecking() || accs[0]; if (!pc) { toast('Add an account first'); return; }
+  CSV = { det, name, map: Object.assign({}, det.map), dmy: det.dmy, negSpend: det.negSpend, acc: pc.id, xfer: false, cols: false };
+  csvSheet();
+}
+function csvCalc() { const rows = csvRows(CSV.det, CSV); return csvPlan(rows, CSV.acc, CSV.xfer); }
+function csvSheet() {
+  const p = csvCalc(), a = acct(CSV.acc), accs = S().accounts.filter(x => !x.archived && x.type !== 'investment');
+  const bal = round2((balances()[CSV.acc] || 0) + p.after);
+  const colSel = (k, lab) => `<label class="f">${lab}</label><select class="in" data-in="csvCol" data-k="${k}"><option value="-1">None</option>${CSV.det.head.map((h, j) => `<option value="${j}" ${CSV.map[k] === j ? 'selected' : ''}>${esc(h || 'Column ' + (j + 1))}</option>`).join('')}</select>`;
+  const prev = p.add.slice(-5).reverse().map(x => { const k = p.kind(x), c = cat(guessCat(x.desc, k)); return `<div class="row"><div class="ico sm">${c ? c.emoji : '•'}</div><div class="grow"><div class="t">${esc(x.desc)}</div><div class="d">${fmtDate(x.date)} · ${c ? esc(c.name) : 'Other'}</div></div><div class="a ${x.v > 0 ? 'pos' : ''}">${x.v > 0 ? '+' : ''}${money(x.v)}</div></div>`; }).join('');
+  const line = (t, v, cls) => `<div class="row"><div class="grow d">${t}</div><div class="a ${cls || ''}">${v}</div></div>`;
+  sheet(`<h3>Import bank statement</h3>
+  <div class="note" style="margin-top:0">${esc(CSV.name)}${p.from ? ` · ${fmtDate(p.from)} to ${fmtDate(p.to)}` : ''}</div>
+  <label class="f">Into</label><select class="in" data-in="csvAcc">${accs.map(x => `<option value="${x.id}" ${x.id === CSV.acc ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+  ${CSV.map.amount >= 0 && CSV.map.type < 0 ? `<label class="f">In this file, purchases show as</label><div class="seg"><button class="${CSV.negSpend ? 'on' : ''}" data-act="csvSet" data-k="negSpend" data-v="1">−42.10</button><button class="${!CSV.negSpend ? 'on' : ''}" data-act="csvSet" data-k="negSpend" data-v="0">42.10</button></div>` : ''}
+  <label class="f">Transfers and card payments</label><div class="seg"><button class="${!CSV.xfer ? 'on' : ''}" data-act="csvSet" data-k="xfer" data-v="0">Skip</button><button class="${CSV.xfer ? 'on' : ''}" data-act="csvSet" data-k="xfer" data-v="1">Add</button></div>
+  <div class="list">${line('Purchases', p.outN ? `${p.outN} · ${money(p.outSum)}` : '0')}${line('Money in', p.inN ? `${p.inN} · +${money(p.inSum)}` : '0', p.inN ? 'pos' : '')}${p.xfer ? line('Transfers skipped', p.xfer) : ''}${p.dup ? line('Already in Vault', p.dup) : ''}${line(esc(a ? a.name : 'Balance'), p.after ? `${money(balances()[CSV.acc] || 0)} → ${money(bal)}` : `Stays ${money(bal)}`)}</div>
+  ${prev ? `<div class="lab" style="margin:14px 0 0">Latest</div><div class="list">${prev}</div>` : ''}
+  <button class="lnk" style="margin:12px 0 4px" data-act="csvCols">${CSV.cols ? 'Hide columns' : 'Wrong numbers? Pick columns'}</button>
+  ${CSV.cols ? colSel('date', 'Date') + colSel('desc', 'Description') + colSel('amount', 'Amount') + colSel('debit', 'Money out (if separate)') + colSel('credit', 'Money in (if separate)') + `<label class="f">Dates read as</label><div class="seg"><button class="${!CSV.dmy ? 'on' : ''}" data-act="csvSet" data-k="dmy" data-v="0">Month first</button><button class="${CSV.dmy ? 'on' : ''}" data-act="csvSet" data-k="dmy" data-v="1">Day first</button></div>` : ''}
+  <div style="height:8px"></div><button class="btn" data-act="csvGo" ${p.add.length ? '' : 'disabled'}>${p.add.length ? `Add ${p.add.length} to ${esc(a ? a.name : 'Vault')}` : 'Nothing new to add'}</button>
+  <div class="note" style="text-align:center">The file stays on this phone. Categories are guesses you can change.</div>`);
+}
+function csvGo() {
+  if (!CSV) return; const p = csvCalc(); if (!p.add.length) return;
+  snapTake('import'); const id = csvApply(p, CSV.acc); const n = p.add.length; CSV = null;
+  save(); closeSheet(); NAV.tab = 'spend'; NAV.view = null; render(); vib([12, 40, 12]);
+  toast(`Added ${n} from your statement`, () => { csvUndo(id); save(); rerender(); toast('Import undone'); });
 }
 
 /* ---------- Face ID (WebAuthn, a privacy curtain, not encryption) ---------- */
@@ -1797,6 +2020,14 @@ const ACT = {
   hideToggle: () => { V.hide = !V.hide; save(); closeSheet(); rerender(); },
   linkToggle: () => { V.link = !V.link; save(); rerender(); },
   backup: () => backup(), pick: d => pickFile(d.k),
+  csv: () => { if (DEMO) { toast('Exit sample data to import'); return; } pickFile('csv'); },
+  csvSet: d => { CSV[d.k] = d.v === '1'; vib(4); csvSheet(); },
+  csvCols: () => { CSV.cols = !CSV.cols; csvSheet(); },
+  csvGo: () => csvGo(),
+  csvUndo: () => { if (!V.lastImport) return; if (!confirm(`Remove the ${V.lastImport.n} items from your last import?`)) return; csvUndo(V.lastImport.id); save(); rerender(); toast('Import undone'); },
+  snaps: () => snapsSheet(), snapGo: d => snapGo(d.k),
+  nudgeToggle: () => { V.backupNudge = V.backupNudge === false; save(); rerender(); },
+  nudgeLater: () => { V.nudgeSnooze = Date.now() + 3 * 864e5; save(); rerender(); },
   found: d => { const x = localFind(d.k); if (x) doImport(d.k, x, d.k); },
   erase: () => { if (DEMO) { toast('Exit sample data first'); return; } if (!confirm('Erase everything in Vault on this device? Back up first if you might want it.')) return; backupLocal(); try { localStorage.removeItem(KEY); } catch (e) { } load(); NAV.tab = 'home'; NAV.view = null; render(); toast('Vault erased'); },
   moveinStart: () => { V.setup = true; save(); NAV.tab = 'home'; NAV.view = 'movein'; render(); },
@@ -1983,12 +2214,12 @@ function pressInit() {
 /* ---------- boot ---------- */
 let DL = null;
 function boot() {
-  document.body.insertAdjacentHTML('beforeend', '<div id="imm" aria-hidden="true"><canvas></canvas><i></i><i></i><i></i></div><div class="aura"></div><div id="app"></div><nav id="tabs"></nav><div id="scrim"></div><div id="sheet" role="dialog"></div><div id="toast" role="status"></div><div id="ctip" aria-hidden="true"></div><div id="lock"></div><input type="file" id="file" accept=".json,application/json" hidden>');
+  document.body.insertAdjacentHTML('beforeend', '<div id="imm" aria-hidden="true"><canvas></canvas><i></i><i></i><i></i></div><div class="aura"></div><div id="app"></div><nav id="tabs"></nav><div id="scrim"></div><div id="sheet" role="dialog"></div><div id="toast" role="status"></div><div id="ctip" aria-hidden="true"></div><div id="lock"></div><input type="file" id="file" accept=".json,.csv,.txt,application/json,text/csv,text/plain" hidden>');
   try { Flow.init(document.querySelector('#imm canvas')); } catch (e) { }
   load(); if (V.link === undefined) V.link = true;
   const n = processRecurring() + fProcessAuto(); if (n) save();
   render(); maybeLock();
-  recoverIDB().then(ch => { if (ch) { if (V.link === undefined) V.link = true; render(); } });
+  recoverIDB().then(ch => { if (ch) { if (V.link === undefined) V.link = true; render(); } setTimeout(snapDaily, 1500); });
   persist();
   try { if (window.claude && claude.use) claude.use('downloads').then(d => { DL = d; }).catch(() => { }); } catch (e) { }
   document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; const f = ACT[el.dataset.act]; if (!f) return; e.preventDefault(); e.stopPropagation(); if (el.matches('.btn,#tabs button,.toggle,.pills button,.cats button,.seg button,.pill,.keys button')) vib(6); f(el.dataset, el, e); });
@@ -1998,8 +2229,8 @@ function boot() {
   swipeInit();
   document.addEventListener('pointerdown', chartTip); document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) chartTip(e); }, { passive: true }); window.addEventListener('scroll', chartTipOff, { passive: true });
   document.addEventListener('input', e => { const el = e.target; if (el.dataset.in === 'split') splitInput(el.dataset.k, el.value); else if (el.dataset.in === 'splitAmt') { SPL.amt = parseAmount(el.value) || 0; ['sp', 'iv', 'fd'].forEach(x => $('#sv-' + x).textContent = money(SPL.amt * SPL[x] / 100)); const b = $('#spBills'); if (b) { const nx = nextPayday(); const bills = sum(upcoming(today(), addDays(nx.date, -1)).filter(u => u.kind === 'expense'), u => u.amount); b.innerHTML = billsLine(SPL.amt * SPL.sp / 100, bills, nx.date); } $('[data-act="splitSave"]').textContent = 'Split ' + money(SPL.amt); } });
-  document.addEventListener('change', e => { if (e.target.id === 'file') onFile(e.target.files[0]); if (e.target.dataset.in === 'invFreq') $('#iWhen').innerHTML = invWhen(e.target.value, {}); });
-  let hiddenAt = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); flushIDB(); } else { if (Date.now() - hiddenAt > 60000) maybeLock(); const n2 = processRecurring() + fProcessAuto(); if (n2) { save(); rerender(); } } });
+  document.addEventListener('change', e => { if (e.target.id === 'file') onFile(e.target.files[0]); if (CSV && e.target.dataset.in === 'csvAcc') { CSV.acc = e.target.value; csvSheet(); } if (CSV && e.target.dataset.in === 'csvCol') { CSV.map[e.target.dataset.k] = +e.target.value; csvSheet(); } if (e.target.dataset.in === 'invFreq') $('#iWhen').innerHTML = invWhen(e.target.value, {}); });
+  let hiddenAt = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); flushIDB(); snapDaily(); } else { if (Date.now() - hiddenAt > 60000) maybeLock(); const n2 = processRecurring() + fProcessAuto(); if (n2) { save(); rerender(); } } });
   window.addEventListener('pagehide', flushIDB);
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic|usercontent/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => { });
 }
