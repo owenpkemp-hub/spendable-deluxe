@@ -504,6 +504,40 @@ body[data-imm] .empty{color:rgba(255,255,255,.72)}
 .tipl{font-size:13px;color:var(--mut);margin-top:5px;max-width:300px;line-height:1.35}
 .secl{font-size:12.5px;font-weight:600;color:var(--mut);margin:22px 10px 10px}
 .dialcard{padding-top:18px}
+
+/* ---------- iPad / Mac (patch11) ---------- */
+@media (min-width: 740px) {
+  :root { --rail: 92px }
+  html body #tabs, html body[data-imm] #tabs { left: 0; right: auto; top: 0; bottom: 0; transform: none; width: var(--rail); height: auto; border-radius: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: calc(var(--sat) + 22px) 0 calc(var(--sab) + 18px); background: linear-gradient(90deg, rgba(14,14,16,.9), rgba(10,10,11,.62)); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); box-shadow: inset -1px 0 0 rgba(255,255,255,.08) }
+  html body #tabs button { width: 72px; height: 62px; margin: 0; border-radius: 18px; font-size: 11px }
+  html body #tabs button.on { background: rgba(255,255,255,.07) }
+  html body #tabs button.on::after { bottom: auto; top: 50%; left: 0; width: 2px; height: 22px; margin: -11px 0 0 -10px }
+  html body #tabs .plus { order: -1; width: 54px; height: 54px; margin: 0 0 18px; border-radius: 50% }
+  #app { max-width: 1180px; margin: 0 0 0 max(var(--rail), calc((100vw - 1180px + var(--rail)) / 2)); padding: calc(var(--sat) + 28px) clamp(24px, 4vw, 52px) calc(var(--sab) + 44px) }
+  body.notabs #app { margin: 0 auto; max-width: 560px }
+  body.inview #app > * { max-width: 720px; margin-left: auto; margin-right: auto }
+  .hdr { margin: 8px 6px 22px }
+  .wcols { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 4px 28px; align-items: start }
+  .wcol { min-width: 0 }
+  .wextra { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 22px; align-items: start }
+  .wextra .secl { grid-column: 1 / -1 }
+  .dial { width: min(300px, 100%); height: auto; aspect-ratio: 1 / 1; margin-top: 14px }
+  .dial .ctr { inset: 56px }
+  .dial .ctr .v { font-size: 58px }
+  .tipl { max-width: 460px }
+  #sheet { left: calc(50% + var(--rail) / 2); bottom: 18px; width: min(calc(100% - var(--rail) - 48px), 560px); border-radius: 30px; max-height: calc(100vh - 60px) }
+  #toast { left: calc(50% + var(--rail) / 2); bottom: calc(var(--sab) + 28px) }
+}
+@media (min-width: 1100px) {
+  :root { --rail: 236px }
+  html body #tabs, html body[data-imm] #tabs { align-items: stretch; padding-left: 18px; padding-right: 18px }
+  html body #tabs::before { content: "VAULT HUB"; font-size: 11px; font-weight: 700; letter-spacing: .22em; color: rgba(255,255,255,.72); padding: 6px 14px 18px }
+  html body #tabs button { flex-direction: row; justify-content: flex-start; gap: 14px; width: auto; height: 50px; padding: 0 16px; font-size: 15px; font-weight: 600 }
+  html body #tabs button.on::after { margin-left: -18px }
+  html body #tabs::before { order: -2 }
+  html body #tabs .plus { order: -1; width: auto; height: 48px; border-radius: 24px; margin: 0 0 18px; justify-content: center }
+  html body #tabs .plus::after { content: "Add"; position: static; width: auto; height: auto; margin: 0; background: none; box-shadow: none; font-size: 15px; font-weight: 700 }
+}
 </style></head><body>
 <script>'use strict';
 /* ===== utilities ===== */
@@ -1596,7 +1630,37 @@ function render() {
   if (welcomeMode) { try { obBind(); } catch (e) { } } else clearInterval(OB.t);
   $('#tabs').innerHTML = ['home', 'spend', 'plus', 'invest', 'fund'].map(t => t === 'plus' ? `<button class="plus" data-act="qa" aria-label="Add">${ICON.plus}</button>` : `<button class="${!NAV.view && NAV.tab === t ? 'on' : ''}${!NAV.view && NAV.tab === t && render.tab !== t ? ' pop' : ''}" data-act="tab" data-t="${t}" ${!NAV.view && NAV.tab === t ? 'aria-current="page"' : ''}>${ICON[t]}${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
   render.tab = NAV.view ? null : NAV.tab;
+  try { wideLayout(welcomeMode); } catch (e) { }
 }
+/* ---------- iPad / Mac: sidebar + two columns ---------- */
+const WIDE_Q = '(min-width: 740px)';
+function isWide() { try { return matchMedia(WIDE_Q).matches; } catch (e) { return false; } }
+function wideLayout(welcomeMode) {
+  const wide = isWide(), b = document.body;
+  b.classList.toggle('wide', wide); b.classList.toggle('inview', !!NAV.view);
+  if (!wide || welcomeMode || NAV.view) return;
+  const app = $('#app'), kids = [...app.children], hi = kids.findIndex(c => c.classList.contains('hdr'));
+  if (hi < 0) return;
+  const rest = kids.slice(hi + 1); if (rest.length < 2) return;
+  const si = rest.findIndex(c => c.classList.contains('secl'));
+  const main = si < 0 ? rest : rest.slice(0, si), extra = si < 0 ? [] : rest.slice(si);
+  const groups = [];
+  main.forEach(c => { if (groups.length && c.matches('.tiles, .two, .btn')) groups[groups.length - 1].push(c); else groups.push([c]); });
+  const cols = document.createElement('div'); cols.className = 'wcols';
+  const L = document.createElement('div'), R = document.createElement('div'); L.className = R.className = 'wcol';
+  cols.append(L, R); app.insertBefore(cols, rest[0]);
+  groups.forEach((g, i) => {
+    const hl = L.offsetHeight, hr = R.offsetHeight;
+    const col = i === 0 ? L : (hl || hr) ? (hl <= hr ? L : R) : (i % 2 ? R : L);
+    col.append(...g);
+  });
+  if (extra.length) { const x = document.createElement('div'); x.className = 'wextra'; app.insertBefore(x, extra[0]); x.append(...extra); }
+}
+(() => {
+  let lastW = 0, t = 0;
+  try { matchMedia(WIDE_Q).addEventListener('change', () => { try { rerender(); } catch (e) { } }); } catch (e) { }
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { const w = innerWidth; if (isWide() && Math.abs(w - lastW) > 40) { lastW = w; try { rerender(); } catch (e) { } } }, 250); });
+})();
 function rerender() { const y = window.scrollY; render(); try { window.scrollTo(0, y); } catch (e) { } }
 
 /* ---------- sheet + toast ---------- */
