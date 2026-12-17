@@ -456,8 +456,8 @@ body.calm #imm::before{background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba
 .wz-bar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
 .wz-bar i{display:block;height:100%;border-radius:2px;background:var(--silver,#E4E5E9);transition:width .55s cubic-bezier(.25,1.2,.4,1)}
 .wz-n{font-size:12px;font-weight:600;color:rgba(255,255,255,.66);min-width:40px;text-align:right}
-.wz-view{overflow:hidden;margin:0 -20px 16px}
-.wz-panes{display:flex;transition:transform .55s cubic-bezier(.2,.9,.2,1)}
+.wz-view{overflow:hidden;margin:0 -20px 16px;transition:height .45s cubic-bezier(.2,.9,.2,1)}
+.wz-panes{display:flex;align-items:flex-start;transition:transform .55s cubic-bezier(.2,.9,.2,1)}
 .wz-p{flex:0 0 100%;padding:0 20px;min-height:232px;opacity:.2;transition:opacity .45s}
 .wz-p.on{opacity:1}
 .wz-p h3{font-size:24px!important;letter-spacing:-.03em;margin:6px 0 6px!important;text-align:left!important;line-height:1.15}
@@ -465,6 +465,52 @@ body.calm #imm::before{background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba
 .wz-in{height:64px;font-size:26px;font-weight:650;letter-spacing:-.02em;text-align:center;border-radius:20px}
 .wz-freq{flex-wrap:wrap}
 .wz-skip{display:block;margin:14px auto 4px;color:rgba(255,255,255,.66)}
+.wz .note{margin-top:10px}
+.wb-h{display:grid;grid-template-columns:minmax(0,1fr) 90px 54px;gap:8px;padding:0 7px 7px 48px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.48)}
+.wb-h span{text-align:center}.wb-h span:first-child{grid-column:2}
+.wb-h.d2{grid-template-columns:minmax(0,1fr) 108px}.wb-h.d2 span:first-child{grid-column:2}
+.wb-list{display:grid;gap:7px}
+.wb{display:grid;grid-template-columns:32px minmax(0,1fr) 90px 54px;align-items:center;gap:8px;min-height:54px;padding:6px 7px 6px 8px;border-radius:17px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:background .3s,box-shadow .3s}
+.wb.d2{grid-template-columns:32px minmax(0,1fr) 108px}
+.wb.has{background:rgba(241,213,140,.055);box-shadow:inset 0 0 0 1px rgba(241,213,140,.3)}
+.wb-e{font-size:19px;text-align:center;line-height:1}
+.wb-n{font-size:14.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb input{width:100%;min-width:0;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.38);color:var(--ink,#fff);font:inherit;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;text-align:right;padding:0 11px;outline:none;transition:border-color .2s}
+.wb input:focus{border-color:rgba(241,213,140,.7)}
+.wb .wb-d{text-align:center;padding:0 4px}
+.wb .wb-name{text-align:left;font-weight:600;padding:0 2px;background:transparent;border-color:transparent}
+.wb .wb-name:focus{border-color:transparent;box-shadow:inset 0 -1px 0 rgba(241,213,140,.6);border-radius:0}
+.wb-add{display:block;margin:12px 0 0 2px;color:#F1D58C;font-weight:650;font-size:14.5px}
+.wb-more{font-size:13px;line-height:1.45;color:rgba(255,255,255,.62);margin-top:10px}
+.wz-sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding:12px 4px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px;color:rgba(255,255,255,.66)}
+.wz-sum b{color:#fff;font-size:18px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wm{text-align:center;padding:4px 0 0}
+.wm-v{display:inline-block;font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1.02;font-variant-numeric:tabular-nums;background:linear-gradient(95deg,#FFE3A6,#FFC23D 55%,#C9A45A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm-l{font-size:13px;color:rgba(255,255,255,.6);margin-top:6px}
+.wm-bar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;margin:20px 0 10px;transition:opacity .3s}
+.wm-bar i{display:block;min-width:0;transition:flex .5s cubic-bezier(.2,.9,.2,1)}
+.wm-bar .b{background:#F1D58C;border-radius:5px 0 0 5px}.wm-bar .d{background:#5C8DFF;border-radius:0 5px 5px 0}
+.wm-bar.none i{background:rgba(255,255,255,.08)}.wm-bar.dim{opacity:.35}
+.wm-leg{display:flex;justify-content:center;gap:18px;font-size:13px;color:rgba(255,255,255,.7)}
+.wm-leg span{display:flex;align-items:center;gap:6px}.wm-leg b{color:#fff;font-weight:650;font-variant-numeric:tabular-nums}
+.wm-leg i{width:8px;height:8px;border-radius:50%;background:#F1D58C}.wm-leg i.d{background:#5C8DFF}
+.wm-rows{margin-top:18px;border-radius:17px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.wm-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 15px;font-size:14.5px;color:rgba(255,255,255,.72)}
+.wm-row+.wm-row{border-top:1px solid rgba(255,255,255,.07)}
+.wm-row b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.wm-row b.mut{color:rgba(255,255,255,.55);font-weight:500;font-size:13.5px}
+.wm-own{display:block;margin:14px auto 0;color:#F1D58C;font-weight:650}
+.wm-ownf{margin-top:12px}
+.wz-goal{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.wz-goal button{flex:1 1 0;min-width:64px;height:46px;border-radius:15px;font-weight:700;font-size:15px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:background .25s,color .25s,box-shadow .25s}
+.wz-goal button.on{color:#1A1407;background:linear-gradient(180deg,#FFE3A6,#F1C35C);box-shadow:0 8px 22px -10px rgba(241,195,92,.7)}
+.wf-goal{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 15px;border-radius:17px;background:rgba(241,213,140,.06);box-shadow:inset 0 0 0 1px rgba(241,213,140,.22);font-size:13.5px;color:rgba(255,255,255,.7)}
+.wf-goal b{font-size:22px;font-weight:800;letter-spacing:-.03em;color:#FFE3A6;font-variant-numeric:tabular-nums}
+.wf-hint{font-size:13px;line-height:1.45;color:rgba(255,255,255,.62);margin-top:9px}
+.wf-hint .link{color:#F1D58C;font-weight:700;font-size:13px}
+.wf-eta{font-size:14px;font-weight:600;color:#fff;margin-top:12px;min-height:20px}
+.pbud{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:15px;background:rgba(241,213,140,.06);box-shadow:inset 0 0 0 1px rgba(241,213,140,.22);margin-bottom:6px}
+.pbud b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em}.pbud span{font-size:12.5px;color:rgba(255,255,255,.62)}
+.pbud .link{color:#F1D58C;font-weight:700}
 /* celebration */
 .cel{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(10,10,11,.55),rgba(0,0,0,.92));animation:celOut .7s ease 1.9s both}
 .cel>div{text-align:center;animation:celIn .8s cubic-bezier(.2,1.3,.3,1) both}
@@ -514,7 +560,33 @@ body[data-imm] .empty{color:rgba(255,255,255,.72)}
   html body #tabs button.on::after { bottom: auto; top: 50%; left: 0; width: 2px; height: 22px; margin: -11px 0 0 -10px }
   html body #tabs .plus { order: -1; width: 54px; height: 54px; margin: 0 0 18px; border-radius: 50% }
   #app { max-width: 1180px; margin: 0 0 0 max(var(--rail), calc((100vw - 1180px + var(--rail)) / 2)); padding: calc(var(--sat) + 28px) clamp(24px, 4vw, 52px) calc(var(--sab) + 44px) }
-  body.notabs #app { margin: 0 auto; max-width: 560px }
+  body.notabs { --rail: 0px }
+  body.notabs #app { margin: 0 auto; max-width: 820px }
+  .ob-hero { width: min(34vh, 300px) }
+  .ob-h { font-size: clamp(50px, 6.6vw, 66px) }
+  .ob-s p { font-size: 18.5px; max-width: 460px; margin-top: 16px }
+  .ob .wl-cta { max-width: 470px }
+  .ob .wl-main { height: 60px; font-size: 17px }
+  .ob-alt .btn { height: 54px; font-size: 15px }
+  .ob .wl-brand { font-size: 12.5px }
+  #sheet.wzs { top: max(28px, 6vh); bottom: auto; left: calc(50% + var(--rail) / 2); width: min(640px, calc(100% - var(--rail) - 56px)); max-height: calc(100vh - 2 * max(28px, 6vh)); max-height: calc(100svh - 2 * max(28px, 6vh)); border-radius: 34px; padding: 18px 36px 26px; transform: translate(-50%, 26px) scale(.985); opacity: 0; pointer-events: none; transition: transform .5s cubic-bezier(.2,.9,.25,1), opacity .32s ease }
+  #sheet.wzs.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto }
+  #sheet.wzs .grab { display: none }
+  #sheet.wzs .wz-view { margin: 0 -36px 18px }
+  #sheet.wzs .wz-p { padding: 0 36px }
+  #sheet.wzs .wz-p h3 { font-size: 31px !important; margin-top: 8px !important }
+  #sheet.wzs .wz-p p { font-size: 15.5px; margin-bottom: 22px }
+  #sheet.wzs .wz-in { height: 74px; font-size: 32px }
+  #sheet.wzs .wb { grid-template-columns: 36px minmax(0,1fr) 150px 78px; min-height: 58px; padding: 7px 8px 7px 10px }
+  #sheet.wzs .wb.d2 { grid-template-columns: 36px minmax(0,1fr) 170px }
+  #sheet.wzs .wb-h { grid-template-columns: minmax(0,1fr) 150px 78px; padding: 0 8px 8px 62px }
+  #sheet.wzs .wb-h.d2 { grid-template-columns: minmax(0,1fr) 170px }
+  #sheet.wzs .wb-list { gap: 8px }
+  #sheet.wzs .wb-n { font-size: 16px }
+  #sheet.wzs .wb input { height: 44px; font-size: 17px }
+  #sheet.wzs .wm-v { font-size: 72px }
+  #sheet.wzs .btn.gold { height: 58px; font-size: 16.5px }
+  #sheet.wzs .wz-top { margin-bottom: 22px }
   body.inview #app > * { max-width: 720px; margin-left: auto; margin-right: auto }
   .hdr { margin: 8px 6px 22px }
   .wcols { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 4px 28px; align-items: start }
@@ -527,6 +599,14 @@ body[data-imm] .empty{color:rgba(255,255,255,.72)}
   .tipl { max-width: 460px }
   #sheet { left: calc(50% + var(--rail) / 2); bottom: 18px; width: min(calc(100% - var(--rail) - 48px), 560px); border-radius: 30px; max-height: calc(100vh - 60px) }
   #toast { left: calc(50% + var(--rail) / 2); bottom: calc(var(--sab) + 28px) }
+}
+@media (min-width: 1000px) and (orientation: landscape) {
+  body.notabs #app { max-width: 1100px }
+  .ob-s { flex-direction: row; justify-content: center; gap: clamp(44px, 6vw, 96px); text-align: left; padding: 0 56px }
+  .ob-hero { margin: 0; width: min(44vh, 340px); flex: 0 0 auto }
+  .ob-tx { max-width: 480px; flex: 0 1 480px }
+  .ob-s p { margin-left: 0 }
+  .ob-s:not(.on) h2, .ob-s:not(.on) p { transform: translateX(14px) }
 }
 @media (min-width: 1100px) {
   :root { --rail: 236px }
@@ -628,7 +708,7 @@ function sanitize(d) {
     sp.categories = (sp.categories || []).filter(c => c && c.id); sp.rates = sp.rates || {}; sp.income = sp.income || { mode: 'recurring', expected: 0 };
     sp.periodStart = Math.min(28, Math.max(1, +sp.periodStart || 1)); sp.currency = sp.currency || d.currency || 'USD';
   }
-  const f = d.fund; f.monthly = Math.max(0, +f.monthly || 0); f.goalMonths = Math.max(0, +f.goalMonths || 0); f.goalAmount = Math.max(0, +f.goalAmount || 0); if (f.goalMode !== 'amount') f.goalMode = 'months';
+  const f = d.fund; f.monthly = Math.max(0, +f.monthly || 0); f.goalMonths = Math.max(0, +f.goalMonths || 0); f.goalAmount = Math.max(0, +f.goalAmount || 0); if (f.goalMode !== 'amount') f.goalMode = 'months'; if (f.costMode !== 'budget' && f.costMode !== 'manual') f.costMode = f.monthly > 0 ? 'manual' : 'budget';
   f.entries = f.entries.filter(e => e && isDate(e.date)); f.entries.forEach(e => { e.amount = +e.amount || 0; e.id = e.id || uid(); });
   f.contrib.amount = Math.max(0, +f.contrib.amount || 0); f.contrib.day = Math.min(28, Math.max(1, +f.contrib.day || 1)); if (f.contrib.next && !isDate(f.contrib.next)) f.contrib.next = null;
   const cols = ['#3FF2B0', '#5C8DFF', '#FF9F3D', '#B66DFF', '#F5C451', '#38BDF8', '#FB7185', '#A3E635'];
@@ -644,6 +724,7 @@ function load() {
 }
 let idbTimer = null, idbJson = null;
 function save() {
+  fundSync();
   if (DEMO) return;
   V.savedAt = Date.now();
   const j = JSON.stringify(V);
@@ -1080,6 +1161,26 @@ function localFind(kind) { try { const j = localStorage.getItem(LOCAL_KEYS[kind]
 function hasData(kind) { if (kind === 'spend') return spendReady(); if (kind === 'fund') return F().entries.length > 0 || F().monthly > 0; return I().accounts.length > 0; }
 
 /* ===== SAMPLE DATA (view-only, never saved) ===== */
+/* ===== budget -> FU Fund ===== */
+const wzA = v => isFinite(v) && v > 0 ? round2(Math.min(v, 1e9)) : 0;
+function budgetCalc(cats, recs) {
+  const by = {}, ids = new Set(cats.map(c => c.id)); let bills = 0, daily = 0;
+  for (const r of recs) { const v = wzA(+r.monthly); bills += v; if (r.categoryId && ids.has(r.categoryId)) by[r.categoryId] = (by[r.categoryId] || 0) + v; }
+  for (const c of cats) { if (c.hidden) continue; const b = wzA(+c.budget), u = by[c.id] || 0; if (b > u) daily += b - u; }
+  bills = round2(bills); daily = round2(daily); return { bills, daily, total: round2(bills + daily) };
+}
+function billRecs() { return S().recurring.filter(r => r.active && r.kind === 'expense'); }
+function budgetBreakdown() {
+  try { if (!V.spend.active || !S()) return { bills: 0, daily: 0, total: 0, n: 0 }; } catch (e) { return { bills: 0, daily: 0, total: 0, n: 0 }; }
+  const rs = billRecs(), o = budgetCalc(S().categories.filter(c => c.kind === 'expense'), rs.map(r => ({ categoryId: r.categoryId, monthly: monthlyOf(r) })));
+  o.n = rs.length; return o;
+}
+function fundSync() { try { const f = V.fund; if (!f || f.costMode !== 'budget' || !V.spend.active || !S()) return; f.monthly = budgetBreakdown().total; } catch (e) { } }
+function incomeMonthly() { try { return round2(sum(incomeSources(), s => wzA(+s.monthly))); } catch (e) { return 0; } }
+function fundPace(total, income) { const left = round2(income - total), sug = income > 0 && left > 0 ? Math.round(left * .5 / 25) * 25 : 0; return { left, sug }; }
+function ensureCat(name, emoji, nature) { let c = S().categories.find(x => x.kind === 'expense' && x.name === name); if (!c) { c = { id: uid(), name, emoji: emoji || '📦', kind: 'expense', nature: nature || 'need', group: '', budget: 0 }; S().categories.push(c); } return c; }
+function billCatName(name) { for (const [n, re] of CAT_RULES) if (re.test(name)) return n; if (/insur/i.test(name)) return 'Insurance'; if (/\bcar\b|auto|vehicle/i.test(name)) return 'Transport'; return 'Other'; }
+function billNext(day, from) { const s = (from || today()).slice(0, 8) + '01'; for (let i = 0; i < 3; i++) { const d = addMonths(s, i, day); if (d > today()) return d; } return addMonths(s, 3, day); }
 function buildDemo() {
   const keep = V; V = normalize({ currency: 'USD', setup: true }); ensureSpace();
   const sp = S(), t = today(), C = n => sp.categories.find(c => c.name === n).id, chk = sp.accounts[0];
@@ -1100,9 +1201,9 @@ function buildDemo() {
   sp.transactions.push({ id: uid(), date: t, amount: 6.2, kind: 'expense', categoryId: C('Coffee'), accountId: chk.id, toAccountId: null, note: 'Blue Bottle', tags: [], planned: false, created: Date.now() });
   sp.transactions.push({ id: uid(), date: t, amount: 41.1, kind: 'expense', categoryId: C('Groceries'), accountId: chk.id, toAccountId: null, note: 'Groceries', tags: [], planned: false, created: Date.now() });
   [['Groceries', 400], ['Dining Out', 150], ['Gas', 120], ['Coffee', 60], ['Entertainment', 100]].forEach(([n, b]) => sp.categories.find(c => c.name === n).budget = b);
-  Object.assign(V.fund, { monthly: 1500, goalMode: 'months', goalMonths: 12, contrib: { amount: 400, day: 1, auto: false, next: addMonths(t.slice(0, 8) + '01', 1) } });
+  Object.assign(V.fund, { costMode: 'budget', goalMode: 'months', goalMonths: 12, contrib: { amount: 400, day: 1, auto: false, next: addMonths(t.slice(0, 8) + '01', 1) } });
   let fb = 0; for (let m = 10; m >= 0; m--) { const d = addMonths(t.slice(0, 8) + '01', -m); if (d <= t) { V.fund.entries.push({ id: uid(), date: d, amount: m === 3 ? 700 : 400, note: m === 3 ? 'Bonus' : 'Monthly contribution' }); fb += m === 3 ? 700 : 400; } }
-  V.fund.celebrated = fMilestones().filter(m => fBal() >= m.amount).map(m => m.key);
+  fundSync(); V.fund.celebrated = fMilestones().filter(m => fBal() >= m.amount).map(m => m.key);
   const created = addDays(t, -40);
   V.invest.accounts = [
     { id: 'i1', name: 'Roth IRA', color: '#3FF2B0', amount: 25, freq: 'daily', weekday: 1, dom: 1, everyN: 7, created },
@@ -1305,7 +1406,7 @@ function welcome() {
   <div class="ob-alt"><button class="btn ghost" data-act="demoOn">Look around first</button><button class="btn ghost" data-act="moveinStart">Move in my apps</button></div>`;
   return `<div class="ob wl">
   <div class="wl-top ob-top"><span class="wl-brand">VAULT HUB</span></div>
-  <div class="ob-track" id="obTrack" data-noswipe role="region" aria-roledescription="carousel" aria-label="What Vault Hub does">${SL.map((s, i) => `<section class="ob-s ${i === OB.i ? 'on' : ''}" data-i="${i}" aria-label="${i + 1} of 5"><div class="ob-hero">${i === 0 ? '<div class="wl-glow"></div>' : ''}${obArt(i)}</div><h2 class="wl-h ob-h ${s[3]}">${s[0]}<br><span>${s[1]}</span></h2><p>${s[2]}</p></section>`).join('')}</div>
+  <div class="ob-track" id="obTrack" data-noswipe role="region" aria-roledescription="carousel" aria-label="What Vault Hub does">${SL.map((s, i) => `<section class="ob-s ${i === OB.i ? 'on' : ''}" data-i="${i}" aria-label="${i + 1} of 5"><div class="ob-hero">${i === 0 ? '<div class="wl-glow"></div>' : ''}${obArt(i)}</div><div class="ob-tx"><h2 class="wl-h ob-h ${s[3]}">${s[0]}<br><span>${s[1]}</span></h2><p>${s[2]}</p></div></section>`).join('')}</div>
   <div class="ob-dots" role="tablist">${SL.map((s, i) => `<button class="${i === OB.i ? 'on' : ''}" data-act="obGo" data-i="${i}" aria-label="Card ${i + 1}"><i></i></button>`).join('')}</div>
   <div class="wl-cta">${cta}</div>
   <div class="wl-foot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>On this device only. No bank login.</div>
@@ -1327,30 +1428,113 @@ function obBind() {
   if (OB.held || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   OB.t = setInterval(() => { if (!$('#obTrack')) { clearInterval(OB.t); return; } if (document.hidden || $('#sheet').classList.contains('on')) return; obSet((OB.i + 1) % 5, true); }, 4600);
 }
-let WZ = 0;
-function setupSheet() {
-  WZ = 0;
-  const step = (i, title, sub, body) => `<section class="wz-p ${i ? '' : 'on'}" data-i="${i}" ${i ? 'inert' : ''}><h3>${title}</h3><p>${sub}</p>${body}</section>`;
-  sheet(`<div class="wz" id="wz"><div class="wz-top"><button class="back wz-back" data-act="wzBack" aria-label="Back">${ICON.back}</button><div class="wz-bar"><i id="wzBar" style="width:25%"></i></div><span class="wz-n" id="wzN">1 of 4</span></div>
-  <div class="wz-view"><div class="wz-panes" id="wzPanes">
-  ${step(0, 'What should we call you?', 'Optional. It’s only shown to you.', `<input class="in wz-in" id="suName" value="${esc(V.name || '')}" autocomplete="given-name" placeholder="First name" data-enter="wzNext" enterkeyhint="next">`)}
-  ${step(1, 'What’s in checking right now?', 'Your starting point for safe to spend.', `<input class="in wz-in" id="suBal" inputmode="decimal" placeholder="$0" data-enter="wzNext" enterkeyhint="next">`)}
-  ${step(2, 'When do you get paid?', 'Safe to spend counts down to it.', `<div class="two"><div><label class="f">Next payday</label><input class="in" id="suPay" type="date" value="${addDays(today(), 7)}"></div><div><label class="f">Paycheck</label><input class="in" id="suAmt" inputmode="decimal" placeholder="$0"></div></div>
-  <label class="f">How often</label><div class="pills wz-freq">${[['week:2', 'Every 2 weeks'], ['week:1', 'Weekly'], ['month:1', 'Monthly']].map(([v, l], k) => `<button class="${k ? '' : 'on'}" data-act="wzFreq" data-f="${v}">${l}</button>`).join('')}</div><input type="hidden" id="suFreq" value="week:2">`)}
-  ${step(3, 'What does a month of life cost?', 'Rent, food, bills. It turns your FU Fund into months of freedom.', `<input class="in wz-in" id="suMonthly" inputmode="decimal" placeholder="$2,500" data-enter="wzNext" enterkeyhint="done">`)}
-  </div></div>
-  <button class="btn gold" id="wzGo" data-act="wzNext">Next</button><button class="btn gold" id="wzDone" data-act="setupSave" hidden>Open my vault</button>
-  <button class="link wz-skip" data-act="wzNext" data-skip="1">Skip for now</button><div class="note" style="text-align:center">You can change all of this later in Settings.</div></div>`);
-  wzShow();
+let WZ = 0, WZN = 4, WZM = 'full', WZT = false, WZC = null;
+const BILL_P = [['Rent', '🏠', 'Rent or mortgage', 'Rent'], ['Utilities', '💡', 'Utilities', 'Utilities'], ['Phone & Internet', '📱', 'Phone & internet', 'Phone & internet'], ['Transport', '🚗', 'Car payment', 'Car payment'], ['Insurance', '🛡️', 'Insurance', 'Insurance'], ['Subscriptions', '📺', 'Subscriptions', 'Subscriptions']];
+const DAY_P = [['Groceries', '🛒', 'Groceries', 'need'], ['Gas', '⛽', 'Gas', 'need'], ['Dining Out', '🍽️', 'Eating out', 'want'], ['Coffee', '☕', 'Coffee', 'want'], ['Shopping', '🛍️', 'Shopping', 'want'], ['Entertainment', '🎬', 'Fun', 'want'], ['Other', '📦', 'Everything else', 'want']];
+function wzBillRows() {
+  const used = new Set(), mon = billRecs().filter(r => r.freq === 'month' && (+r.interval || 1) === 1), cn = r => (cat(r.categoryId) || {}).name, dayOf = r => r.anchor || parseD(r.next).getDate();
+  const rows = BILL_P.map(([c, em, label, nm]) => { const r = mon.find(x => !used.has(x.id) && cn(x) === c); if (r) used.add(r.id); return { cat: c, em, label: r ? r.name : label, nm, rid: r ? r.id : '', amt: r ? r.amount : '', day: r ? dayOf(r) : '' }; });
+  for (const r of mon) if (!used.has(r.id)) { used.add(r.id); const c = cat(r.categoryId); rows.push({ cat: c ? c.name : 'Other', em: c ? c.emoji : '🧾', label: r.name, nm: r.name, rid: r.id, amt: r.amount, day: dayOf(r) }); }
+  const other = billRecs().filter(r => !used.has(r.id));
+  return { rows, other: { n: other.length, total: round2(sum(other, monthlyOf)) } };
 }
+const wzBill = o => `<div class="wb${o.amt ? ' has' : ''}" data-bill${o.custom ? ' data-custom="1"' : ''} data-cat="${esc(o.cat || '')}" data-em="${o.em}" data-rid="${o.rid || ''}" data-nm="${esc(o.nm || '')}"><span class="wb-e">${o.em}</span>${o.custom ? `<input class="wb-name" data-bname placeholder="Bill name" maxlength="40" aria-label="Bill name">` : `<span class="wb-n">${esc(o.label)}</span>`}<input class="wb-a" data-bamt inputmode="decimal" placeholder="$0" value="${o.amt || ''}" aria-label="${esc(o.label || 'Bill')} each month"><input class="wb-d" data-bday inputmode="numeric" maxlength="2" placeholder="Day" value="${o.day || ''}" aria-label="${esc(o.label || 'Bill')} due day"></div>`;
+const wzDay = o => `<div class="wb d2${o.amt ? ' has' : ''}" data-dayrow data-cat="${esc(o.cat)}" data-em="${o.em}" data-nat="${o.nat || 'want'}"><span class="wb-e">${o.em}</span><span class="wb-n">${esc(o.label)}</span><input class="wb-a" data-bamt inputmode="decimal" placeholder="$0" value="${o.amt || ''}" aria-label="${esc(o.label)} each month"></div>`;
+function setupSheet(mode) {
+  WZM = mode === 'budget' ? 'budget' : 'full'; WZ = 0; WZT = false; WZC = null;
+  const f = F(), full = WZM === 'full', step = (i, title, sub, body) => `<section class="wz-p ${i ? '' : 'on'}" data-i="${i}" ${i ? 'inert' : ''}><h3>${title}</h3><p>${sub}</p>${body}</section>`;
+  const steps = [];
+  if (full) {
+    const mp = S().recurring.find(r => r.active && r.kind === 'income' && r.main), fq = mp ? mp.freq + ':' + (+mp.interval || 1) : 'week:2';
+    steps.push(['What should we call you?', 'Optional. It’s only shown to you.', `<input class="in wz-in" id="suName" value="${esc(V.name || '')}" autocomplete="given-name" placeholder="First name" data-enter="wzNext" enterkeyhint="next">`]);
+    steps.push(['What’s in checking right now?', 'Your starting point for safe to spend.', `<input class="in wz-in" id="suBal" inputmode="decimal" placeholder="$0" data-enter="wzNext" enterkeyhint="next">`]);
+    steps.push(['When do you get paid?', 'Safe to spend counts down to it.', `<div class="two"><div><label class="f">Next payday</label><input class="in" id="suPay" type="date" value="${mp ? mp.next : addDays(today(), 7)}"></div><div><label class="f">Paycheck</label><input class="in" id="suAmt" inputmode="decimal" placeholder="$0" value="${mp ? mp.amount : ''}"></div></div>
+  <label class="f">How often</label><div class="pills wz-freq">${[['week:2', 'Every 2 weeks'], ['week:1', 'Weekly'], ['month:1', 'Monthly']].map(([v, l]) => `<button class="${v === fq ? 'on' : ''}" data-act="wzFreq" data-f="${v}">${l}</button>`).join('')}</div><input type="hidden" id="suFreq" value="${['week:2', 'week:1', 'month:1'].includes(fq) ? fq : 'week:2'}">`]);
+  }
+  const br = wzBillRows();
+  steps.push(['Your monthly bills', 'Same amount each month. Skip what you don’t have.', `<div class="wb-h"><span>Each month</span><span>Due day</span></div><div class="wb-list" id="wbList">${br.rows.map(wzBill).join('')}</div>
+  <button class="link wb-add" data-act="wzAddBill">+ Add another bill</button>${br.other.n ? `<div class="wb-more">Plus ${money(br.other.total, { whole: true })} a month from ${br.other.n} other bill${br.other.n === 1 ? '' : 's'} you already track.</div>` : ''}
+  <div class="wz-sum"><span>Bills</span><b id="wbSum">$0</b></div>`]);
+  const dset = new Set(DAY_P.map(d => d[0])), bset = new Set(BILL_P.map(b => b[0]));
+  const drows = DAY_P.map(([c, em, label, nat]) => { const x = S().categories.find(y => y.kind === 'expense' && y.name === c); return { cat: c, em: x ? x.emoji : em, label, nat, amt: x && +x.budget > 0 ? x.budget : '' }; });
+  for (const c of S().categories) if (c.kind === 'expense' && !c.hidden && +c.budget > 0 && !dset.has(c.name) && !bset.has(c.name)) drows.push({ cat: c.name, em: c.emoji || '📦', label: c.name, nat: c.nature, amt: c.budget });
+  steps.push(['Everyday spending', 'A rough monthly guess is perfect. You can fine-tune it later.', `<div class="wb-h d2"><span>Each month</span></div><div class="wb-list">${drows.map(wzDay).join('')}</div><div class="wz-sum"><span>Everyday</span><b id="wdSum">$0</b></div>`]);
+  const was = f.costMode === 'manual' && f.monthly > 0 ? f.monthly : 0;
+  steps.push(['What a month of life costs', 'Bills plus everyday spending. Your FU Fund counts freedom in these months.', `<div class="wm"><div class="wm-v" id="wmTotal">$0</div><div class="wm-l" id="wmL">a month</div>
+  <div class="wm-bar" id="wmBar"><i class="b" id="wmB"></i><i class="d" id="wmD"></i></div>
+  <div class="wm-leg"><span><i class="b"></i>Bills <b id="wmBills">$0</b></span><span><i class="d"></i>Everyday <b id="wmDaily">$0</b></span></div></div>
+  <div class="wm-rows" id="wmRows"></div>${was ? `<div class="wb-more" style="text-align:center">You typed ${money(was, { whole: true })} before. Your budget replaces it.</div>` : ''}
+  <button class="link wm-own" data-act="wzOwn" id="wzOwnBtn">Rather type one number?</button>
+  <div class="wm-ownf" id="wzOwnF" hidden><input class="in wz-in" id="suMonthly" inputmode="decimal" placeholder="$2,500" enterkeyhint="done"><div class="note" style="text-align:center">This number replaces your budget total for the FU Fund.</div></div>`]);
+  const gm = f.goalMode === 'amount' && f.goalAmount > 0 ? 'amt' : String(f.goalMonths > 0 ? f.goalMonths : 6), chips = [3, 6, 12, 24].map(String);
+  if (gm !== 'amt' && !chips.includes(gm)) chips.push(gm); chips.sort((a, b) => a - b); if (gm === 'amt') chips.push('amt');
+  steps.push(['Your FU Fund', 'How many months of life do you want saved?', `<div class="wz-goal">${chips.map(c => `<button class="${c === gm ? 'on' : ''}" data-act="wzGoal" data-n="${c}">${c === 'amt' ? money(f.goalAmount, { whole: true, compact: f.goalAmount >= 100000 }) : c + ' mo'}</button>`).join('')}</div><input type="hidden" id="suGoal" value="${gm}">
+  <div class="wf-goal"><span id="wfGoalL">Goal</span><b id="wfGoal">$0</b></div>
+  ${f.entries.length ? `<div class="wb-more">You have ${money(fBal(), { whole: true })} in it now.</div>` : `<label class="f">Already saved</label><input class="in" id="suSaved" inputmode="decimal" placeholder="$0">`}
+  <label class="f">Add each month</label><input class="in" id="suContrib" inputmode="decimal" placeholder="$0" value="${f.contrib.amount || ''}">
+  <div class="wf-hint" id="wfHint"></div><div class="wf-eta" id="wfEta"></div>`]);
+  WZN = steps.length;
+  sheet(`<div class="wz" id="wz" data-mode="${WZM}"><div class="wz-top"><button class="back wz-back" data-act="wzBack" aria-label="Back">${ICON.back}</button><div class="wz-bar"><i id="wzBar" style="width:${100 / WZN}%"></i></div><span class="wz-n" id="wzN">1 of ${WZN}</span></div>
+  <div class="wz-view"><div class="wz-panes" id="wzPanes">${steps.map((s, i) => step(i, ...s)).join('')}</div></div>
+  <button class="btn gold" id="wzGo" data-act="wzNext">Next</button><button class="btn gold" id="wzDone" data-act="setupSave" hidden>${full ? 'Open my vault' : 'Save my budget'}</button>
+  ${full ? '<button class="link wz-skip" data-act="wzNext" data-skip="1">Skip for now</button>' : ''}<div class="note" style="text-align:center">${full ? 'You can change all of this later in Settings.' : 'Your FU Fund updates as soon as you save.'}</div></div>`);
+  wzMode(true); wzShow(); wzLive();
+}
+function wzMode(on) {
+  const s = $('#sheet'); if (!s) return; if (s.classList.contains('wzs') === on) return;
+  s.style.transition = 'none'; s.classList.toggle('wzs', on); void s.offsetHeight; s.style.transition = '';
+}
+function wzFit() { const v = $('.wz-view'), p = $('.wz-p.on'); if (!v || !p) return; const h = p.scrollHeight; if (h > 0) v.style.height = h + 'px'; }
 function wzShow() {
   const p = $('#wzPanes'); if (!p) return;
   p.style.transform = `translate3d(${-WZ * 100}%,0,0)`;
   $$('.wz-p').forEach(s => { const on = +s.dataset.i === WZ; s.classList.toggle('on', on); if (on) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
-  $('#wzBar').style.width = ((WZ + 1) * 25) + '%'; $('#wzN').textContent = `${WZ + 1} of 4`;
-  $('.wz-back').style.visibility = WZ ? 'visible' : 'hidden';
-  const last = WZ === 3; $('#wzGo').hidden = last; $('#wzDone').hidden = !last;
+  $('#wzBar').style.width = ((WZ + 1) * 100 / WZN) + '%'; $('#wzN').textContent = `${WZ + 1} of ${WZN}`;
+  $('.wz-back').style.visibility = WZ || WZM === 'budget' ? 'visible' : 'hidden';
+  const last = WZ === WZN - 1; $('#wzGo').hidden = last; $('#wzDone').hidden = !last;
+  const sk = $('.wz-skip'); if (sk) sk.hidden = last;
+  wzLive(); wzFit(); const sh = $('#sheet'); if (sh) sh.scrollTop = 0;
   const f = $(`.wz-p[data-i="${WZ}"] input:not([type=hidden])`); if (f && !/iP(hone|ad)/.test(navigator.userAgent || '')) { try { f.focus({ preventScroll: true }); } catch (e) { } }
+}
+function wzCalc() {
+  const cats = S().categories.filter(c => c.kind === 'expense').map(c => ({ id: c.id, name: c.name, hidden: c.hidden, budget: c.budget })), by = n => cats.find(c => c.name === n);
+  const need = n => { let c = by(n); if (!c) { c = { id: 'new:' + n, name: n, budget: 0 }; cats.push(c); } return c; };
+  $$('#wz [data-dayrow]').forEach(r => { const v = wzA(parseAmount(r.querySelector('[data-bamt]').value)), c = by(r.dataset.cat) || (v ? need(r.dataset.cat) : null); if (c) { c.budget = v; if (v) c.hidden = false; } });
+  const used = new Set(), recs = [];
+  $$('#wz [data-bill]').forEach(r => { if (r.dataset.rid) used.add(r.dataset.rid); const v = wzA(parseAmount(r.querySelector('[data-bamt]').value)); if (!v) return; const nm = r.dataset.custom ? (r.querySelector('[data-bname]').value || '') : '', cn = r.dataset.custom ? billCatName(nm) : r.dataset.cat; recs.push({ categoryId: need(cn).id, monthly: v }); });
+  for (const r of billRecs()) if (!used.has(r.id)) recs.push({ categoryId: r.categoryId, monthly: monthlyOf(r) });
+  const o = budgetCalc(cats, recs); o.own = $('#wzOwnF') && !$('#wzOwnF').hidden ? wzA(num('suMonthly')) : 0; o.month = o.own || o.total;
+  const pa = wzA(num('suAmt'));
+  if (pa && $('#suFreq')) { const [freq, n] = (val('suFreq') || 'week:2').split(':'); o.income = round2(monthlyOf({ amount: pa, freq, interval: +n || 1 }) + sum(incomeSources().filter(s => !s.main), s => wzA(+s.monthly))); } else o.income = incomeMonthly();
+  Object.assign(o, fundPace(o.month, o.income)); return o;
+}
+function wzLive() {
+  if (!$('#wz')) return; const o = WZC = wzCalc(), t = (id, s) => { const e = $('#' + id); if (e) e.textContent = s; }, w = v => money(v, { whole: v >= 1000 || Math.round(v) === v });
+  t('wbSum', w(o.bills)); t('wdSum', w(o.daily)); t('wmTotal', money(o.month, { whole: true })); t('wmBills', w(o.bills)); t('wmDaily', w(o.daily));
+  t('wmL', o.own ? 'a month · your number' : o.total ? 'a month · from your budget' : 'a month · add bills or spending');
+  const bar = $('#wmBar'); if (bar) { bar.classList.toggle('dim', !!o.own); $('#wmB').style.flex = String(o.bills || (o.total ? 0 : 1)); $('#wmD').style.flex = String(o.daily || (o.total ? 0 : 1)); bar.classList.toggle('none', !o.total); }
+  const rows = $('#wmRows'); if (rows) rows.innerHTML = o.income > 0 ? `<div class="wm-row"><span>Income</span><b>about ${money(o.income, { whole: true })}</b></div><div class="wm-row"><span>${o.left >= 0 ? 'Left over' : 'Over budget by'}</span><b class="${o.left >= 0 ? 'pos' : 'neg'}">${money(Math.abs(o.left), { whole: true })}</b></div>` : `<div class="wm-row"><span>Income</span><b class="mut">Add your paycheck to see what’s left</b></div>`;
+  $$('#wz .wb').forEach(r => { const i = r.querySelector('[data-bamt]'); r.classList.toggle('has', wzA(parseAmount(i.value)) > 0); });
+  const g = val('suGoal'), F0 = F(), goal = g === 'amt' ? F0.goalAmount : round2(o.month * (+g || 6)); t('wfGoal', money(goal, { whole: true }));
+  t('wfGoalL', g === 'amt' ? 'Goal' : o.month ? `Goal · ${+g || 6} months × ${money(o.month, { whole: true })}` : 'Goal · set your budget first');
+  const c = $('#suContrib'); if (c && !WZT && !F0.contrib.amount && o.sug > 0) c.value = o.sug;
+  const hint = $('#wfHint'); if (hint) hint.innerHTML = o.sug > 0 ? `About half of what’s left over is ${money(o.sug, { whole: true })} a month.${c && wzA(parseAmount(c.value)) !== o.sug ? ` <button class="link" data-act="wzSug">Use ${money(o.sug, { whole: true })}</button>` : ''}` : o.income > 0 && o.left <= 0 ? 'Your budget uses all of your income. Even a small amount each month adds up.' : '';
+  const have = fBal() + wzA(num('suSaved')), need = goal - have, ca = c ? wzA(parseAmount(c.value)) : 0, eta = $('#wfEta');
+  if (eta) eta.textContent = !goal ? '' : need <= 0 ? 'You already have your goal saved.' : !ca ? 'Add a monthly amount to see when you get there.' : need / ca > 1200 ? 'At this pace it takes over 100 years.' : `At this pace you reach it in ${fmtDate(addMonths(today(), Math.ceil(need / ca)), { month: 'long', year: 'numeric' })}.`;
+  wzFit();
+}
+function wzSaveBills() {
+  const chk = ensureChecking();
+  $$('#wz [data-bill]').forEach(r => {
+    const v = wzA(parseAmount(r.querySelector('[data-bamt]').value)); let day = parseInt(r.querySelector('[data-bday]').value, 10); day = day >= 1 && day <= 31 ? day : 0;
+    const rec = r.dataset.rid ? S().recurring.find(x => x.id === r.dataset.rid) : null;
+    if (rec) { if (!v) { rec.active = false; return; } rec.amount = v; if (day && day !== (rec.anchor || parseD(rec.next).getDate())) { rec.anchor = day; rec.next = billNext(day, rec.next); } return; }
+    if (!v) return;
+    const nm = r.dataset.custom ? ((r.querySelector('[data-bname]').value || '').trim().slice(0, 40) || 'Bill') : r.dataset.nm;
+    const cn = r.dataset.custom ? billCatName(nm) : r.dataset.cat, c = ensureCat(cn, r.dataset.custom ? '' : r.dataset.em, 'need'); if (c.hidden) c.hidden = false;
+    S().recurring.push({ id: uid(), name: nm, amount: v, kind: 'expense', categoryId: c.id, accountId: chk.id, toAccountId: null, freq: 'month', interval: 1, next: billNext(day || 1), anchor: day || 1, active: true });
+  });
+  $$('#wz [data-dayrow]').forEach(r => { const v = wzA(parseAmount(r.querySelector('[data-bamt]').value)); const c = v ? ensureCat(r.dataset.cat, r.dataset.em, r.dataset.nat) : S().categories.find(x => x.kind === 'expense' && x.name === r.dataset.cat); if (c) { c.budget = v; if (v && c.hidden) c.hidden = false; } });
 }
 function celebrate() {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { toast('Your vault is open'); return; }
@@ -1448,7 +1632,7 @@ function emptyHome() {
     [spendReady(), 'Add your checking balance', 'So Vault knows what\'s safe to spend', 'data-act="addAcct" data-id=""'],
     [S().recurring.some(r => r.kind === 'income' && r.active), 'Set your payday', 'Safe-to-spend counts down to it', 'data-act="newRec" data-k="income"'],
     [I().accounts.length > 0, 'Add an investing habit', 'Check in to build your streak', 'data-act="invAcct" data-id=""'],
-    [F().monthly > 0, 'Set what a month costs you', 'Turns your fund into months of freedom', 'data-act="plan"']];
+    [F().monthly > 0, 'Set your budget', 'Your FU Fund counts months from it', 'data-act="budgetSetup"']];
   return `<div class="card rim"><div class="lab">Get set up <span class="mut">${st.filter(s => s[0]).length} of 4</span></div><div class="mid" style="margin-bottom:6px">Four steps to a full vault</div><div class="prog" style="margin:4px 0 10px"><i style="width:${st.filter(s => s[0]).length * 25}%"></i></div><div class="steps">${st.map((s, i) => `<div class="row" ${s[3]}><div class="num ${s[0] ? 'on' : ''}">${s[0] ? '✓' : i + 1}</div><div class="grow"><div class="t">${s[1]}</div><div class="d">${s[2]}</div></div><span class="chev">›</span></div>`).join('')}</div></div>
   <button class="btn gold" data-act="view" data-v="movein">Move in from my 3 apps</button><div style="height:10px"></div><button class="btn ghost" data-act="demoOn">Look around with sample data</button>`;
 }
@@ -1512,7 +1696,7 @@ function nextDueAfter(ac) { let d = addDays(today(), 1); for (let i = 0; i < 400
 function fundView() {
   const f = F(), b = fBal(), g = fGoal(), mo = fMonths(b);
   let h = hdr('FU FUND', 'Freedom', '', 'Money that buys you time. Shown as months you could live on it.');
-  if (!f.monthly && !f.entries.length) return h + `<div class="card rim"><div class="mid">How long could you walk away?</div><div class="sub">Tell Vault what a month of life costs you. Every dollar you add turns into days of freedom.</div><div style="height:14px"></div><button class="btn" data-act="plan">Set my monthly cost</button></div>`;
+  if (!f.monthly && !f.entries.length) return h + `<div class="card rim"><div class="mid">How long could you walk away?</div><div class="sub">Set your budget once. Vault turns it into what a month of life costs, and every dollar you add into days of freedom.</div><div style="height:14px"></div><button class="btn" data-act="budgetSetup">Set up my budget</button><button class="link" style="display:block;margin:12px auto 0" data-act="plan">Or type one number</button></div>`;
   const gm = f.goalMode === 'months' ? +f.goalMonths : fMonths(g);
   h += `<div class="card rim" style="text-align:center"><div style="display:flex;justify-content:center;margin:4px 0 10px">${ring(g ? b / g : 0, 168, 13, COL.fund, mo != null ? `<div style="font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1">${monthsText(mo).replace(' mo', '')}</div><div class="eyebrow" style="font-size:10px;margin-top:4px">${mo < 1 ? 'of freedom' : 'months free'}</div>` : `<div class="mid">${m(b, { whole: true })}</div>`)}</div>
   <div class="mid">${m(b)}</div>${mo != null && b > 0 ? `<div class="sub">${mo >= 1200 ? 'You could walk away for good' : 'You could walk away until ' + fmtDate(walkAway(mo), { month: 'short', day: 'numeric', year: 'numeric' })}</div>` : ''}${g ? `<span class="chip warn"><i class="dot" style="background:var(--go)"></i>${Math.round(clamp(b / g) * 100)}% of ${gm ? monthsText(gm) : m(g, { whole: true })} goal</span>` : ''}</div>
@@ -1522,7 +1706,7 @@ function fundView() {
   if (ms.length) h += `<div class="card"><div class="lab">Milestones</div><div class="ms" style="grid-template-columns:repeat(${ms.length},1fr)">${ms.map(x => `<div class="${b >= x.amount ? 'on' : ''}">${x.label}<small>${b >= x.amount ? 'Reached' : m(x.amount, { whole: true, compact: x.amount >= 10000 })}</small></div>`).join('')}</div></div>`;
   const et = fEta();
   h += `<div class="card list"><div class="lab">Your plan <button data-act="plan">Edit</button></div>
-  <div class="row" data-act="plan"><div class="grow d">A month of life costs</div><div class="a">${f.monthly ? m(f.monthly) : 'Not set'}</div></div>
+  ${(() => { const bm = f.costMode === 'budget', bb = bm ? budgetBreakdown() : null, inc = incomeMonthly(); return `<div class="row" data-act="${bm ? 'budgetSetup' : 'plan'}"><div class="grow"><div class="d">A month of life costs</div>${bm && bb.total ? `<div class="d" style="font-size:12px;opacity:.75">From your budget · ${money(bb.bills, { whole: true })} bills + ${money(bb.daily, { whole: true })} everyday</div>` : ''}</div><div class="a">${f.monthly ? m(f.monthly) : 'Not set'}</div></div>${bm && bb.total && inc > 0 ? `<div class="row" data-act="budgetSetup"><div class="grow d">Left after budget</div><div class="a ${inc - bb.total >= 0 ? 'pos' : 'neg'}">${inc - bb.total >= 0 ? '' : '−'}${m(Math.abs(inc - bb.total), { whole: true })}</div></div>` : ''}`; })()}
   <div class="row" data-act="plan"><div class="grow d">Goal</div><div class="a">${g ? (f.goalMode === 'months' ? `${f.goalMonths} months · ` : '') + m(g, { whole: true }) : 'Not set'}</div></div>
   <div class="row" data-act="plan"><div class="grow d">You add each month</div><div class="a">${f.contrib.amount > 0 ? m(f.contrib.amount) + (f.contrib.auto ? ' · auto' : '') : 'None'}</div></div>
   ${et ? `<div class="row"><div class="grow d">You hit your goal</div><div class="a">${et.none ? 'Add money to see' : et.far ? 'Over 100 years' : fmtDate(et.date, { month: 'short', year: 'numeric' })}</div></div>` : g && b >= g ? '<div class="row"><div class="grow d">Goal</div><div class="a pos">Reached 🎉</div></div>' : ''}</div>`;
@@ -1562,7 +1746,8 @@ function settingsView() {
   ${r('Haptics', 'A light tap when you press things', tg(V.haptics !== false, 'hapToggle'))}</div>
   <div class="card list"><div class="lab">Money</div>
   ${r('Income', srcs.length ? `${srcs.length} source${srcs.length === 1 ? '' : 's'} · about ${m(inc, { whole: true })} a month` : 'Not set', '<span class="chev">›</span>', 'data-act="view" data-v="income"')}
-  ${r('Monthly cost of life', F().monthly ? m(F().monthly) : 'Not set', '<span class="chev">›</span>', 'data-act="plan"')}
+  ${(() => { const bb = budgetBreakdown(); return r('Budget', bb.total ? `${m(bb.bills, { whole: true })} bills · ${m(bb.daily, { whole: true })} everyday` : 'Bills and everyday spending', `<span class="a" style="font-weight:650">${bb.total ? m(bb.total, { whole: true }) : ''}</span><span class="chev">›</span>`, 'data-act="budgetSetup"'); })()}
+  ${r('FU Fund month', F().monthly ? `${m(F().monthly, { whole: true })} · ${F().costMode === 'budget' ? 'from your budget' : 'your own number'}` : 'Not set', '<span class="chev">›</span>', 'data-act="plan"')}
   ${r('Payday split', `${V.split.spend}% spend · ${V.split.invest}% invest · ${V.split.fund}% fund`, '<span class="chev">›</span>', 'data-act="split" data-id=""')}
   ${r('Move money from checking', 'Fund deposits and check-ins come out of checking', tg(V.link, 'linkToggle'))}</div>
   <div class="card list"><div class="lab">Your data</div>
@@ -1614,6 +1799,7 @@ const TABS = { home: homeView, spend: spendView, invest: investView, fund: fundV
 
 /* ---------- render ---------- */
 function render() {
+  fundSync();
   document.body.classList.toggle('hide', !!V.hide);
   const welcomeMode = (!V.setup && !DEMO) || TOUR;
   document.body.classList.toggle('calm', !!V.calm); try { Flow.calm(!!V.calm); } catch (e) { }
@@ -1661,12 +1847,13 @@ function wideLayout(welcomeMode) {
   try { matchMedia(WIDE_Q).addEventListener('change', () => { try { rerender(); } catch (e) { } }); } catch (e) { }
   addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { const w = innerWidth; if (isWide() && Math.abs(w - lastW) > 40) { lastW = w; try { rerender(); } catch (e) { } } }, 250); });
 })();
+addEventListener('resize', () => { clearTimeout(wzFit.t); wzFit.t = setTimeout(wzFit, 120); });
 function rerender() { const y = window.scrollY; render(); try { window.scrollTo(0, y); } catch (e) { } }
 
 /* ---------- sheet + toast ---------- */
 let sheetClose = null;
-function sheet(html, onClose) { clearTimeout(closeSheet.t); $('#sheet').innerHTML = `<div class="grab"></div>` + html; $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); sheetClose = onClose || null; }
-function closeSheet() { $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); clearTimeout(closeSheet.t); closeSheet.t = setTimeout(() => { if (!$('#sheet').classList.contains('on')) $('#sheet').innerHTML = ''; }, 420); const f = sheetClose; sheetClose = null; if (f) f(); }
+function sheet(html, onClose) { clearTimeout(closeSheet.t); wzMode(false); $('#sheet').innerHTML = `<div class="grab"></div>` + html; $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); sheetClose = onClose || null; }
+function closeSheet() { $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); clearTimeout(closeSheet.t); closeSheet.t = setTimeout(() => { if (!$('#sheet').classList.contains('on')) { $('#sheet').innerHTML = ''; wzMode(false); } }, 420); const f = sheetClose; sheetClose = null; if (f) f(); }
 let toastT = null, toastUndo = null;
 function toast(msg, undo) { toastUndo = undo || null; const t = $('#toast'); t.innerHTML = `<span>${msg}</span>${undo ? '<button data-act="undo">Undo</button>' : ''}`; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => { t.classList.remove('on'); toastUndo = null; }, undo ? 5000 : 2600); }
 const val = id => ($('#' + id) || {}).value;
@@ -1913,7 +2100,9 @@ function invSave(id) {
 function planSheet() {
   const f = F(), c = f.contrib;
   sheet(`<h3>Your FU Fund plan</h3>
-  <label class="f">What a month of life costs you</label><input class="in" id="pMonthly" inputmode="decimal" value="${f.monthly || ''}" placeholder="e.g. 2500">
+  ${(() => { const bm = f.costMode === 'budget', bb = budgetBreakdown(); return `<label class="f">What a month of life costs you</label><div class="seg" style="margin-bottom:10px"><button class="${bm ? 'on' : ''}" data-act="pCost" data-m="budget">From my budget</button><button class="${bm ? '' : 'on'}" data-act="pCost" data-m="manual">My own number</button></div><input type="hidden" id="pCostV" value="${bm ? 'budget' : 'manual'}">
+  <div class="pbud" id="pBud" ${bm ? '' : 'hidden'}><div><b>${bb.total ? money(bb.total, { whole: true }) : 'No budget yet'}</b><span>${bb.total ? `${money(bb.bills, { whole: true })} bills · ${money(bb.daily, { whole: true })} everyday` : 'Add your bills and everyday spending'}</span></div><button class="link" data-act="budgetSetup">${bb.total ? 'Edit' : 'Set up'}</button></div>
+  <input class="in" id="pMonthly" inputmode="decimal" value="${bm ? '' : f.monthly || ''}" placeholder="e.g. 2500" ${bm ? 'hidden' : ''}>`; })()}
   <label class="f">Goal</label><div class="seg" style="--k:var(--go);--k2:var(--go2);margin-bottom:8px"><button class="${f.goalMode === 'months' ? 'on' : ''}" data-act="pMode" data-m="months">Months</button><button class="${f.goalMode === 'amount' ? 'on' : ''}" data-act="pMode" data-m="amount">Amount</button></div>
   <input type="hidden" id="pModeV" value="${f.goalMode}"><input class="in" id="pGoal" inputmode="decimal" value="${f.goalMode === 'months' ? f.goalMonths : f.goalAmount || ''}" placeholder="${f.goalMode === 'months' ? 'e.g. 12' : 'e.g. 30000'}">
   <div class="two"><div><label class="f">Monthly contribution</label><input class="in" id="pC" inputmode="decimal" value="${c.amount || ''}" placeholder="0"></div><div><label class="f">On day</label><input class="in" id="pDay" inputmode="numeric" value="${c.day || 1}"></div></div>
@@ -1922,13 +2111,13 @@ function planSheet() {
 }
 function planSave() {
   const f = F(), mo = num('pMonthly'), g = num('pGoal'), c = num('pC'), day = Math.min(28, Math.max(1, parseInt(val('pDay')) || 1));
-  f.monthly = mo > 0 ? round2(mo) : 0; f.goalMode = val('pModeV');
+  f.costMode = val('pCostV') === 'budget' ? 'budget' : 'manual'; if (f.costMode === 'manual') f.monthly = wzA(mo); f.goalMode = val('pModeV');
   if (f.goalMode === 'months') f.goalMonths = g > 0 ? Math.round(g) : 6; else f.goalAmount = g > 0 ? round2(g) : 0;
   const auto = $('[data-act="pAuto"]').classList.contains('on');
   const changed = f.contrib.day !== day || !f.contrib.auto && auto;
   f.contrib.amount = c > 0 ? round2(c) : 0; f.contrib.day = day; f.contrib.auto = auto && c > 0;
   if (f.contrib.auto && (changed || !f.contrib.next)) { let n = today().slice(0, 8) + pad(day); if (n <= today()) n = addMonths(n, 1, day); f.contrib.next = n; }
-  save(); closeSheet(); rerender(); toast('Plan saved');
+  fundSync(); save(); closeSheet(); rerender(); toast('Plan saved');
 }
 function fundEntrySheet(id) {
   const e = F().entries.find(x => x.id === id); if (!e) return;
@@ -2077,6 +2266,7 @@ const ACT = {
   plan: () => planSheet(), planSave: () => planSave(),
   pMode: (d, el) => { $('#pModeV').value = d.m; $$('[data-act="pMode"]').forEach(b => b.classList.toggle('on', b === el)); const g = $('#pGoal'); g.value = d.m === 'months' ? F().goalMonths || 6 : F().goalAmount || (F().monthly ? F().monthly * (F().goalMonths || 6) : ''); g.placeholder = d.m === 'months' ? 'e.g. 12' : 'e.g. 30000'; },
   pAuto: (d, el) => el.classList.toggle('on'),
+  pCost: (d, el) => { $('#pCostV').value = d.m; $$('[data-act="pCost"]').forEach(b => b.classList.toggle('on', b === el)); $('#pBud').hidden = d.m !== 'budget'; const i = $('#pMonthly'); i.hidden = d.m === 'budget'; if (d.m !== 'budget' && !i.value && F().monthly) i.value = F().monthly; },
   editFund: d => fundEntrySheet(d.id),
   fundDel: d => { const e = F().entries.find(x => x.id === d.id), i = F().entries.indexOf(e); if (!e) return closeSheet(); F().entries.splice(i, 1); let t = null, ti = -1; if (e.txId) { t = S().transactions.find(x => x.id === e.txId); ti = S().transactions.indexOf(t); if (t) S().transactions.splice(ti, 1); } save(); closeSheet(); rerender(); toast('Deleted', () => { F().entries.splice(i, 0, e); if (t) S().transactions.splice(ti, 0, t); }); },
   nwRange: d => { NAV.nwRange = +d.r; rerender(); },
@@ -2097,15 +2287,31 @@ const ACT = {
   moveinStart: () => { V.setup = true; save(); NAV.tab = 'home'; NAV.view = 'movein'; render(); },
   setupFresh: () => setupSheet(),
   setupSave: () => {
-    V.name = (val('suName') || '').trim(); const bal = num('suBal'), amt = num('suAmt'), mo = num('suMonthly'), pay = val('suPay');
-    const chk = ensureChecking(); if (isFinite(bal)) chk.opening = round2(bal);
-    if (amt > 0 && pay) { const [freq, n] = val('suFreq').split(':'); const sal = S().categories.find(c => c.kind === 'income'); S().recurring.push({ id: uid(), main: true, name: 'Paycheck', amount: round2(amt), kind: 'income', categoryId: sal && sal.id, accountId: chk.id, freq, interval: +n, next: pay, anchor: freq === 'month' ? parseD(pay).getDate() : undefined, active: true }); processRecurring(); }
-    if (mo > 0) F().monthly = round2(mo);
-    V.setup = true; save(); closeSheet(); NAV.tab = 'home'; NAV.view = null; render(); vib([15, 40, 15]); celebrate();
+    if (!$('#wz')) return; const full = WZM === 'full', f = F();
+    if (full) {
+      if ($('#suName')) V.name = (val('suName') || '').trim().slice(0, 40); const bal = num('suBal'), pa = wzA(num('suAmt')), pay = val('suPay');
+      const chk = ensureChecking(); if (isFinite(bal) && Math.abs(bal) < 1e10) chk.opening = round2(bal);
+      if (pa > 0 && isDate(pay)) { const [freq, n] = (val('suFreq') || 'week:2').split(':'), o = { amount: pa, freq, interval: +n || 1, next: pay, anchor: freq === 'month' ? parseD(pay).getDate() : undefined }, ex = S().recurring.find(r => r.active && r.kind === 'income' && r.main);
+        if (ex) Object.assign(ex, o); else { const sal = S().categories.find(c => c.kind === 'income'); S().recurring.push(Object.assign({ id: uid(), main: true, name: 'Paycheck', kind: 'income', categoryId: sal && sal.id, accountId: chk.id, active: true }, o)); }
+        processRecurring(); }
+    }
+    wzSaveBills();
+    if ($('#suMonthly')) { const own = $('#wzOwnF') && !$('#wzOwnF').hidden || val('suMonthly') ? wzA(num('suMonthly')) : 0; if (own > 0) { f.costMode = 'manual'; f.monthly = own; } else f.costMode = 'budget'; }
+    const g = val('suGoal'); if (g && g !== 'amt' && +g > 0) { f.goalMode = 'months'; f.goalMonths = Math.min(600, Math.round(+g)); }
+    const sv = wzA(num('suSaved')); if (sv > 0 && !f.entries.length) f.entries.push({ id: uid(), date: today(), amount: sv, note: 'Starting balance', created: Date.now() });
+    if ($('#suContrib')) { const c = wzA(num('suContrib')); f.contrib.amount = c; if (!c) f.contrib.auto = false; }
+    fundSync();
+    if (full) { V.setup = true; save(); closeSheet(); NAV.tab = 'home'; NAV.view = null; render(); vib([15, 40, 15]); celebrate(); }
+    else { save(); closeSheet(); rerender(); vib(12); toast(f.costMode === 'budget' && f.monthly ? `Budget saved · a month costs ${money(f.monthly, { whole: true })}` : 'Budget saved'); }
   },
-  wzNext: () => { if (WZ >= 3) return ACT.setupSave(); WZ++; wzShow(); },
+  budgetSetup: () => setupSheet('budget'),
+  wzNext: () => { if (WZ >= WZN - 1) return ACT.setupSave(); WZ++; wzShow(); },
   wzBack: () => { if (WZ <= 0) return closeSheet(); WZ--; wzShow(); },
-  wzFreq: (d, el) => { $('#suFreq').value = d.f; $$('.wz-freq button').forEach(b => b.classList.toggle('on', b === el)); },
+  wzFreq: (d, el) => { $('#suFreq').value = d.f; $$('.wz-freq button').forEach(b => b.classList.toggle('on', b === el)); wzLive(); },
+  wzGoal: (d, el) => { $('#suGoal').value = d.n; $$('.wz-goal button').forEach(b => b.classList.toggle('on', b === el)); vib(4); wzLive(); },
+  wzOwn: () => { const fo = $('#wzOwnF'); fo.hidden = !fo.hidden; $('#wzOwnBtn').textContent = fo.hidden ? 'Rather type one number?' : 'Use my budget instead'; if (fo.hidden) $('#suMonthly').value = ''; else if (!/iP(hone|ad)/.test(navigator.userAgent || '')) { try { $('#suMonthly').focus({ preventScroll: true }); } catch (e) { } } wzLive(); wzFit(); },
+  wzSug: () => { const c = $('#suContrib'); if (c && WZC) { c.value = WZC.sug; WZT = true; wzLive(); } },
+  wzAddBill: () => { const l = $('#wbList'); if (!l) return; l.insertAdjacentHTML('beforeend', wzBill({ custom: true, em: '🧾', cat: '' })); wzFit(); const n = l.lastElementChild.querySelector('[data-bname]'); if (n && !/iP(hone|ad)/.test(navigator.userAgent || '')) { try { n.focus({ preventScroll: true }); } catch (e) { } } },
   obGo: d => { OB.held = true; clearInterval(OB.t); obSet(+d.i, true); },
   tour: () => { TOUR = true; OB.i = 0; OB.held = false; closeSheet(); render(); window.scrollTo(0, 0); },
   tourEnd: () => { TOUR = false; clearInterval(OB.t); NAV.view = null; NAV.tab = 'home'; render(); window.scrollTo(0, 0); },
@@ -2292,7 +2498,7 @@ function boot() {
   document.addEventListener('keydown', e => { const el = e.target; if (e.key !== 'Enter' || !el || !el.dataset || !el.dataset.enter) return; const f = ACT[el.dataset.enter]; if (!f) return; e.preventDefault(); f(el.dataset, el, e); });
   swipeInit();
   document.addEventListener('pointerdown', chartTip); document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) chartTip(e); }, { passive: true }); window.addEventListener('scroll', chartTipOff, { passive: true });
-  document.addEventListener('input', e => { const el = e.target; if (el.dataset.in === 'split') splitInput(el.dataset.k, el.value); else if (el.dataset.in === 'splitAmt') { SPL.amt = parseAmount(el.value) || 0; ['sp', 'iv', 'fd'].forEach(x => $('#sv-' + x).textContent = money(SPL.amt * SPL[x] / 100)); const b = $('#spBills'); if (b) { const nx = nextPayday(); const bills = sum(upcoming(today(), addDays(nx.date, -1)).filter(u => u.kind === 'expense'), u => u.amount); b.innerHTML = billsLine(SPL.amt * SPL.sp / 100, bills, nx.date); } $('[data-act="splitSave"]').textContent = 'Split ' + money(SPL.amt); } });
+  document.addEventListener('input', e => { const el = e.target; if (el.closest && el.closest('#wz')) { if (el.id === 'suContrib') WZT = true; wzLive(); return; } if (el.dataset.in === 'split') splitInput(el.dataset.k, el.value); else if (el.dataset.in === 'splitAmt') { SPL.amt = parseAmount(el.value) || 0; ['sp', 'iv', 'fd'].forEach(x => $('#sv-' + x).textContent = money(SPL.amt * SPL[x] / 100)); const b = $('#spBills'); if (b) { const nx = nextPayday(); const bills = sum(upcoming(today(), addDays(nx.date, -1)).filter(u => u.kind === 'expense'), u => u.amount); b.innerHTML = billsLine(SPL.amt * SPL.sp / 100, bills, nx.date); } $('[data-act="splitSave"]').textContent = 'Split ' + money(SPL.amt); } });
   document.addEventListener('change', e => { if (e.target.id === 'file') onFile(e.target.files[0]); if (CSV && e.target.dataset.in === 'csvAcc') { CSV.acc = e.target.value; csvSheet(); } if (CSV && e.target.dataset.in === 'csvCol') { CSV.map[e.target.dataset.k] = +e.target.value; csvSheet(); } if (e.target.dataset.in === 'invFreq') $('#iWhen').innerHTML = invWhen(e.target.value, {}); });
   let hiddenAt = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); flushIDB(); snapDaily(); } else { if (Date.now() - hiddenAt > 60000) maybeLock(); const n2 = processRecurring() + fProcessAuto(); if (n2) { save(); rerender(); } } });
   window.addEventListener('pagehide', flushIDB);
