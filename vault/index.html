@@ -97,6 +97,7 @@ body.notabs #tabs{display:none}
 #sheet{position:fixed;z-index:41;left:50%;bottom:0;width:min(100%,520px);max-height:92vh;overflow:auto;background:#0B0E13;border:1px solid color-mix(in srgb,var(--rim) 45%,transparent);border-bottom:0;border-radius:30px 30px 0 0;padding:10px 20px calc(var(--sab) + 22px);transform:translate(-50%,105%);transition:transform .38s cubic-bezier(.2,.9,.25,1.05)}
 #sheet.on{transform:translate(-50%,0)}
 #sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--mut);opacity:.5;margin:0 auto 14px}
+#sheet{overscroll-behavior:contain}#sheet .grab{position:relative;cursor:grab;touch-action:none}#sheet .grab::after{content:"";position:absolute;inset:-14px -70px}
 #sheet h3{margin:0 0 16px;font-size:18px;font-weight:750;text-align:center}
 .seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:4px;margin-bottom:16px}
 .seg button{flex:1;height:36px;border-radius:18px;font-weight:600;font-size:14px;color:var(--mut)}
@@ -2542,6 +2543,51 @@ function swipeGo(dir, inSheet, from, vx) {
   const i = TAB_ORDER.indexOf(NAV.tab), n = i + dir; if (i < 0 || n < 0 || n >= TAB_ORDER.length) return false;
   NAV.tab = TAB_ORDER[n]; NAV.allTx = false; render(); try { window.scrollTo(0, 0); } catch (e) { } if (swipeInit.land) swipeInit.land(dir, from, vx); else swipeAnim($('#app'), dir); vib(6); return true;
 }
+/* ---------- sheets: drag down to close, the sheet follows the finger ---------- */
+function sheetDragInit() {
+  const el = () => $('#sheet'), scr = () => $('#scrim');
+  const skip = t => t.closest && t.closest('input[type=range], .cats, .pills, .chart, .bv-h, [data-nodrag], textarea, select');
+  let d = null;
+  const can = () => { const s = el(); return s && s.classList.contains('on') && !s.classList.contains('wzs'); };
+  const start = (y, x, target, grab) => {
+    if (!can() || (!grab && skip(target))) return null;
+    const s = el(), r = s.getBoundingClientRect();
+    return { y0: y, x0: x, grab: grab || y - r.top < 56, h: Math.max(200, r.height), on: false, dead: false, top: s.scrollTop, h1: [[Date.now(), y]] };
+  };
+  const paint = y => { const s = el(); s.style.transition = 'none'; s.style.transform = `translate(-50%,${y.toFixed(1)}px)`; const sc = scr(); sc.style.transition = 'none'; sc.style.opacity = String(Math.max(0, 1 - y / d.h)); };
+  const move = (y, x, ev) => {
+    if (!d || d.dead) return;
+    const dy = y - d.y0, dx = x - d.x0;
+    if (!d.on) {
+      if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return;
+      if (Math.abs(dx) > Math.abs(dy) || dy < 0 || (!d.grab && el().scrollTop > 0)) { d.dead = true; return; }
+      d.on = true; d.y0 = y; const a = document.activeElement; if (a && a.blur && el().contains(a)) a.blur();
+    }
+    if (ev && ev.cancelable) ev.preventDefault();
+    const t = y - d.y0; d.h1.push([Date.now(), y]); if (d.h1.length > 6) d.h1.shift();
+    paint(t > 0 ? t : -Math.min(24, Math.sqrt(-t) * 2.2));
+  };
+  const end = y => {
+    const st = d; d = null; if (!st || !st.on) return;
+    const s = el(), sc = scr(), t = Math.max(0, y - st.y0), a = st.h1[0], v = (y - a[1]) / Math.max(1, Date.now() - a[0]);
+    const close = t > st.h * .28 || (v > .45 && t > 24);
+    if (close) {
+      const dur = Math.max(.16, Math.min(.34, (st.h - t) / Math.max(1.2, v * 1000) ));
+      s.style.transition = `transform ${dur.toFixed(2)}s cubic-bezier(.3,.8,.4,1)`; sc.style.transition = `opacity ${dur.toFixed(2)}s`; s.style.transform = ''; sc.style.opacity = '';
+      vib(5); closeSheet();
+    } else { s.style.transition = 'transform .42s cubic-bezier(.2,.9,.25,1.12)'; sc.style.transition = ''; s.style.transform = ''; sc.style.opacity = ''; }
+    clearTimeout(sheetDragInit.t); sheetDragInit.t = setTimeout(() => { s.style.transition = ''; sc.style.transition = ''; }, 460);
+  };
+  document.addEventListener('touchstart', e => { if (e.touches.length !== 1) { d = null; return; } const t = e.touches[0]; if (!e.target.closest || !e.target.closest('#sheet')) { d = null; return; } d = start(t.clientY, t.clientX, e.target, !!e.target.closest('.grab')); }, { passive: true });
+  document.addEventListener('touchmove', e => { if (!d || !e.touches[0]) return; move(e.touches[0].clientY, e.touches[0].clientX, e); }, { passive: false });
+  document.addEventListener('touchend', e => { if (!d) return; end(e.changedTouches[0].clientY); }, { passive: true });
+  document.addEventListener('touchcancel', () => { if (d && d.on) end(d.y0); d = null; }, { passive: true });
+  // mouse and pen: drag the handle (Mac, iPad with a trackpad)
+  document.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || !e.target.closest || !e.target.closest('#sheet .grab')) return; d = start(e.clientY, e.clientX, e.target, true); if (d) try { e.target.setPointerCapture(e.pointerId); } catch (x) { } });
+  document.addEventListener('pointermove', e => { if (e.pointerType === 'touch' || !d) return; move(e.clientY, e.clientX, null); });
+  document.addEventListener('pointerup', e => { if (e.pointerType === 'touch' || !d) return; end(e.clientY); });
+}
+
 function swipeInit() {
   let s = null; const app = () => $('#app');
   const still = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -2610,7 +2656,7 @@ function boot() {
   pressInit();
   $('#scrim').addEventListener('click', closeSheet);
   document.addEventListener('keydown', e => { const el = e.target; if (e.key !== 'Enter' || !el || !el.dataset || !el.dataset.enter) return; const f = ACT[el.dataset.enter]; if (!f) return; e.preventDefault(); f(el.dataset, el, e); });
-  swipeInit();
+  swipeInit(); sheetDragInit();
   document.addEventListener('pointerdown', chartTip); document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) chartTip(e); }, { passive: true }); window.addEventListener('scroll', chartTipOff, { passive: true });
   document.addEventListener('input', e => { const el = e.target; if (el.closest && el.closest('#wz')) { if (el.id === 'suContrib') WZT = true; wzLive(); return; } if (el.dataset.in === 'split') splitInput(el.dataset.k, el.value); else if (el.dataset.in === 'splitAmt') { SPL.amt = parseAmount(el.value) || 0; ['sp', 'iv', 'fd'].forEach(x => $('#sv-' + x).textContent = money(SPL.amt * SPL[x] / 100)); const b = $('#spBills'); if (b) { const nx = nextPayday(); const bills = sum(upcoming(today(), addDays(nx.date, -1)).filter(u => u.kind === 'expense'), u => u.amount); b.innerHTML = billsLine(SPL.amt * SPL.sp / 100, bills, nx.date); } $('[data-act="splitSave"]').textContent = 'Split ' + money(SPL.amt); } });
   document.addEventListener('change', e => { if (e.target.id === 'file') onFile(e.target.files[0]); if (CSV && e.target.dataset.in === 'csvAcc') { CSV.acc = e.target.value; csvSheet(); } if (CSV && e.target.dataset.in === 'csvCol') { CSV.map[e.target.dataset.k] = +e.target.value; csvSheet(); } if (e.target.dataset.in === 'invFreq') $('#iWhen').innerHTML = invWhen(e.target.value, {}); });
