@@ -665,6 +665,165 @@ html body #tabs .plus,html body[data-imm] #tabs .plus,html body[data-acc] #tabs 
 html body #tabs .plus svg{stroke:#111}
 html body #tabs .plus::after{color:#111}
 html body #tabs .plus:active{transform:scale(.94)}
+/* ===== setup v2: welcome + guided setup ===== */
+/* welcome */
+.ob .wl-brand{color:#D9D9DE;letter-spacing:.42em;font-size:10.5px;font-weight:650}
+.ob-h{font-weight:650;letter-spacing:-.05em;line-height:.98}
+.ob-h.gold span{background:linear-gradient(180deg,#FFFFFF 10%,#9C9CA3 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ob-s p{font-size:15px;line-height:1.5;color:rgba(235,235,245,.6);max-width:270px;text-shadow:none;letter-spacing:-.005em}
+.ob-dots{gap:6px;margin:22px 0 4px}
+.ob-dots button{width:auto;height:24px;padding:0}
+.ob-dots button i,.ob-dots button.on i{position:relative;width:22px;height:2.5px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden;transition:width .5s cubic-bezier(.25,1.2,.4,1),background .4s}
+.ob-dots button.on i{width:34px}
+.ob-dots button i::after{content:"";position:absolute;inset:0;border-radius:2px;background:#F2F2F4;transform:scaleX(0);transform-origin:left}
+.ob-dots button.on i::after{animation:obFill 4.6s linear both}
+.ob.held .ob-dots button.on i::after{animation:none;transform:none}
+@keyframes obFill{to{transform:scaleX(1)}}
+.ob .wl-cta{gap:4px;padding-top:18px}
+.ob .wl-main{height:56px;border-radius:28px;font-size:16px;font-weight:650;letter-spacing:-.01em;gap:10px}
+.ob .wl-main svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.ob .wl-main:active{transform:scale(.97)}
+.ob .wl-main:active svg{transform:translateX(3px)}
+.ob-alt{display:flex;align-items:center;justify-content:center;gap:0;margin-top:6px}
+.ob-alt i{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.28)}
+.ob-lk{height:44px;padding:0 14px;font-size:14px;font-weight:600;color:rgba(235,235,245,.72);letter-spacing:-.01em;transition:color .2s}
+.ob-lk:active{color:#fff}
+.ob .wl-foot{font-size:11px;color:rgba(235,235,245,.38);margin-top:8px;letter-spacing:.01em}
+
+/* setup sheet */
+#sheet.wzs{background:radial-gradient(130% 55% at 50% -8%,rgba(255,255,255,.075),rgba(255,255,255,0) 62%),radial-gradient(90% 50% at 85% 110%,rgba(255,138,61,.07),rgba(255,138,61,0) 70%),#09090A}
+#sheet.wzs::-webkit-scrollbar{display:none}
+.wz{--wink:#F5F5F7;--wmut:rgba(235,235,245,.56);--whair:rgba(255,255,255,.1);--wember:#FF8A3D}
+.wz-top{display:flex;align-items:center;gap:14px;margin:4px 0 26px;min-height:40px}
+#sheet .wz .wz-back{width:40px;height:40px;flex:none;border-radius:50%;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:var(--wink);transition:background .2s,transform .2s}
+#sheet .wz .wz-back:active{transform:scale(.92);background:rgba(255,255,255,.12)}
+#sheet .wz .wz-back svg{width:19px;height:19px}
+#sheet .wz .wz-back.x svg{width:16px;height:16px}
+.wz-seg{flex:1;display:flex;gap:5px;align-items:center}
+.wz-seg i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.wz-seg i::after{content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,#FFFFFF,#BDBDC3);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.25,1,.35,1)}
+.wz-seg i.done::after,.wz-seg i.on::after{transform:scaleX(1)}
+.wz-seg i.on{box-shadow:0 0 12px rgba(255,255,255,.28)}
+.wz-n{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wz-skip{height:40px;padding:0 4px 0 6px;font-size:14px;font-weight:600;color:var(--wmut);transition:color .2s}
+.wz-skip:active{color:#fff}
+.wz-view{margin-bottom:8px}
+.wz-p{min-height:300px}
+.wz-p:not(.on){opacity:0}
+.wz-p.on>*{animation:wzIn .6s cubic-bezier(.2,.85,.25,1) both}
+.wz-p.on>:nth-child(2){animation-delay:.04s}
+.wz-p.on>:nth-child(3){animation-delay:.08s}
+.wz-p.on>:nth-child(4){animation-delay:.13s}
+.wz-p.on>:nth-child(n+5){animation-delay:.18s}
+@keyframes wzIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wz-eye{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:650;letter-spacing:.2em;text-transform:uppercase;color:var(--wmut)}
+.wz-eye b{font-weight:650;color:var(--wink);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.wz-eye b::after{content:"";display:inline-block;width:16px;height:1px;margin-left:10px;vertical-align:middle;background:rgba(255,255,255,.3)}
+#sheet .wz-p h3{font-size:32px!important;font-weight:650!important;letter-spacing:-.045em;line-height:1.06;margin:14px 0 8px!important;color:var(--wink)}
+.wz-p p{font-size:15px;line-height:1.45;color:var(--wmut);margin:0 0 30px;letter-spacing:-.005em}
+/* big boxless inputs */
+#sheet .wz .wz-in{height:auto;padding:6px 0 14px;border:0;border-radius:0;background:none;box-shadow:inset 0 -1px 0 var(--whair);font-size:44px;font-weight:600;letter-spacing:-.045em;text-align:left;color:var(--wink);font-variant-numeric:tabular-nums;transition:box-shadow .3s}
+#sheet .wz .wz-in::placeholder{color:rgba(235,235,245,.22)}
+#sheet .wz .wz-in:focus{box-shadow:inset 0 -1.5px 0 rgba(255,255,255,.85)}
+.wz label.f{background:none;margin:0 0 6px;font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--wmut)}
+#sheet .wz .wz-two{gap:22px;margin-bottom:26px}
+#sheet .wz .wz-two .in,#sheet .wz .wm-ownf .in{height:52px;padding:0;border:0;border-radius:0;background:none;box-shadow:inset 0 -1px 0 var(--whair);font-size:22px;font-weight:600;letter-spacing:-.03em;color:var(--wink);font-variant-numeric:tabular-nums;color-scheme:dark;transition:box-shadow .3s}
+#sheet .wz .wz-two .in:focus{box-shadow:inset 0 -1.5px 0 rgba(255,255,255,.85)}
+#sheet .wz .wz-two .in::placeholder{color:rgba(235,235,245,.22)}
+.wf-now{height:52px;display:flex;align-items:center;font-size:22px;font-weight:600;letter-spacing:-.03em;color:var(--wink);box-shadow:inset 0 -1px 0 var(--whair);font-variant-numeric:tabular-nums}
+/* segmented controls: pay frequency + goal */
+#sheet .wz .wz-freq,#sheet .wz .wz-goal{display:flex;flex-wrap:nowrap;gap:2px;padding:3px;margin:0 0 22px;border-radius:16px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#sheet .wz .wz-freq button,#sheet .wz .wz-goal button{flex:1 1 0;min-width:0;height:42px;padding:0 6px;border:0;border-radius:13px;background:none;box-shadow:none;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--wmut);white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
+#sheet .wz .wz-freq button.on,#sheet .wz .wz-goal button.on{background:linear-gradient(180deg,#FFFFFF,#D6D6DB);color:#0B0B0C;box-shadow:0 6px 16px -8px rgba(0,0,0,.9),inset 0 -1px 0 rgba(0,0,0,.08)}
+#sheet .wz .wz-goal{flex-wrap:wrap}
+#sheet .wz .wz-goal button{min-width:54px}
+/* bill + everyday rows: hairline list, line icons */
+.wb-h{padding:0 0 10px 46px;font-size:10.5px;letter-spacing:.16em;color:rgba(235,235,245,.42)}
+.wb-list{gap:0}
+.wb{min-height:60px;padding:8px 0;border-radius:0;background:none!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.07)!important;grid-template-columns:34px minmax(0,1fr) 92px 46px;gap:10px}
+.wb.d2{grid-template-columns:34px minmax(0,1fr) 110px}
+.wb-e{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);color:rgba(235,235,245,.62);font-size:16px;transition:background .35s,color .35s,box-shadow .35s}
+.wb-e svg{width:18px;height:18px;stroke-width:1.7}
+.wb.has .wb-e{background:linear-gradient(180deg,#FFFFFF,#CFCFD5);color:#0B0B0C;box-shadow:0 6px 14px -8px rgba(255,255,255,.5)}
+.wb-n{font-size:15.5px;font-weight:550;color:rgba(235,235,245,.78);transition:color .3s}
+.wb.has .wb-n{color:var(--wink)}
+#sheet .wz .wb input{height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.045);font-size:16.5px;font-weight:600;letter-spacing:-.02em;color:var(--wink);padding:0 10px;transition:background .25s,box-shadow .25s}
+#sheet .wz .wb input::placeholder{color:rgba(235,235,245,.26)}
+#sheet .wz .wb input:focus{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+#sheet .wz .wb .wb-d{padding:0 2px}
+#sheet .wz .wb .wb-name{background:none;padding:0;font-size:15.5px}
+#sheet .wz .wb .wb-name:focus{box-shadow:none;background:none}
+.wb-h{grid-template-columns:minmax(0,1fr) 92px 46px;gap:10px}
+.wb-h.d2{grid-template-columns:minmax(0,1fr) 110px}
+.wb-add{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;font-size:14.5px;font-weight:600;color:var(--wink)}
+.wb-add svg{width:16px;height:16px;padding:5px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.08)}
+.wb-more{color:var(--wmut)}
+.wz-sum{margin-top:22px;padding:0;border:0;font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--wmut);align-items:center}
+.wz-sum b{font-size:24px;font-weight:650;letter-spacing:-.04em;text-transform:none}
+/* month total */
+.wm{text-align:left;padding:0}
+.wm-v{display:block;font-size:64px;font-weight:650;letter-spacing:-.06em;line-height:1;background:linear-gradient(180deg,#FFFFFF 20%,#A2A2A9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm-l{font-size:13.5px;color:var(--wmut);margin-top:10px}
+.wm-bar{height:6px;border-radius:3px;margin:26px 0 14px;gap:3px}
+.wm-bar .b{background:linear-gradient(90deg,#FFFFFF,#C9C9CF);border-radius:3px}
+.wm-bar .d{background:linear-gradient(90deg,#FFB070,var(--wember));border-radius:3px}
+.wm-leg{justify-content:flex-start;gap:22px;font-size:13.5px;color:var(--wmut)}
+.wm-leg i{width:7px;height:7px;background:#F2F2F4}
+.wm-leg i.d{background:var(--wember)}
+.wm-rows{margin-top:28px;border-radius:0;background:none;box-shadow:none;border-top:1px solid rgba(255,255,255,.07)}
+.wm-row{padding:15px 0;font-size:15px;color:var(--wmut);border-bottom:1px solid rgba(255,255,255,.07)}
+.wm-row+.wm-row{border-top:0}
+.wm-row b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.wm-row b.pos{color:#7BE7B6}.wm-row b.neg{color:#FF8A7A}
+.wm-own{margin:18px 0 0;color:var(--wink);font-weight:600;font-size:14px}
+/* fund */
+.wf-goal{display:block;padding:4px 0 0;margin:0 0 26px;border-radius:0;background:none;box-shadow:none;font-size:13px;color:var(--wmut)}
+.wf-goal b{display:block;margin-top:6px;font-size:52px;font-weight:650;letter-spacing:-.055em;line-height:1;background:linear-gradient(180deg,#FFFFFF 20%,#A2A2A9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wf-hint{color:var(--wmut);font-size:13.5px}
+.wf-hint .link{color:var(--wink)}
+.wf-eta{font-size:15px;font-weight:600;color:var(--wink);margin-top:14px}
+/* pinned action */
+.wz-foot{position:sticky;bottom:0;margin:0 -20px;padding:22px 20px calc(var(--sab) + 22px);background:linear-gradient(180deg,rgba(9,9,10,0),rgba(9,9,10,.92) 38%,#09090A);z-index:2}
+#sheet .wz .wz-foot .btn{height:58px;border-radius:29px;font-size:16px;font-weight:650;letter-spacing:-.01em;transition:transform .2s,filter .2s}
+#sheet .wz .wz-foot .btn:active{transform:scale(.97);filter:brightness(.92)}
+/* iPhone: setup fills the screen */
+@media (max-width:739px){
+  #sheet.wzs{top:0;bottom:0;height:100%;max-height:none;width:100%;border-radius:0;border:0;padding:calc(var(--sat) + 10px) 22px 0;transform:translate(-50%,4%);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.2,.9,.2,1),opacity .4s ease;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  #sheet.wzs.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  #sheet.wzs .grab{display:none}
+  #sheet.wzs .wz{min-height:100%;display:flex;flex-direction:column}
+  #sheet.wzs .wz-view{flex:1 0 auto;margin:0 -22px 8px}
+  #sheet.wzs .wz-p{padding:0 22px}
+  #sheet.wzs .wz-foot{margin:auto -22px 0;padding-left:22px;padding-right:22px}
+}
+@media (max-width:360px){
+  #sheet .wz-p h3{font-size:28px!important}
+  #sheet .wz .wz-in{font-size:38px}
+  .wb{grid-template-columns:30px minmax(0,1fr) 84px 42px;gap:8px}
+  .wb-h{grid-template-columns:minmax(0,1fr) 84px 42px;gap:8px;padding-left:38px}
+  .wb-e{width:30px;height:30px}
+}
+/* iPad + Mac: centred card, same language, roomier */
+@media (min-width:740px){
+  #sheet.wzs{padding:22px 40px 0}
+  #sheet.wzs .wz-view{margin:0 -40px 8px}
+  #sheet.wzs .wz-p{padding:0 40px}
+  #sheet.wzs .wz-p h3{font-size:38px!important;margin-top:16px!important}
+  #sheet.wzs .wz-p p{font-size:16px;margin-bottom:32px}
+  #sheet.wzs .wz .wz-in{height:auto;font-size:54px}
+  #sheet.wzs .wb{grid-template-columns:38px minmax(0,1fr) 150px 70px;min-height:64px;padding:9px 0}
+  #sheet.wzs .wb.d2{grid-template-columns:38px minmax(0,1fr) 170px}
+  #sheet.wzs .wb-h{grid-template-columns:minmax(0,1fr) 150px 70px;padding:0 0 10px 48px}
+  #sheet.wzs .wb-h.d2{grid-template-columns:minmax(0,1fr) 170px}
+  #sheet.wzs .wb-e{width:38px;height:38px;border-radius:12px}
+  #sheet.wzs .wb input{height:44px;font-size:17px}
+  #sheet.wzs .wm-v{font-size:80px}
+  #sheet.wzs .wf-goal b{font-size:64px}
+  #sheet.wzs .wz-foot{bottom:0;margin:0 -40px;padding:22px 40px 28px;border-radius:0 0 34px 34px}
+  #sheet.wzs .wz-foot .btn{height:58px}
+  .ob-s p{font-size:17px;max-width:420px}
+}
+@media (prefers-reduced-motion:reduce){.wz-p.on>*,.ob-dots button.on i::after{animation:none!important}.ob-dots button.on i::after{transform:none}}
 </style></head><body>
 <script>'use strict';
 /* ===== utilities ===== */
@@ -1383,7 +1542,26 @@ const ICON = {
   plus: SV('<path d="M12 5v14M5 12h14"/>'),
   back: SV('<path d="M15 18l-6-6 6-6"/>'),
   check: SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  close: SV('<path d="M6 6l12 12M18 6L6 18"/>'),
+  arrow: SV('<path d="M5 12h14M13 6l6 6-6 6"/>'),
 };
+const WZI = {
+  Rent: '<path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/>',
+  Utilities: '<path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12z"/>',
+  'Phone & Internet': '<path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.2 13a8.5 8.5 0 0 1 11.6 0"/><path d="M9.4 16.4a4 4 0 0 1 5.2 0"/><circle cx="12" cy="19.5" r=".6"/>',
+  Transport: '<path d="M5 16.5V12l2-5h10l2 5v4.5"/><path d="M3.5 12h17v4.5h-17z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/>',
+  Insurance: '<path d="M12 3.5l7.5 3v5.5c0 4.6-3.2 7.4-7.5 8.5-4.3-1.1-7.5-3.9-7.5-8.5V6.5z"/>',
+  Subscriptions: '<rect x="3.5" y="5.5" width="17" height="12" rx="2.5"/><path d="M10.5 9l4 2.5-4 2.5z"/><path d="M8 20.5h8"/>',
+  Groceries: '<path d="M4 5h2l2 10h10l2-7H7"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/>',
+  Gas: '<path d="M5 20.5V5a1.5 1.5 0 0 1 1.5-1.5h6A1.5 1.5 0 0 1 14 5v15.5"/><path d="M3.5 20.5h12"/><path d="M5 10h9"/><path d="M14 8.5l3 2.5v6a1.5 1.5 0 0 0 3 0V9l-2.5-2.5"/>',
+  'Dining Out': '<path d="M7 3.5V11a2 2 0 0 1-2 2v7.5"/><path d="M4.5 3.5V8M9.5 3.5V8a2.5 2.5 0 0 1-2.5 2.5"/><path d="M17.5 20.5v-17c-2.5 1-3.5 4-3.5 7.5h3.5"/>',
+  Coffee: '<path d="M4.5 9h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.8"/><path d="M8.5 3.5v2.5M12.5 3.5v2.5"/>',
+  Shopping: '<path d="M5 8h14l-1 12.5H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>',
+  Entertainment: '<path d="M4 7.5h16v3a2 2 0 0 0 0 3v3H4v-3a2 2 0 0 0 0-3z"/><path d="M14 7.5v9" stroke-dasharray="1.6 2"/>',
+  Other: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
+  bill: '<path d="M6.5 3.5h11v17l-2.2-1.5-2 1.5-1.8-1.5-2 1.5-2-1.5-1 1z"/><path d="M9.5 8.5h5M9.5 12h5"/>',
+};
+const wzIco = (c, em, custom) => `<span class="wb-e" aria-hidden="true">${custom ? SV(WZI.bill) : WZI[c] ? SV(WZI[c]) : esc(em || '•')}</span>`;
 const COL = { spend: ['#38C8FF', '#1E8CFF'], invest: ['#3FF2B0', '#14C98A'], fund: ['#FFC23D', '#FF8A1F'], gold: ['#F4F4F6', '#8E8E95'] };
 const m = (v, o) => `<span class="amt" data-n="${+v || 0}"${o ? ` data-o='${JSON.stringify(o)}'` : ''}>${money(v, o)}</span>`;
 let lastScreen = '';
@@ -1508,16 +1686,16 @@ function obArt(i) {
 }
 function welcome() {
   const SL = [
-    ['Your money,', 'one vault.', 'Spend, invest and save in one calm place.', 'gold'],
-    ['Know what’s', 'safe to spend.', 'One number for today. It counts down to payday.', 'silver'],
-    ['Make investing', 'a habit.', 'Check in, keep the streak, watch it grow.', 'emerald'],
+    ['Your money,', 'one vault.', 'Spend, invest and save in one place.', 'gold'],
+    ['Know what’s', 'safe to spend.', 'One number for today, counting down to payday.', 'silver'],
+    ['Make investing', 'a habit.', 'Check in. Keep the streak. Watch it grow.', 'emerald'],
     ['Buy your', 'freedom.', 'See how many months you could walk away.', 'ember'],
-    ['Private', 'by design.', 'No bank login. Your numbers stay on this phone.', 'silver']];
+    ['Private', 'by design.', 'No bank login. It all stays on this device.', 'silver']];
   const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const cta = TOUR ? `<button class="btn gold wl-main" data-act="tourEnd">Back to my vault</button>`
     : `<button class="btn gold wl-main" data-act="setupFresh">Get started${arrow}</button>
-  <div class="ob-alt"><button class="btn ghost" data-act="demoOn">Look around first</button><button class="btn ghost" data-act="moveinStart">Move in my apps</button></div>`;
-  return `<div class="ob wl">
+  <div class="ob-alt"><button class="ob-lk" data-act="demoOn">Try a demo</button><i aria-hidden="true"></i><button class="ob-lk" data-act="moveinStart">Move in my apps</button></div>`;
+  return `<div class="ob wl${OB.held || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? ' held' : ''}">
   <div class="wl-top ob-top"><span class="wl-brand">VAULT HUB</span></div>
   <div class="ob-track" id="obTrack" data-noswipe role="region" aria-roledescription="carousel" aria-label="What Vault Hub does">${SL.map((s, i) => `<section class="ob-s ${i === OB.i ? 'on' : ''}" data-i="${i}" aria-label="${i + 1} of 5"><div class="ob-hero">${i === 0 ? '<div class="wl-glow"></div>' : ''}${obArt(i)}</div><div class="ob-tx"><h2 class="wl-h ob-h ${s[3]}">${s[0]}<br><span>${s[1]}</span></h2><p>${s[2]}</p></div></section>`).join('')}</div>
   <div class="ob-dots" role="tablist">${SL.map((s, i) => `<button class="${i === OB.i ? 'on' : ''}" data-act="obGo" data-i="${i}" aria-label="Card ${i + 1}"><i></i></button>`).join('')}</div>
@@ -1537,7 +1715,7 @@ function obBind() {
   clearInterval(OB.t); const tr = $('#obTrack'); if (!tr) return;
   if (tr.clientWidth && OB.i) tr.scrollLeft = OB.i * tr.clientWidth;
   let raf = 0; tr.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const w = tr.clientWidth || 1, i = Math.round(tr.scrollLeft / w); if (i !== OB.i) { obSet(i); vib(4); } }); }, { passive: true });
-  const hold = () => { OB.held = true; clearInterval(OB.t); }; tr.addEventListener('pointerdown', hold, { passive: true }); tr.addEventListener('touchstart', hold, { passive: true });
+  const hold = () => { OB.held = true; clearInterval(OB.t); const o = $('.ob'); if (o) o.classList.add('held'); }; tr.addEventListener('pointerdown', hold, { passive: true }); tr.addEventListener('touchstart', hold, { passive: true });
   if (OB.held || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   OB.t = setInterval(() => { if (!$('#obTrack')) { clearInterval(OB.t); return; } if (document.hidden || $('#sheet').classList.contains('on')) return; obSet((OB.i + 1) % 5, true); }, 4600);
 }
@@ -1551,46 +1729,45 @@ function wzBillRows() {
   const other = billRecs().filter(r => !used.has(r.id));
   return { rows, other: { n: other.length, total: round2(sum(other, monthlyOf)) } };
 }
-const wzBill = o => `<div class="wb${o.amt ? ' has' : ''}" data-bill${o.custom ? ' data-custom="1"' : ''} data-cat="${esc(o.cat || '')}" data-em="${o.em}" data-rid="${o.rid || ''}" data-nm="${esc(o.nm || '')}"><span class="wb-e">${o.em}</span>${o.custom ? `<input class="wb-name" data-bname placeholder="Bill name" maxlength="40" aria-label="Bill name">` : `<span class="wb-n">${esc(o.label)}</span>`}<input class="wb-a" data-bamt inputmode="decimal" placeholder="$0" value="${o.amt || ''}" aria-label="${esc(o.label || 'Bill')} each month"><input class="wb-d" data-bday inputmode="numeric" maxlength="2" placeholder="Day" value="${o.day || ''}" aria-label="${esc(o.label || 'Bill')} due day"></div>`;
-const wzDay = o => `<div class="wb d2${o.amt ? ' has' : ''}" data-dayrow data-cat="${esc(o.cat)}" data-em="${o.em}" data-nat="${o.nat || 'want'}"><span class="wb-e">${o.em}</span><span class="wb-n">${esc(o.label)}</span><input class="wb-a" data-bamt inputmode="decimal" placeholder="$0" value="${o.amt || ''}" aria-label="${esc(o.label)} each month"></div>`;
+const wzBill = o => `<div class="wb${o.amt ? ' has' : ''}" data-bill${o.custom ? ' data-custom="1"' : ''} data-cat="${esc(o.cat || '')}" data-em="${o.em}" data-rid="${o.rid || ''}" data-nm="${esc(o.nm || '')}">${wzIco(o.cat, o.em, o.custom)}${o.custom ? `<input class="wb-name" data-bname placeholder="Bill name" maxlength="40" aria-label="Bill name">` : `<span class="wb-n">${esc(o.label)}</span>`}<input class="wb-a" data-bamt inputmode="decimal" placeholder="$0" value="${o.amt || ''}" aria-label="${esc(o.label || 'Bill')} each month"><input class="wb-d" data-bday inputmode="numeric" maxlength="2" placeholder="–" value="${o.day || ''}" aria-label="${esc(o.label || 'Bill')} due day"></div>`;
+const wzDay = o => `<div class="wb d2${o.amt ? ' has' : ''}" data-dayrow data-cat="${esc(o.cat)}" data-em="${o.em}" data-nat="${o.nat || 'want'}">${wzIco(o.cat, o.em)}<span class="wb-n">${esc(o.label)}</span><input class="wb-a" data-bamt inputmode="decimal" placeholder="$0" value="${o.amt || ''}" aria-label="${esc(o.label)} each month"></div>`;
 function setupSheet(mode) {
   WZM = mode === 'budget' ? 'budget' : 'full'; WZ = 0; WZT = false; WZC = null;
-  const f = F(), full = WZM === 'full', step = (i, title, sub, body) => `<section class="wz-p ${i ? '' : 'on'}" data-i="${i}" ${i ? 'inert' : ''}><h3>${title}</h3><p>${sub}</p>${body}</section>`;
+  const f = F(), full = WZM === 'full', step = (i, title, sub, body, eye) => `<section class="wz-p ${i ? '' : 'on'}" data-i="${i}" ${i ? 'inert' : ''}><div class="wz-eye"><b>${String(i + 1).padStart(2, '0')}</b>${eye}</div><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ''}${body}</section>`;
   const steps = [];
   if (full) {
     const mp = S().recurring.find(r => r.active && r.kind === 'income' && r.main), fq = mp ? mp.freq + ':' + (+mp.interval || 1) : 'week:2';
-    steps.push(['What should we call you?', 'Optional. It’s only shown to you.', `<input class="in wz-in" id="suName" value="${esc(V.name || '')}" autocomplete="given-name" placeholder="First name" data-enter="wzNext" enterkeyhint="next">`]);
-    steps.push(['What’s in checking right now?', 'Your starting point for safe to spend.', `<input class="in wz-in" id="suBal" inputmode="decimal" placeholder="$0" data-enter="wzNext" enterkeyhint="next">`]);
-    steps.push(['When do you get paid?', 'Safe to spend counts down to it.', `<div class="two"><div><label class="f">Next payday</label><input class="in" id="suPay" type="date" value="${mp ? mp.next : addDays(today(), 7)}"></div><div><label class="f">Paycheck</label><input class="in" id="suAmt" inputmode="decimal" placeholder="$0" value="${mp ? mp.amount : ''}"></div></div>
-  <label class="f">How often</label><div class="pills wz-freq">${[['week:2', 'Every 2 weeks'], ['week:1', 'Weekly'], ['month:1', 'Monthly']].map(([v, l]) => `<button class="${v === fq ? 'on' : ''}" data-act="wzFreq" data-f="${v}">${l}</button>`).join('')}</div><input type="hidden" id="suFreq" value="${['week:2', 'week:1', 'month:1'].includes(fq) ? fq : 'week:2'}">`]);
+    steps.push(['What should we call you?', 'Only you see it.', `<input class="in wz-in" id="suName" value="${esc(V.name || '')}" autocomplete="given-name" placeholder="First name" data-enter="wzNext" enterkeyhint="next">`, 'You']);
+    steps.push(['What’s in checking?', 'Your starting point for safe to spend.', `<input class="in wz-in" id="suBal" inputmode="decimal" placeholder="$0" data-enter="wzNext" enterkeyhint="next">`, 'Checking']);
+    steps.push(['When’s payday?', 'Safe to spend counts down to it.', `<div class="two wz-two"><div><label class="f">Next payday</label><input class="in" id="suPay" type="date" value="${mp ? mp.next : addDays(today(), 7)}"></div><div><label class="f">Paycheck</label><input class="in" id="suAmt" inputmode="decimal" placeholder="$0" value="${mp ? mp.amount : ''}"></div></div>
+  <label class="f">How often</label><div class="pills wz-freq">${[['week:2', 'Every 2 weeks'], ['week:1', 'Weekly'], ['month:1', 'Monthly']].map(([v, l]) => `<button class="${v === fq ? 'on' : ''}" data-act="wzFreq" data-f="${v}">${l}</button>`).join('')}</div><input type="hidden" id="suFreq" value="${['week:2', 'week:1', 'month:1'].includes(fq) ? fq : 'week:2'}">`, 'Payday']);
   }
   const br = wzBillRows();
-  steps.push(['Your monthly bills', 'Same amount each month. Skip what you don’t have.', `<div class="wb-h"><span>Each month</span><span>Due day</span></div><div class="wb-list" id="wbList">${br.rows.map(wzBill).join('')}</div>
-  <button class="link wb-add" data-act="wzAddBill">+ Add another bill</button>${br.other.n ? `<div class="wb-more">Plus ${money(br.other.total, { whole: true })} a month from ${br.other.n} other bill${br.other.n === 1 ? '' : 's'} you already track.</div>` : ''}
-  <div class="wz-sum"><span>Bills</span><b id="wbSum">$0</b></div>`]);
+  steps.push(['Your monthly bills', 'Skip what you don’t have.', `<div class="wb-h"><span>Monthly</span><span>Due</span></div><div class="wb-list" id="wbList">${br.rows.map(wzBill).join('')}</div>
+  <button class="link wb-add" data-act="wzAddBill">${ICON.plus}Add a bill</button>${br.other.n ? `<div class="wb-more">Plus ${money(br.other.total, { whole: true })} a month from ${br.other.n} other bill${br.other.n === 1 ? '' : 's'} you already track.</div>` : ''}
+  <div class="wz-sum"><span>Bills</span><b id="wbSum">$0</b></div>`, 'Bills']);
   const dset = new Set(DAY_P.map(d => d[0])), bset = new Set(BILL_P.map(b => b[0]));
   const drows = DAY_P.map(([c, em, label, nat]) => { const x = S().categories.find(y => y.kind === 'expense' && y.name === c); return { cat: c, em: x ? x.emoji : em, label, nat, amt: x && +x.budget > 0 ? x.budget : '' }; });
   for (const c of S().categories) if (c.kind === 'expense' && !c.hidden && +c.budget > 0 && !dset.has(c.name) && !bset.has(c.name)) drows.push({ cat: c.name, em: c.emoji || '📦', label: c.name, nat: c.nature, amt: c.budget });
-  steps.push(['Everyday spending', 'A rough monthly guess is perfect. You can fine-tune it later.', `<div class="wb-h d2"><span>Each month</span></div><div class="wb-list">${drows.map(wzDay).join('')}</div><div class="wz-sum"><span>Everyday</span><b id="wdSum">$0</b></div>`]);
+  steps.push(['Everyday spending', 'A rough guess is perfect.', `<div class="wb-h d2"><span>Monthly</span></div><div class="wb-list">${drows.map(wzDay).join('')}</div><div class="wz-sum"><span>Everyday</span><b id="wdSum">$0</b></div>`, 'Everyday']);
   const was = f.costMode === 'manual' && f.monthly > 0 ? f.monthly : 0;
-  steps.push(['What a month of life costs', 'Bills plus everyday spending. Your FU Fund counts freedom in these months.', `<div class="wm"><div class="wm-v" id="wmTotal">$0</div><div class="wm-l" id="wmL">a month</div>
+  steps.push(['What a month costs', 'Your FU Fund counts freedom in these months.', `<div class="wm"><div class="wm-v" id="wmTotal">$0</div><div class="wm-l" id="wmL">a month</div>
   <div class="wm-bar" id="wmBar"><i class="b" id="wmB"></i><i class="d" id="wmD"></i></div>
   <div class="wm-leg"><span><i class="b"></i>Bills <b id="wmBills">$0</b></span><span><i class="d"></i>Everyday <b id="wmDaily">$0</b></span></div></div>
   <div class="wm-rows" id="wmRows"></div>${was ? `<div class="wb-more" style="text-align:center">You typed ${money(was, { whole: true })} before. Your budget replaces it.</div>` : ''}
   <button class="link wm-own" data-act="wzOwn" id="wzOwnBtn">Rather type one number?</button>
-  <div class="wm-ownf" id="wzOwnF" hidden><input class="in wz-in" id="suMonthly" inputmode="decimal" placeholder="$2,500" enterkeyhint="done"><div class="note" style="text-align:center">This number replaces your budget total for the FU Fund.</div></div>`]);
+  <div class="wm-ownf" id="wzOwnF" hidden><input class="in wz-in" id="suMonthly" inputmode="decimal" placeholder="$2,500" enterkeyhint="done"></div>`, 'Your month']);
   const gm = f.goalMode === 'amount' && f.goalAmount > 0 ? 'amt' : String(f.goalMonths > 0 ? f.goalMonths : 6), chips = [3, 6, 12, 24].map(String);
   if (gm !== 'amt' && !chips.includes(gm)) chips.push(gm); chips.sort((a, b) => a - b); if (gm === 'amt') chips.push('amt');
-  steps.push(['Your FU Fund', 'How many months of life do you want saved?', `<div class="wz-goal">${chips.map(c => `<button class="${c === gm ? 'on' : ''}" data-act="wzGoal" data-n="${c}">${c === 'amt' ? money(f.goalAmount, { whole: true, compact: f.goalAmount >= 100000 }) : c + ' mo'}</button>`).join('')}</div><input type="hidden" id="suGoal" value="${gm}">
+  steps.push(['Your FU Fund', 'How many months of freedom?', `<div class="wz-goal">${chips.map(c => `<button class="${c === gm ? 'on' : ''}" data-act="wzGoal" data-n="${c}">${c === 'amt' ? money(f.goalAmount, { whole: true, compact: f.goalAmount >= 100000 }) : c + ' mo'}</button>`).join('')}</div><input type="hidden" id="suGoal" value="${gm}">
   <div class="wf-goal"><span id="wfGoalL">Goal</span><b id="wfGoal">$0</b></div>
-  ${f.entries.length ? `<div class="wb-more">You have ${money(fBal(), { whole: true })} in it now.</div>` : `<label class="f">Already saved</label><input class="in" id="suSaved" inputmode="decimal" placeholder="$0">`}
-  <label class="f">Add each month</label><input class="in" id="suContrib" inputmode="decimal" placeholder="$0" value="${f.contrib.amount || ''}">
-  <div class="wf-hint" id="wfHint"></div><div class="wf-eta" id="wfEta"></div>`]);
+  <div class="two wz-two">${f.entries.length ? `<div><label class="f">In it now</label><div class="wf-now">${money(fBal(), { whole: true })}</div></div>` : `<div><label class="f">Already saved</label><input class="in" id="suSaved" inputmode="decimal" placeholder="$0"></div>`}
+  <div><label class="f">Add each month</label><input class="in" id="suContrib" inputmode="decimal" placeholder="$0" value="${f.contrib.amount || ''}"></div></div>
+  <div class="wf-hint" id="wfHint"></div><div class="wf-eta" id="wfEta"></div>`, 'FU Fund']);
   WZN = steps.length;
-  sheet(`<div class="wz" id="wz" data-mode="${WZM}"><div class="wz-top"><button class="back wz-back" data-act="wzBack" aria-label="Back">${ICON.back}</button><div class="wz-bar"><i id="wzBar" style="width:${100 / WZN}%"></i></div><span class="wz-n" id="wzN">1 of ${WZN}</span></div>
+  sheet(`<div class="wz" id="wz" data-mode="${WZM}"><div class="wz-top"><button class="back wz-back" data-act="wzBack" aria-label="Back">${ICON.back}</button><div class="wz-seg" aria-hidden="true">${steps.map((s, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div><span class="wz-n" id="wzN">1 of ${WZN}</span>${full ? '<button class="wz-skip" data-act="wzNext" data-skip="1">Skip</button>' : ''}</div>
   <div class="wz-view"><div class="wz-panes" id="wzPanes">${steps.map((s, i) => step(i, ...s)).join('')}</div></div>
-  <button class="btn gold" id="wzGo" data-act="wzNext">Next</button><button class="btn gold" id="wzDone" data-act="setupSave" hidden>${full ? 'Open my vault' : 'Save my budget'}</button>
-  ${full ? '<button class="link wz-skip" data-act="wzNext" data-skip="1">Skip for now</button>' : ''}<div class="note" style="text-align:center">${full ? 'You can change all of this later in Settings.' : 'Your FU Fund updates as soon as you save.'}</div></div>`);
+  <div class="wz-foot"><button class="btn gold" id="wzGo" data-act="wzNext">Continue</button><button class="btn gold" id="wzDone" data-act="setupSave" hidden>${full ? 'Open my vault' : 'Save my budget'}</button></div></div>`);
   wzMode(true); wzShow(); wzLive();
 }
 function wzMode(on) {
@@ -1602,8 +1779,8 @@ function wzShow() {
   const p = $('#wzPanes'); if (!p) return;
   p.style.transform = `translate3d(${-WZ * 100}%,0,0)`;
   $$('.wz-p').forEach(s => { const on = +s.dataset.i === WZ; s.classList.toggle('on', on); if (on) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
-  $('#wzBar').style.width = ((WZ + 1) * 100 / WZN) + '%'; $('#wzN').textContent = `${WZ + 1} of ${WZN}`;
-  $('.wz-back').style.visibility = WZ || WZM === 'budget' ? 'visible' : 'hidden';
+  $$('.wz-seg i').forEach((b, i) => { b.classList.toggle('on', i === WZ); b.classList.toggle('done', i < WZ); }); $('#wzN').textContent = `${WZ + 1} of ${WZN}`;
+  const bk = $('.wz-back'); bk.style.visibility = 'visible'; const x = !WZ && WZM !== 'budget'; bk.classList.toggle('x', x); bk.innerHTML = x ? ICON.close : ICON.back; bk.setAttribute('aria-label', x ? 'Close' : 'Back');
   const last = WZ === WZN - 1; $('#wzGo').hidden = last; $('#wzDone').hidden = !last;
   const sk = $('.wz-skip'); if (sk) sk.hidden = last;
   wzLive(); wzFit(); const sh = $('#sheet'); if (sh) sh.scrollTop = 0;
@@ -2432,7 +2609,7 @@ const ACT = {
   wzOwn: () => { const fo = $('#wzOwnF'); fo.hidden = !fo.hidden; $('#wzOwnBtn').textContent = fo.hidden ? 'Rather type one number?' : 'Use my budget instead'; if (fo.hidden) $('#suMonthly').value = ''; else if (!/iP(hone|ad)/.test(navigator.userAgent || '')) { try { $('#suMonthly').focus({ preventScroll: true }); } catch (e) { } } wzLive(); wzFit(); },
   wzSug: () => { const c = $('#suContrib'); if (c && WZC) { c.value = WZC.sug; WZT = true; wzLive(); } },
   wzAddBill: () => { const l = $('#wbList'); if (!l) return; l.insertAdjacentHTML('beforeend', wzBill({ custom: true, em: '🧾', cat: '' })); wzFit(); const n = l.lastElementChild.querySelector('[data-bname]'); if (n && !/iP(hone|ad)/.test(navigator.userAgent || '')) { try { n.focus({ preventScroll: true }); } catch (e) { } } },
-  obGo: d => { OB.held = true; clearInterval(OB.t); obSet(+d.i, true); },
+  obGo: d => { OB.held = true; clearInterval(OB.t); const o = $('.ob'); if (o) o.classList.add('held'); obSet(+d.i, true); },
   tour: () => { TOUR = true; OB.i = 0; OB.held = false; closeSheet(); render(); window.scrollTo(0, 0); },
   tourEnd: () => { TOUR = false; clearInterval(OB.t); NAV.view = null; NAV.tab = 'home'; render(); window.scrollTo(0, 0); },
   calmToggle: () => { V.calm = !V.calm; save(); rerender(); },
